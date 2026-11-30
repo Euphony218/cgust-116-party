@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會 V11.10｜水彩宴會版・自助報到</title>
+  <title>長庚科技大學116年旺年會 V11.12｜水彩宴會版・座位遮罩姓名</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -2659,6 +2659,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
           <div id="checkinCodeBox" class="space-y-1"><label for="checkinCodeInput" class="block text-sm font-bold text-[#35546D]">專屬取消碼（跨裝置報到時必填）</label><input id="checkinCodeInput" type="password" autocomplete="off" maxlength="32" placeholder="報名憑證上的12碼或舊版32碼" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base" onkeydown="if(event.key==='Enter') lookupCheckInGroup()"><p class="text-xs text-[#506D82]">原報名瀏覽器可直接輸入 F 帳號；其他手機或電腦請加填取消碼，避免冒名報到。</p></div>
 
 
+        <div id="checkinWriteDiagnostic" hidden role="status" class="p-3 rounded-xl border border-[#E8CFC9] bg-[#F9F1EE] text-sm text-[#7F3C35]" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>
         <!-- 查詢結果與勾選簽到卡片 -->
         <div id="checkinResultCard" class="space-y-3">
           <div class="p-4 rounded-xl bg-[#F3F9FE] border border-dashed border-[#C4DCEB] text-sm text-[#506D82] text-center">
@@ -3093,6 +3094,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
           <input id="adminSearchInput" type="text" placeholder="搜尋報名編號、F 帳號、姓名、分機或桌號..." oninput="renderAdminTable()"
             class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-sm focus:outline-none focus:border-[#397DA8]" />
         </div>
+        <button type="button" id="btnBackfillAliases1112" onclick="backfillAliases1112()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#E6F1FA] text-[#35546D] border border-[#C4DCEB] cursor-pointer">補齊既有座位遮罩姓名</button>
         <span id="adminRowCount" class="text-sm text-[#506D82]"></span>
       </div>
 
@@ -3478,7 +3480,11 @@ function phaseOpen(config,key,now=Date.now()){
     const regCollection52=()=>collection(db,'artifacts',appId,'public','data','private_registrations');
     const opaqueId52=()=>crypto.randomUUID().replace(/-/g,'');
     const lockRegId52=l=>l.regDocId||l.uid;
-    const mutationPublic52=(p,slots,id,owner)=>id===owner?{...p,slots}:{...p,slots,registrationMutation:{id,nonce:opaqueId52()}};
+    // V11.12: public display aliases are separate from occupied/vegetarian state.
+    function seatMask1112(name){const n=String(name||'');return /^[㐀-鿿]{2,4}$/.test(n)?n[0]+(n.length===2?'O':('O'.repeat(n.length-2)+n.at(-1))):'同仁';}
+    function registrationAliases1112(r){const a={[seatKey52(r.mainSeat)]:seatMask1112(r.name)};for(const g of r.guests||[]){if(g.seatInfo)a[seatKey52(g.seatInfo)]=seatMask1112(g.name);}return a;}
+    function occupiedLabel1112(k){const status=publicSeatSlots[k];if(!status)return '';const a=publicData?.seatAliases?.[k];return typeof a==='string'&&/^(?:[㐀-鿿]O|[㐀-鿿]O{1,2}[㐀-鿿]|同仁)$/.test(a)?a:status;}
+    const mutationPublic52=(p,slots,id,owner,add={})=>{const seatAliases={...p.seatAliases,...add};for(const k of Object.keys(seatAliases))if(!slots[k])delete seatAliases[k];const q={...p,slots,seatAliases};return id===owner?q:{...q,registrationMutation:{id,nonce:opaqueId52()}};};
     const fRef52=f=>baseRef('f_account_locks',f);
     const emailRef52=e=>baseRef('email_locks',e);
     const roleRef52=uid=>doc(db,'artifacts',PRODUCTION_APP_ID,'public','data','admin_users',uid);
@@ -3508,26 +3514,44 @@ function phaseOpen(config,key,now=Date.now()){
       const reg=await getDocFromServer(regRef52(lockRegId52(lock)));return reg.exists()?{...reg.data(),_docId:reg.id}:null;
     }
     let checkinRecord118=null, checkinSubmitting118=false;
+    // V11.11: one atomic check-in path for verified visitors and administrators.
+    // No visitor reads private_event; Rules authorize the exact matching staff addition.
+    function ciError1111(stage,error){error.checkinStage=stage;return error;}
+    function ciNotice1111(message){const el=document.getElementById('checkinWriteDiagnostic');el.hidden=!message;el.textContent=message||'';}
     async function selfCheckin118(d){
-      require52(phaseAllowed('checkin'),'報到未開放');
-      const cached=checkinRecord118;require52(cached&&cached.fAccount===d.fAccount,'請先查詢並驗證報名紀錄');
-      const rr=regRef52(cached._docId);
-      return runTransaction(db,async t=>{
-        const [ps,rs,cs]=await Promise.all([t.get(pubRef52()),t.get(rr),t.get(cfgRef52())]);
-        require52(phaseOpen(readData(cs),'checkin'),'報到未開放');const p=readData(ps),r=readData(rs);require52(p&&r&&r.fAccount===d.fAccount,'報名已取消或變更');
-        const main=seatKey52(r.mainSeat),lit={...p.checkedInSlots},staff={...p.checkedInStaff};
-        require52(d.target==='ALL'||r.seatKeys.includes(d.target),'座位不符');
-        const selected=r.seatKeys.filter(k=>d.target==='ALL'||d.target===k);let changed=false;
-        for(const k of selected){require52(p.slots[k],'座位已取消');if(lit[k]!==true){lit[k]=true;changed=true;}}
-        if(!changed)return {...r,_docId:rr.id};
-        if(selected.includes(main)&&p.checkedInSlots[main]!==true){
-          const checkedInAt=Date.now();const entry={fAccount:r.fAccount,name:r.name,table:r.mainSeat.table,seat:r.mainSeat.seat,checkedInAt};
-          staff[main]={...entry,fAccount:main,name:'同仁'};
-          t.update(evtRef52(),{['checkedInStaff.'+r.fAccount]:entry});
-        }
-        t.set(pubRef52(),{...p,checkedInSlots:lit,checkedInStaff:staff,checkinMutation:{id:rr.id,nonce:opaqueId52()}});
-        return {...r,_docId:rr.id};
-      });
+      let stage='查驗報到身分與時程';
+      const uid=auth.currentUser?.uid;
+      try {
+        require52(uid&&phaseAllowed('checkin'),'報到未開放或尚未完成同步');
+        const cached=checkinRecord118&&checkinRecord118.fAccount===d.fAccount?checkinRecord118:(isAdminAuthenticated?await getReg52(d.fAccount):null);
+        require52(cached&&cached._docId&&cached.fAccount===d.fAccount,'請先查詢並驗證報名紀錄');
+        const rr=regRef52(cached._docId);
+        return await runTransaction(db,async t=>{
+          stage='讀取活動設定';const cs=await t.get(cfgRef52());
+          require52(phaseOpen(readData(cs),'checkin'),'雲端報到未開放');
+          stage='讀取公開座位圖';const ps=await t.get(pubRef52());
+          stage='讀取已驗證報名紀錄';const rs=await t.get(rr);
+          const p=readData(ps),r=readData(rs);
+          require52(auth.currentUser?.uid===uid,'登入身分已變更，請重新查詢');
+          require52(p&&r&&r.fAccount===d.fAccount,'報名已取消或變更');
+          stage='核對報名座位與報到狀態';
+          require52(Array.isArray(r.seatKeys)&&r.seatKeys.length>=1,'報名資料缺少座位識別資料，請管理員核對');
+          const main=seatKey52(r.mainSeat),lit={...p.checkedInSlots},staff={...p.checkedInStaff};
+          require52(d.target==='ALL'||r.seatKeys.includes(d.target),'座位不符');
+          const selected=r.seatKeys.filter(k=>d.target==='ALL'||d.target===k);let changed=false;
+          for(const k of selected){require52(['已預訂','已預訂・素食'].includes(p.slots[k]),'報名紀錄存在，但座位圖沒有相應的預訂座位，請管理員核對');if(lit[k]!==true){lit[k]=true;changed=true;}}
+          if(!changed){if(selected.includes(main))require52(!!staff[main],'座位已亮燈，但公開報到名單缺少本人紀錄，請管理員核對');return {...r,_docId:rr.id};}
+          if(selected.includes(main)&&p.checkedInSlots[main]!==true){
+            require52(!Object.hasOwn(staff,main),'公開報到名單與亮燈狀態不一致，請管理員核對');
+            const checkedInAt=Date.now();const entry={fAccount:r.fAccount,name:r.name,table:r.mainSeat.table,seat:r.mainSeat.seat,checkedInAt};
+            staff[main]={...entry,fAccount:main,name:'同仁'};
+            t.update(evtRef52(),{['checkedInStaff.'+r.fAccount]:entry});
+          }
+          t.update(pubRef52(),{checkedInSlots:lit,checkedInStaff:staff,checkinMutation:{id:rr.id,nonce:opaqueId52()}});
+          stage='提交報到交易（座位亮燈／本人抽獎資格）';
+          return {...r,_docId:rr.id};
+        });
+      }catch(e){throw ciError1111(stage,e);}
     }
     function pollGate52(){ /* V11.8: all phases use the same realtime configuration listener. */ }
     function syncViews52(){if(!publicData)return;isCloudConnected=!isAdminAuthenticated||privateReady;publicSeatSlots=publicData.slots||{};checkedInSlots=publicData.checkedInSlots||{};const e=isAdminAuthenticated?(privateData||blankEvent52()):publicData;checkedInStaff=e.checkedInStaff||{};luckyDrawWinners=(e.luckyDrawWinners||[]).filter(w=>PRESET_PRIZES.some(p=>p[0]===w.prize));updateSyncBadge(isCloudConnected);if(isCloudConnected)hideSystemAlert();updateNavBadges();refreshPhaseAccess(true);refreshAllUI();if(activeMainPage==='checkin'){renderCheckinPage();if(checkinRecord118&&phaseAllowed('checkin')&&!checkinLookupBusy&&!checkinSubmitting118)renderCheckinActionCard(checkinRecord118);}if(!isLotterySpinning){clearRevokedDisplay119();renderLotteryPage();}}
@@ -3577,14 +3601,14 @@ function phaseOpen(config,key,now=Date.now()){
       if(action==='register'){
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
-        return runTransaction(db,async t=>{const s=await t.get(pubRef52());const p=readData(s);require52(p,'未初始化');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),r);t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid));return r;});
+        return runTransaction(db,async t=>{const s=await t.get(pubRef52());const p=readData(s);require52(p,'未初始化');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),r);t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return r;});
       }
       if(action==='cancel'){
         const r0=await getReg52(d.fAccount);require52(r0&&(admin||r0.cancelCode===d.cancelCode),'資料不符；跨裝置請洽管理員');const rr=regRef52(r0._docId);
         return runTransaction(db,async t=>{const [s,rs]=await Promise.all([t.get(pubRef52()),t.get(rr)]);const r=readData(rs),p=readData(s);require52(r&&(admin||r.cancelCode===d.cancelCode),'資料不存在');require52(!r.seatKeys.some(k=>p.checkedInSlots[k]),'已報到，不可取消，請洽主辦單位');const slots={...p.slots};if(d.guestId){const g=r.guests.find(x=>x.id===d.guestId);require52(g,'查無陪同者');const guests=r.guests.filter(x=>x.id!==d.guestId),next={...r,guests,totalAmount:guests.reduce((n,x)=>n+x.fee,0)};next.seatKeys=regKeys52(next);for(const k of r.seatKeys)if(!next.seatKeys.includes(k))delete slots[k];t.set(rr,next);if(g.seatInfo||rr.id!==r.ownerUid)t.set(pubRef52(),mutationPublic52(p,slots,rr.id,r.ownerUid));return next;}for(const k of r.seatKeys)delete slots[k];t.delete(rr);t.delete(fRef52(r.fAccount));t.delete(emailRef52(r.email));t.set(pubRef52(),mutationPublic52(p,slots,rr.id,r.ownerUid));return {ok:true};});
       }
       if(action==='waitlist'){require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');await setDoc(baseRef('waitlist_entries',d.fAccount),{...d,email:d.email.toLowerCase(),ownerUid:uid,createdAt:Date.now()});return {ok:true};}
-      if(action==='checkin'){if(!admin)return selfCheckin118(d);adminOnly();const r0=await getReg52(d.fAccount);require52(r0,'查無報名');return runTransaction(db,async t=>{const [ps,es,rs,cs]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(regRef52(r0._docId)),t.get(cfgRef52())]);require52(phaseOpen(readData(cs),'checkin'),'報到未開放');const p=readData(ps),e=readData(es),r=readData(rs);require52(r,'報名已取消');const k=seatKey52(r.mainSeat), lit={...p.checkedInSlots},staff={...e.checkedInStaff};require52(d.target==='ALL'||r.seatKeys.includes(d.target),'座位不符');for(const x of r.seatKeys)if(d.target==='ALL'||d.target===x){require52(p.slots[x],'座位已取消');lit[x]=true;}if(d.target==='ALL'||d.target===k)staff[r.fAccount]={fAccount:r.fAccount,name:r.name,table:r.mainSeat.table,seat:r.mainSeat.seat,checkedInAt:staff[r.fAccount]?.checkedInAt||Date.now()};const next={...e,checkedInStaff:staff};t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52({...p,checkedInSlots:lit},next));return r;});}
+      if(action==='checkin')return selfCheckin118(d);
       if(action==='draw'){adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&!(e.voidedSeats||{})[d.prize+'|'+seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
       if(action==='revokeWinner'){
         adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');
@@ -3609,7 +3633,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
     let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
-    function resetAuthViews52(){checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
+    function resetAuthViews52(){ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
     }
     function adminDiagnostic52(message){
@@ -3674,8 +3698,8 @@ function phaseOpen(config,key,now=Date.now()){
       if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();publicData=null;privateData=null;privateReady=false;
       const uid=auth.currentUser?.uid, admin=isAdminAuthenticated;
       const error=err=>{console.error(err);isCloudConnected=false;updateSyncBadge(false);refreshPhaseAccess(true);showSystemAlert('雲端尚未初始化或同步中斷','請由管理員登入完成初始化，或確認新版 Rules 已發布。');};
-      unsubSeat=onSnapshot(pubRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.fromCache||!s.exists()){publicData=null;error('公開座位圖尚未就緒');return;}publicData=s.data();syncViews52();if(!admin&&!configReady)pollGate52();},err=>{publicData=null;error(err);});
-      if(admin)unsubPrivate=onSnapshot(evtRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;privateReady=!s.metadata.fromCache&&s.exists();privateData=privateReady?s.data():null;if(!privateReady){error('管理資料尚未就緒');return;}syncViews52();},err=>{privateReady=false;privateData=null;error(err);});
+      unsubSeat=onSnapshot(pubRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;if(s.metadata.fromCache||!s.exists()){publicData=null;error('公開座位圖尚未就緒');return;}publicData=s.data();syncViews52();if(!admin&&!configReady)pollGate52();},err=>{publicData=null;error(err);});
+      if(admin)unsubPrivate=onSnapshot(evtRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;privateReady=!s.metadata.fromCache&&s.exists();privateData=privateReady?s.data():null;if(!privateReady){error('管理資料尚未就緒');return;}syncViews52();},err=>{privateReady=false;privateData=null;error(err);});
     }
     function phaseAllowed(key){return configReady&&isCloudConnected&&phaseOpen(phaseConfig,key);}
     function taipeiInput(ms){if(!Number.isSafeInteger(ms))return "";return new Date(ms+8*3600000).toISOString().slice(0,16);}
@@ -4172,7 +4196,7 @@ function phaseOpen(config,key,now=Date.now()){
 
         if (occLabel) {
           btnClass = "seat-occupied";
-          const safeOcc = escapeHtml(occLabel);
+          const safeOcc = escapeHtml(occupiedLabel1112(slotKey));
           clickAttr = `onclick="showToast('長官大主桌 ${seatNum} 號席已被「${safeOcc}」選走')"`;
           hoverAttr = `onmouseenter="showSeatTooltip(event, '主桌 ${seatNum} 號：${safeOcc}')" onmouseleave="hideSeatTooltip()"`;
         } else if (isDraftSelected) {
@@ -4397,7 +4421,7 @@ function phaseOpen(config,key,now=Date.now()){
         } else if (occLabel) {
           btnClass = isVegSlot({table:tableNum,seat:s})?"seat-occupied veg-seat":"seat-occupied";
           subText = isVegSlot({table:tableNum,seat:s})?"🌱 素":"已選";
-          const safeLabel = escapeHtml(occLabel);
+          const safeLabel = escapeHtml(occupiedLabel1112(slotKey));
           clickAttr = `onclick="showToast('${formatTableName(tableNum)} ${s} 號席：${safeLabel}')"`;
           hoverAttr = `onmouseenter="showSeatTooltip(event, '${safeLabel}')" onmouseleave="hideSeatTooltip()"`;
         } else if (isSelected) {
@@ -5036,7 +5060,7 @@ function phaseOpen(config,key,now=Date.now()){
       checkinLookupBusy=true;
 
       try {
-        checkinRecord118=null;cardEl.textContent="正在驗證報名紀錄…";const reg = await getCheckinReg118(fAcc,document.getElementById("checkinCodeInput").value.trim().toUpperCase());
+        ciNotice1111('');checkinRecord118=null;cardEl.textContent="正在驗證報名紀錄…";const reg = await getCheckinReg118(fAcc,document.getElementById("checkinCodeInput").value.trim().toUpperCase());
         if (!reg) {
           cardEl.innerHTML = `
             <div class="p-4 rounded-xl bg-[#F9F1EE] border border-[#E8CFC9] text-sm text-[#A85D55] space-y-1">
@@ -5136,7 +5160,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(checkinSubmitting118)return;
       if(!phaseAllowed("checkin"))return showToast("報到尚未開放或已關閉。");
       const fAccUpper = fAccount.toUpperCase();
-      checkinSubmitting118=true;
+      checkinSubmitting118=true;ciNotice1111('');
       try {
         const reg=await callBackend("checkin",{fAccount:fAccUpper,target:targetKeyOrAll});
         checkinInspectedTable = reg.mainSeat.table === VIP_HEAD_TABLE ? 1 : reg.mainSeat.table;
@@ -5144,7 +5168,9 @@ function phaseOpen(config,key,now=Date.now()){
         if(phaseAllowed("checkin")){checkinRecord118=reg;renderCheckinActionCard(reg);}
       } catch (e) {
         console.error("Confirm check-in error:", e);
-        showToast(e.code==='permission-denied'?"報到未寫入：請確認時程、憑證與 V11.8 安全規則。":(e.message||"報到亮燈寫入失敗"));
+        const stage=e.checkinStage||'報到交易';const code=e.code||'local-error';
+        ciNotice1111('報到未完成（V11.11）\n失敗階段：'+stage+'\n錯誤代碼：'+code+'\n目前場次：'+appId+'\n'+(code==='permission-denied'?'已驗證的報名紀錄不代表報到寫入已獲授權。請確認已發布 V11.11 規則、報到仍開放；跨裝置請重新查詢並驗證取消碼。':'原因：'+(e.message||'請管理員核對資料。')));
+        showToast('報到未完成，請查看報到區下方的詳細訊息。');
       }finally{checkinSubmitting118=false;}
     };
 
@@ -5188,9 +5214,9 @@ function phaseOpen(config,key,now=Date.now()){
           : occ
             ? "bg-[#C86D65]/60 text-[#FFFFFF]"
             : "bg-[#D3E3EF] text-[#506D82]";
-        const tip = isLit ? `主桌 ${s}號：${occ}（已報到亮燈）` : occ ? `主桌 ${s}號：${occ}（尚未報到）` : `主桌 ${s}號：空席`;
+        const tip = isLit ? `主桌 ${s}號：${occupiedLabel1112(k)}（已報到亮燈）` : occ ? `主桌 ${s}號：${occupiedLabel1112(k)}（尚未報到）` : `主桌 ${s}號：空席`;
         vipDots += `
-          <span onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
+          <span onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()" onclick="showToast('${escapeHtml(tip)}')"
             class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center cursor-pointer transition ${dotCls} ${occ&&isVegSlot({table:VIP_HEAD_TABLE,seat:s})?"veg-check-seat":""}">
             ${String(s).padStart(2, "0")}${occ&&isVegSlot({table:VIP_HEAD_TABLE,seat:s})?"🌱":""}
           </span>
@@ -5280,17 +5306,17 @@ function phaseOpen(config,key,now=Date.now()){
         if (isLit) {
           cls = "seat-checked-in";
           sub = "亮燈";
-          tip = `${formatTableName(tableNum)} ${s} 號：${occ}（✨ 已報到亮燈）`;
+          tip = `${formatTableName(tableNum)} ${s} 號：${occupiedLabel1112(k)}（✨ 已報到亮燈）`;
         } else if (occ) {
           cls = "bg-[#C86D65]/65 text-[#FFFFFF] border border-[#F2DCD9]";
           sub = "未到";
-          tip = `${formatTableName(tableNum)} ${s} 號：${occ}（已報名・尚未報到）`;
+          tip = `${formatTableName(tableNum)} ${s} 號：${occupiedLabel1112(k)}（已報名・尚未報到）`;
         }
 
         if(occ&&isVegSlot({table:tableNum,seat:s})){cls+=" veg-check-seat";sub="🌱"+sub;tip+="・素食";}
         seatsHtml += `
           <div style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px;"
-            onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
+            onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()" onclick="showToast('${escapeHtml(tip)}')"
             class="seat-btn ${cls}">
             <span class="font-bold text-xs">${String(s).padStart(2, "0")}</span>
             <span class="text-[10px]">${sub}</span>
@@ -5365,7 +5391,7 @@ function phaseOpen(config,key,now=Date.now()){
         else if (wonSeatSet.has(k)) cls = "bg-[#C86D65] text-[#FFFFFF]";
         else if (p) cls = "lottery-dot-eligible text-[#FFFFFF]";
 
-        const tip = p ? `長官大主桌 ${s}號：${maskMiddleName(p.name)}（已報到具抽獎資格）` : `長官大主桌 ${s}號`;
+        const tip = p ? `長官大主桌 ${s}號：${occupiedLabel1112(k)}（已報到具抽獎資格）` : `長官大主桌 ${s}號`;
         vipDots += `
           <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
             class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition ${cls}">
@@ -5394,7 +5420,7 @@ function phaseOpen(config,key,now=Date.now()){
           else if (wonSeatSet.has(k)) cls = "bg-[#C86D65]";
           else if (p) cls = "lottery-dot-eligible";
 
-          const tip = p ? `${formatTableName(tNum)} ${s}號：${maskMiddleName(p.name)}` : `${formatTableName(tNum)} ${s}號`;
+          const tip = p ? `${formatTableName(tNum)} ${s}號：${occupiedLabel1112(k)}` : `${formatTableName(tNum)} ${s}號`;
           dots.push(`
             <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
               class="w-2.5 h-2.5 rounded-full inline-block transition ${cls}"></span>
@@ -5766,7 +5792,7 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     window.adminSignOut = async function() {
-      checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
+      ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       if(isLotterySpinning||prizeSaving) return showToast("請等待本輪操作完成。");
       isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
       updateLotteryAccess();renderLotteryPage();
@@ -5801,6 +5827,22 @@ function phaseOpen(config,key,now=Date.now()){
 
     function updateAdminRegStatusButton(){const btn=document.getElementById('btnToggleRegOpen');if(btn)btn.textContent='活動時程與開放控制';}
 
+    window.backfillAliases1112=async function(){
+      if(!isAdminAuthenticated)return showToast('僅管理員可操作');
+      if(!confirm('僅補齊本場次既有座位的遮罩姓名，不變更報名、報到或抽獎紀錄。確定繼續？'))return;
+      const b=document.getElementById('btnBackfillAliases1112');b.disabled=true;b.textContent='同步遮罩姓名中…';
+      try{
+        const snap=await getDocsFromServer(regCollection52());let count=0;
+        // Re-read each registration within its transaction to avoid assigning an old name to a rebooked seat.
+        for(let i=0;i<snap.docs.length;i+=40){const refs=snap.docs.slice(i,i+40).map(x=>x.ref);
+          count+=await runTransaction(db,async t=>{const [ps,...rs]=await Promise.all([t.get(pubRef52()),...refs.map(ref=>t.get(ref))]);const p=readData(ps);require52(p,'公開座位圖尚未初始化');const a={...p.seatAliases};let n=0;
+            for(const doc of rs){if(!doc.exists())continue;for(const [k,v] of Object.entries(registrationAliases1112(doc.data()))){if(p.slots[k]&&!Object.hasOwn(a,k)){a[k]=v;n++;}}}
+            if(n)t.update(pubRef52(),{seatAliases:a});return n;});
+        }
+        showToast('已補齊 '+count+' 席遮罩姓名；其他資料未修改。');
+      }catch(e){console.error('Seat aliases backfill',e);showToast('遮罩姓名同步未完成：'+(e.code||e.message)+'。可重新執行補齊。');}
+      finally{b.disabled=false;b.textContent='補齊既有座位遮罩姓名';}
+    };
     async function loadAdminData() {
       if (!isAdminAuthenticated) return;
       try {
