@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會 V11.4｜水彩宴會版</title>
+  <title>長庚科技大學116年旺年會 V11.5｜水彩宴會版</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -2910,8 +2910,8 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
             class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base uppercase focus:outline-none focus:border-[#397DA8]" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-[#35546D] mb-1">專屬取消碼（32 碼）</label>
-          <input id="queryCancelCode" type="text" maxlength="32" placeholder="請輸入報名時取得之取消碼"
+          <label class="block text-sm font-semibold text-[#35546D] mb-1">專屬取消碼（新版12碼，舊版32碼亦可）</label>
+          <input id="queryCancelCode" type="text" maxlength="32" placeholder="請輸入憑證上的完整取消碼"
             class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base uppercase focus:outline-none focus:border-[#397DA8]" />
         </div>
       </div>
@@ -3292,9 +3292,14 @@ function phaseOpen(config,key,now=Date.now()){
       return `${chars[0]}${"O".repeat(chars.length - 2)}${chars[chars.length - 1]}`;
     }
 
-    function generateUniqueRegId(){return "CG116-"+crypto.randomUUID().toUpperCase();}
+    // V11.5: human-readable random codes; Firestore document identity is still ownerUid.
+    const RECEIPT_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    function randomReceiptCode(length){
+      return Array.from(crypto.getRandomValues(new Uint8Array(length)), b => RECEIPT_ALPHABET[b & 31]).join("");
+    }
+    function generateUniqueRegId(){return randomReceiptCode(8);}
 
-    function generateCancelCode(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();}
+    function generateCancelCode(){return randomReceiptCode(12);}
 
     function isValidFAccountFormat(fAcc) {
       return /^F\d{9}$/.test((fAcc || "").trim());
@@ -4721,12 +4726,12 @@ function phaseOpen(config,key,now=Date.now()){
       document.getElementById("receiptContent").innerHTML = `
         <div class="grid grid-cols-2 gap-3">
           <div class="p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE]">
-            <div class="text-xs text-[#506D82]">報名編號（唯一序號）</div>
-            <div class="font-mono text-sm font-bold text-[#193D58] mt-0.5">${reg.regId}</div>
+            <div class="text-xs text-[#506D82]">報名編號</div>
+            <div class="font-mono text-base font-bold text-[#193D58] mt-0.5" style="overflow-wrap:anywhere;letter-spacing:.035em;">${escapeHtml(reg.regId)}</div>
           </div>
           <div class="p-3 rounded-xl bg-[#F9F1EE] border border-[#E8CFC9]">
             <div class="text-xs text-[#8C534C]">不可公開・專屬取消碼</div>
-            <div class="font-mono text-lg font-bold text-[#A85D55] tracking-widest mt-0.5">${reg.cancelCode}</div>
+            <div class="font-mono text-base font-bold text-[#A85D55] mt-0.5" style="overflow-wrap:anywhere;letter-spacing:.035em;">${escapeHtml(reg.cancelCode)}</div>
           </div>
         </div>
         <div class="p-3.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm space-y-1.5">
