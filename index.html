@@ -2383,7 +2383,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
         <button type="button" id="mainNav-lottery" onclick="switchMainPage('lottery')"
           class="px-4 py-2.5 rounded-xl text-base font-semibold bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] border border-[#BCD4E7] transition flex items-center gap-2 cursor-pointer">
           <span>🎁</span>
-          <span>3. 線上幸運抽獎（已報到 F 帳號名單）</span>
+          <span>3. 線上抽獎（已報到 F 帳號）</span>
           <span id="navLotteryBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#FFFFFF] text-[#4E6B54] border border-[#C6D8C9]">0 人具資格</span>
         </button>
       </nav>
@@ -4735,7 +4735,7 @@ function phaseOpen(config,key,now=Date.now()){
       const code=String(e?.code||'').replace(/^firestore\//,'');
       if(e?.message==='INVALID_EMAIL_FORMAT')return '學校 Email 帳號格式不符合資料庫規則，請確認英數字及合法符號。';
       if(e?.message==='INVALID_NAME_LENGTH')return '姓名不可超過 60 字。';
-      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.6 Rules。請勿反覆送出。';
+      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.14 相容規則。請勿反覆送出。';
       if(code==='unauthenticated')return '登入驗證已失效（unauthenticated）。請重新整理頁面，確認雲端連線後再試。';
       if(code==='unavailable'||code==='deadline-exceeded')return '雲端連線暫時異常（'+code+'）。請確認網路，先查詢是否已完成報名後再試。';
       if(code==='resource-exhausted')return 'Firebase 服務額度或資源限制（resource-exhausted）。請管理員檢查 Firebase 使用量。';
