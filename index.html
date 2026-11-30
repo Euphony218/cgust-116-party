@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會 V11.3｜水彩宴會版</title>
+  <title>長庚科技大學116年旺年會 V11.4｜水彩宴會版</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -2987,7 +2987,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
       <div class="flex items-center justify-between border-b border-[#E1EDF5] pb-3">
         <div>
           <h3 class="serif-title text-xl font-bold text-[#193D58]">管理員安全驗證登入</h3>
-          <p class="text-xs text-[#506D82] mt-0.5">本機測試驗證｜正式版須使用 Firebase 管理員授權</p>
+          <p class="text-xs text-[#506D82] mt-0.5">Firebase 管理員安全驗證｜正式與排演場次使用同一管理員授權</p>
         </div>
         <button onclick="closeModal('adminLoginModal')" class="text-[#607C91] hover:text-[#193D58] text-xl cursor-pointer">✕</button>
       </div>
@@ -3003,6 +3003,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
             class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base focus:outline-none focus:border-[#397DA8]" />
         </div>
       </div>
+      <div id="adminLoginDiagnostic" role="status" aria-live="polite" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;background:#edf6fc;border:1px solid #bbd9ed;border-radius:9px;padding:10px;color:#214a64;max-height:200px;overflow:auto"></div>
       <div class="flex justify-end gap-2">
         <button onclick="closeModal('adminLoginModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#E4EFF8] text-[#35546D] cursor-pointer">取消</button>
         <button id="btnAdminLogin" onclick="verifyAdminLogin()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#6E8B74] text-[#FFFFFF] hover:bg-[#5A7560] cursor-pointer">登入後台</button>
@@ -3492,6 +3493,30 @@ function phaseOpen(config,key,now=Date.now()){
       throw Error('不支援的操作');
     }
 
+    // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
+    let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
+    function resetAuthViews52(){
+      isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
+    }
+    function adminDiagnostic52(message){
+      const el=document.getElementById('adminLoginDiagnostic');
+      el.hidden=false;el.textContent=message;
+    }
+    function adminError52(stage,e){
+      const err=e?.code||'local-error';
+      const advice=err==='permission-denied'?'Firestore 拒絕此步驟。請確認專案 cgust-year-end-party 的已發布 Rules 支援排演路徑，並檢查正式區 admin_users 的授權。':err==='auth/invalid-credential'||err==='auth/wrong-password'||err==='auth/user-not-found'?'請確認管理員 Email 與密碼。':err==='auth/operation-not-allowed'?'請在 Firebase Authentication 啟用 Email/Password。':err==='auth/too-many-requests'?'登入嘗試過多，請稍後再試。':err==='auth/network-request-failed'||err==='unavailable'?'請確認網路與 Firebase 服務連線。':err==='ADMIN_NOT_AUTHORIZED'?'帳號已驗證，但正式區沒有 active=true 的管理員授權文件。':String(e?.message||e);
+      return '失敗步驟：'+stage+'\n錯誤代碼：'+err+'\n'+advice+'\n場次：'+appId;
+    }
+    async function activateAdmin52(user,progress,stillCurrent){
+      const step=async(label,fn)=>{progress(label);try{const result=await fn();if(!stillCurrent())throw Error('登入狀態已變更，請重新登入');return result;}catch(e){e.adminStage=label;throw e;}};
+      await step('2/4 讀取正式區管理員 UID 授權',async()=>{if(!(await adminRole52(user))){const e=Error('未獲管理員授權');e.code='ADMIN_NOT_AUTHORIZED';throw e;}});
+      // Each read is isolated so an old ruleset denying rehearsal paths can be identified.
+      for(const [label,ref] of [['公開座位圖',pubRef52()],['私有活動資料',evtRef52()],['活動時程',cfgRef52()],['報名閘門',gateRef52()]]){
+        await step('3/4 查驗場次讀取權限：'+label,()=>getDocFromServer(ref));
+      }
+      isAdminAuthenticated=true;
+      try{await step('4/4 建立缺少的場次文件（不覆蓋既有資料）',()=>callBackend('initialize'));}catch(e){isAdminAuthenticated=false;throw e;}
+    }
     async function initDatabase() {
       if(rehearsalMode&&!validRehearsal){showSystemAlert("無效排演連結","請使用管理員提供的有效排演連結。");return;}
       try {
@@ -3507,13 +3532,17 @@ function phaseOpen(config,key,now=Date.now()){
         if (!auth.currentUser) await signInAnonymously(auth);
 
         onAuthStateChanged(auth, async (user) => {
-          isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
-          if (user) {
-            try {const allowed=await adminRole52(user);if(auth.currentUser?.uid!==user.uid)return;isAdminAuthenticated=allowed;if(allowed&&validRehearsal)await callBackend('initialize');} catch(e){console.error(e);}
-            updateLotteryAccess();
-            subscribePublicSeatMap();
-            subscribeBanquetConfig();
+          if(manualAdminLogin52 || (user?.uid||null)!==(auth.currentUser?.uid||null) || (user && user.uid===handledAuthUid52))return;
+          const epoch=++authEpoch52;
+          handledAuthUid52=user?.uid||null;
+          resetAuthViews52();
+          if(!user)return;
+          const current=()=>!manualAdminLogin52&&epoch===authEpoch52&&auth.currentUser?.uid===user.uid;
+          if(!user.isAnonymous){
+            try{await activateAdmin52(user,()=>{},current);}catch(e){if(!current())return;isAdminAuthenticated=false;console.error('Admin session restore:',e);adminDiagnostic52(adminError52(e.adminStage||'恢復管理員登入',e));showToast('管理員授權或場次初始化未完成，請重新開啟管理員登入查看詳細原因。',8500);}
           }
+          if(!current())return;
+          updateLotteryAccess();subscribePublicSeatMap();subscribeBanquetConfig();
         });
       } catch (err) {
         console.error("Firebase init failed:", err);
@@ -5551,35 +5580,42 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     window.verifyAdminLogin = async function() {
-      const email = document.getElementById("adminEmailInput").value.trim();
-      const pwd = document.getElementById("adminPwdInput").value;
-      if(isLotterySpinning) return;
-      if (!email || !pwd) return showToast("請輸入管理員帳號與密碼。");
-
-      const btn = document.getElementById("btnAdminLogin");
-      btn.disabled = true;
-      btn.textContent = "驗證中...";
-
-      try {
-        const credential=await signInWithEmailAndPassword(auth, email, pwd);
-        if(!(await adminRole52(credential.user))){await signOut(auth);await signInAnonymously(auth);throw new Error("未獲管理員授權");}
-        isAdminAuthenticated = true;
-        await callBackend("initialize");
-        subscribePublicSeatMap();subscribeBanquetConfig();
-        updateLotteryAccess();
-        closeModal("adminLoginModal");
-        await loadAdminData();document.getElementById("adminDashboardModal").classList.remove("hidden");showAdminPanel('phase');
-        renderLotteryPage();
-        showToast("管理員驗證通過，請依活動時程開放功能。");
-      } catch (e) {
-        isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
-        try{await signOut(auth);await signInAnonymously(auth);}catch{}
-        console.error("Admin auth error:", e);
-        showToast("登入或初始化失敗：請確認 Email/Password 已啟用、管理員 UID 已授權，以及新版 Rules 已發布。");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "登入後台";
-      }
+      const email=document.getElementById('adminEmailInput').value.trim();
+      const pwd=document.getElementById('adminPwdInput').value;
+      if(isLotterySpinning||manualAdminLogin52)return;
+      if(!email||!pwd)return showToast('請輸入管理員帳號與密碼。');
+      if(!auth||!db)return adminDiagnostic52('Firebase 尚未載入，請確認網路後重新整理。');
+      if(rehearsalMode&&!validRehearsal)return adminDiagnostic52('無效排演連結。');
+      const btn=document.getElementById('btnAdminLogin');
+      manualAdminLogin52=true;++authEpoch52;btn.disabled=true;btn.textContent='驗證中...';
+      let stage='1/4 Firebase Email/Password 登入',authenticated=false;
+      const progress=label=>{stage=label;adminDiagnostic52(label+'…');};
+      try{
+        progress(stage);
+        const credential=await signInWithEmailAndPassword(auth,email,pwd);
+        authenticated=true;handledAuthUid52=credential.user.uid;
+        resetAuthViews52();
+        await activateAdmin52(credential.user,progress,()=>auth.currentUser?.uid===credential.user.uid);
+        subscribePublicSeatMap();subscribeBanquetConfig();updateLotteryAccess();
+        document.getElementById('adminPwdInput').value='';
+        document.getElementById('adminLoginDiagnostic').hidden=true;
+        closeModal('adminLoginModal');
+        document.getElementById('adminDashboardModal').classList.remove('hidden');showAdminPanel('phase');
+        renderLotteryPage();showToast('管理員驗證通過，請依活動時程開放功能。');
+        await loadAdminData();
+      }catch(e){
+        console.error('Admin login stage:',stage,e);
+        if(authenticated){
+          resetAuthViews52();
+          try{await signOut(auth);const a=await signInAnonymously(auth);handledAuthUid52=a.user.uid;subscribePublicSeatMap();subscribeBanquetConfig();}catch(f){console.error('Anonymous session recovery:',f);}
+        }else if(auth.currentUser?.isAnonymous){
+          // A wrong password must not destroy the visitor's existing anonymous UID.
+          handledAuthUid52=auth.currentUser.uid;subscribePublicSeatMap();subscribeBanquetConfig();
+        }
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        adminDiagnostic52(adminError52(e.adminStage||stage,e));
+        showToast('管理員登入未完成，請查看登入視窗內的詳細錯誤。',8000);
+      }finally{manualAdminLogin52=false;btn.disabled=false;btn.textContent='登入後台';}
     };
 
     window.adminSignOut = async function() {
