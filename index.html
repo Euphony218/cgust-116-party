@@ -2383,7 +2383,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
         <button type="button" id="mainNav-lottery" onclick="switchMainPage('lottery')"
           class="px-4 py-2.5 rounded-xl text-base font-semibold bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] border border-[#BCD4E7] transition flex items-center gap-2 cursor-pointer">
           <span>🎁</span>
-          <span>3. 線上抽獎（已報到 F 帳號）</span>
+          <span>3. 線上幸運抽獎（已報到 F 帳號名單）</span>
           <span id="navLotteryBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#FFFFFF] text-[#4E6B54] border border-[#C6D8C9]">0 人具資格</span>
         </button>
       </nav>
@@ -2560,7 +2560,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
             </span>
             <span class="flex items-center gap-1.5 text-[#4A6850]">
               <span class="w-3.5 h-3.5 rounded-full bg-[#628368] inline-block"></span>
-              素食桌 (第 49 桌)
+              素食桌 (第 21 桌)
             </span>
             <span class="flex items-center gap-1.5 text-[#7A7269]">
               <span class="w-3.5 h-3.5 rounded-full bg-[#968E84] inline-block"></span>
@@ -2587,14 +2587,14 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
           <span id="hallTargetHint" class="text-[#506D82]">請先點選下方桌次卡片，再於展開的大圓桌中點擊綠燈空位</span>
         </div>
 
-        <div class="special-table-note">第 28、35 桌｜福委專屬桌　・　第 49 桌｜🌱 素食桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
-        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 49 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
+        <div class="special-table-note">第 28、35 桌｜福委專屬桌　・　第 21 桌｜🌱 素食桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
+        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 21 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-[#506D82] font-medium">快速篩選：</span>
             <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 53 桌 (7×7+4)</button>
-            <button onclick="filterTables('veg')" id="filter-veg" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">🌱 素食桌 (49桌)</button>
+            <button onclick="filterTables('veg')" id="filter-veg" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">🌱 素食桌 (21桌)</button>
             <button onclick="filterTables('1-21')" id="filter-1-21" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">前區 (01–21桌)</button>
             <button onclick="filterTables('22-42')" id="filter-22-42" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">中區 (22–42桌)</button>
             <button onclick="filterTables('43-53')" id="filter-43-53" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–53桌)</button>
@@ -2641,7 +2641,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
           </div>
         </div>
 
-        <div class="special-table-note">🌱 第49桌為素食專桌；其他桌次紫色外框／🌱 標示個別素食。第28、35桌為福委專屬。</div>
+        <div class="special-table-note">🌱 第21桌為素食專桌；其他桌次紫色外框／🌱 標示個別素食。第28、35桌為福委專屬。</div>
         <!-- F 帳號報到輸入 -->
         <div class="space-y-3">
           <label class="block text-sm font-bold text-[#35546D]">請輸入報名同仁 F 帳號（共 10 碼）</label>
@@ -3146,7 +3146,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
     const VIP_SEATS_COUNT = 12;
     const TOTAL_REGULAR_TABLES = 53;
     const SEATS_PER_TABLE = 10;
-    const VEGETARIAN_TABLE = 49;
+    const VEGETARIAN_TABLE = 21;
     const RESERVE_TABLE = 53;
     const COMMITTEE_TABLES = [28,35];
     const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶"]);
@@ -3155,7 +3155,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
     const vegFull = slots=>Array.from({length:SEATS_PER_TABLE},(_,i)=>slots[`${VEGETARIAN_TABLE}-${i+1}`]).every(Boolean);
     const isVegSlot = (s,slots=publicSeatSlots)=>s.table===VEGETARIAN_TABLE||s.meal==='veg'||slots[`${s.table}-${s.seat}`]==='已預訂・素食';
     const dietTag = s=>s&&isVegSlot(s)?' 🌱 素食':'';
-    function validateSpecialSeats(r,slots){const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第49桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第49桌為素食桌。');}}
+    function validateSpecialSeats(r,slots){const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第21桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第21桌為素食桌。');}}
     function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots);if(el.hidden)document.getElementById('nextMeal').value='meat';}
 
     const COMPANION_ROLES = [
@@ -4735,7 +4735,7 @@ function phaseOpen(config,key,now=Date.now()){
       const code=String(e?.code||'').replace(/^firestore\//,'');
       if(e?.message==='INVALID_EMAIL_FORMAT')return '學校 Email 帳號格式不符合資料庫規則，請確認英數字及合法符號。';
       if(e?.message==='INVALID_NAME_LENGTH')return '姓名不可超過 60 字。';
-      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.14 相容規則。請勿反覆送出。';
+      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.15 相容規則。請勿反覆送出。';
       if(code==='unauthenticated')return '登入驗證已失效（unauthenticated）。請重新整理頁面，確認雲端連線後再試。';
       if(code==='unavailable'||code==='deadline-exceeded')return '雲端連線暫時異常（'+code+'）。請確認網路，先查詢是否已完成報名後再試。';
       if(code==='resource-exhausted')return 'Firebase 服務額度或資源限制（resource-exhausted）。請管理員檢查 Firebase 使用量。';
