@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會 V11.12｜水彩宴會版・座位遮罩姓名</title>
+  <title>長庚科技大學116年旺年會 V11.16｜水彩宴會版・未在場全場排除</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -2825,7 +2825,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
       <div id="lotteryWinnersBoard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       <details id="revokedDrawHistory119" class="hidden rounded-xl border border-[#CADFEE] bg-[#F3F9FE] p-3" hidden>
         <summary class="cursor-pointer font-bold text-[#193D58]">管理員｜中獎作廢紀錄</summary>
-        <p class="text-xs text-[#506D82] mt-2">未在場作廢者不會再被抽中同一獎項；其他獎項資格不變。作廢紀錄不公開，亦不列入正式得獎名單。</p>
+        <p class="text-xs text-[#506D82] mt-2">未在場作廢者將喪失本場活動所有後續抽獎資格（不受「排除已得獎者」選項影響）。作廢紀錄不公開，亦不列入正式得獎名單。</p>
         <div id="revokedDrawHistoryList119" class="mt-2 space-y-2"></div>
       </details>
     </section>
@@ -3233,7 +3233,13 @@ function phaseOpen(config,key,now=Date.now()){
     let currentSweepKey = null;
     let currentWinnerKey = null;
     let displayedWinnerId119 = null;
-    function voidedForPrize119(prize,participant){return Boolean((isAdminAuthenticated?privateData:publicData)?.voidedSeats?.[prize+'|'+seatKey52(participant)]);}
+    // V11.16: existing per-prize audit keys also imply event-wide exclusion.
+    function absentFromLottery1116(event,participant){
+      const seat=seatKey52(participant);
+      const account=String(participant.fAccount||'').toUpperCase();
+      return Object.entries(event?.voidedSeats||{}).some(([k,v])=>v===true&&k.endsWith('|'+seat)) ||
+        Boolean(account && (event?.revokedDraws||[]).some(a=>a.reason==='absent'&&String(a.winner?.fAccount||'').toUpperCase()===account));
+    }
     function clearRevokedDisplay119(){
       if(isLotterySpinning||!displayedWinnerId119||luckyDrawWinners.some(w=>w.id===displayedWinnerId119))return;
       displayedWinnerId119=null;currentWinnerKey=null;currentSweepKey=null;
@@ -3272,7 +3278,7 @@ function phaseOpen(config,key,now=Date.now()){
       document.getElementById("stagePrizeAmount").textContent=p?.amount==null?"":"獎金 "+formatPrizeAmount(p.amount);
       document.getElementById("jackpotQuotaStatus").textContent=p?`已抽出 ${usedCount(p.id,wins)} / ${p.quota} 名　｜　剩餘 ${left} 名`:"";
       const btn=document.getElementById("btnStartLottery"), cue=document.getElementById("stageCue");
-      const pool=p?getEligibleLotteryParticipants(document.getElementById("lotteryExcludeWinners").checked).filter(x=>!wins.some(w=>recordKey(w)===p.id&&w.fAccount===x.fAccount)&&!voidedForPrize119(p.name,x)):[];
+      const pool=p?getEligibleLotteryParticipants(document.getElementById("lotteryExcludeWinners").checked).filter(x=>!wins.some(w=>recordKey(w)===p.id&&w.fAccount===x.fAccount)):[];
       const state=(isLotterySpinning||prizeSaving)?"spinning":!isAdminAuthenticated?"locked":!isCloudConnected||!configReady?"offline":!phaseAllowed("lottery")?"closed":!p||left===0?"done":pool.length===0?"empty":"ready";
       btn.dataset.state=state;btn.disabled=state!=="ready";
       btn.lastElementChild.textContent=({spinning:"抽獎進行中",locked:"請先登入管理員",offline:"雲端連線中斷",closed:"抽獎尚未開放",done:"本獎項已抽完",empty:"尚無符合資格人員",ready:"開始抽獎"})[state];
@@ -3609,7 +3615,7 @@ function phaseOpen(config,key,now=Date.now()){
       }
       if(action==='waitlist'){require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');await setDoc(baseRef('waitlist_entries',d.fAccount),{...d,email:d.email.toLowerCase(),ownerUid:uid,createdAt:Date.now()});return {ok:true};}
       if(action==='checkin')return selfCheckin118(d);
-      if(action==='draw'){adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&!(e.voidedSeats||{})[d.prize+'|'+seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
+      if(action==='draw'){adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&!absentFromLottery1116(e,v)&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
       if(action==='revokeWinner'){
         adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');
         const prizeRef=baseRef('prize_results',d.prize);
@@ -4735,7 +4741,7 @@ function phaseOpen(config,key,now=Date.now()){
       const code=String(e?.code||'').replace(/^firestore\//,'');
       if(e?.message==='INVALID_EMAIL_FORMAT')return '學校 Email 帳號格式不符合資料庫規則，請確認英數字及合法符號。';
       if(e?.message==='INVALID_NAME_LENGTH')return '姓名不可超過 60 字。';
-      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.15 相容規則。請勿反覆送出。';
+      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.16 相容規則。請勿反覆送出。';
       if(code==='unauthenticated')return '登入驗證已失效（unauthenticated）。請重新整理頁面，確認雲端連線後再試。';
       if(code==='unavailable'||code==='deadline-exceeded')return '雲端連線暫時異常（'+code+'）。請確認網路，先查詢是否已完成報名後再試。';
       if(code==='resource-exhausted')return 'Firebase 服務額度或資源限制（resource-exhausted）。請管理員檢查 Firebase 使用量。';
@@ -5355,6 +5361,7 @@ function phaseOpen(config,key,now=Date.now()){
         if (!item || (isAdminAuthenticated && !isValidFAccountFormat(item.fAccount))) return false;
         const slotKey = `${item.table}-${item.seat}`;
         if (!publicSeatSlots[slotKey] || !checkedInSlots[slotKey]) return false;
+        if (absentFromLottery1116(isAdminAuthenticated?privateData:publicData,item)) return false;
         if (excludePreviousWinners && wonSet.has(item.fAccount.toUpperCase())) return false;
         return true;
       });
@@ -5369,7 +5376,7 @@ function phaseOpen(config,key,now=Date.now()){
       const excludeWinners = document.getElementById("lotteryExcludeWinners")?.checked ?? true;
       const chosen=selectedPrize();
       const already=new Set(luckyDrawWinners.filter(w=>chosen&&recordKey(w)===chosen.id).map(w=>w.fAccount));
-      const eligible = getEligibleLotteryParticipants(excludeWinners).filter(p=>!already.has(p.fAccount)&&(!chosen||!voidedForPrize119(chosen.name,p)));
+      const eligible = getEligibleLotteryParticipants(excludeWinners).filter(p=>!already.has(p.fAccount));
       document.getElementById("lotteryEligibleCount").textContent = eligible.length;
 
       const eligibleSeatMap = new Map();
@@ -5515,7 +5522,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(remainingPrize(prize,wins)===0)return showToast("此獎項名額已抽完。");
       const excludeWinners=document.getElementById("lotteryExcludeWinners").checked;
       const samePrizeWinners=new Set(wins.filter(w=>recordKey(w)===prize.id).map(w=>w.fAccount));
-      const eligible=getEligibleLotteryParticipants(excludeWinners).filter(p=>!samePrizeWinners.has(p.fAccount)&&!voidedForPrize119(prizeName,p));
+      const eligible=getEligibleLotteryParticipants(excludeWinners).filter(p=>!samePrizeWinners.has(p.fAccount));
       if (eligible.length === 0) {
         return showToast("目前沒有符合抽獎資格的已報到 F 帳號同仁！請先至「2. 當天報到簽到」辦理報到。");
       }
@@ -5648,7 +5655,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(!isAdminAuthenticated||isLotterySpinning||prizeSaving||!isCloudConnected)return;
       if(!phaseAllowed('lottery'))return showToast('請先開放抽獎。');
       const w=luckyDrawWinners.find(x=>x.id===id);if(!w)return showToast('此中獎紀錄已不存在。');
-      if(!window.confirm(`確定因得獎者未在場，取消 ${w.name} 的【${w.prize}】？\n此操作會保留作廢紀錄、恢復此獎項名額，並排除該人再次取得同一獎項。報到紀錄不變。`))return;
+      if(!window.confirm(`確定因得獎者未在場，取消 ${w.name} 的【${w.prize}】？\n此操作會保留作廢紀錄、恢復此獎項名額，並永久排除該人於本場活動的所有後續抽獎。其他已成立獎項及報到紀錄不變。`))return;
       prizeSaving=true;renderLotteryPage();
       try{
         await callBackend('revokeWinner',{id:w.id,prize:w.prize});
@@ -5658,7 +5665,7 @@ function phaseOpen(config,key,now=Date.now()){
         if(displayedWinnerId119===id||currentWinnerKey===seatKey52(w)){displayedWinnerId119=null;currentWinnerKey=null;currentSweepKey=null;document.getElementById('winnerCelebrationModal').classList.add('hidden');closePresidentShow();document.getElementById('stageCandidate').textContent='';document.getElementById('lotterySweepPreview').textContent='';}
         document.getElementById('lotteryLiveTicker').firstElementChild.textContent=`【${w.prize}】原中獎結果已作廢，請按「開始抽獎」重新抽出得主。`;
         document.getElementById('lotteryPrizeSelect').value=recordKey(w);
-        showToast('已取消中獎，獎項名額已恢復。');
+        showToast('已取消中獎，獎項名額已恢復；該人已排除本場所有後續抽獎。');
       }catch(e){console.error('Revoke winner',e);showToast('未能確認取消結果：'+(e.code||e.message||'請檢查連線')+'。請確認雲端清冊後再操作。');}
       finally{prizeSaving=false;renderLotteryPage();updateNavBadges();}
     };
