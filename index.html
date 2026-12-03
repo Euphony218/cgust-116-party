@@ -4023,8 +4023,39 @@ function phaseOpen(config,key,now=Date.now()){
         return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};}).catch(e=>{e.registrationStage='四文件原子報名交易（本人＋'+r.guests.length+'位陪同、'+r.seatKeys.length+'席）';throw e;});
       }
       if(action==='cancel'){
-        const r0=await getReg52(d.fAccount);require52(r0&&(admin||r0.cancelCode===d.cancelCode),'資料不符；跨裝置請洽管理員');const rr=regRef52(r0._docId);
-        return runTransaction(db,async t=>{const [s,rs]=await Promise.all([t.get(pubRef52()),t.get(rr)]);const r=readData(rs),p=readData(s);require52(r&&(admin||r.cancelCode===d.cancelCode),'資料不存在');require52(!r.seatKeys.some(k=>p.checkedInSlots[k]),'已報到，不可取消，請洽主辦單位');const slots={...p.slots};if(d.guestId){const g=r.guests.find(x=>x.id===d.guestId);require52(g,'查無陪同者');const guests=r.guests.filter(x=>x.id!==d.guestId),next={...r,guests,totalAmount:guests.reduce((n,x)=>n+x.fee,0)};next.seatKeys=regKeys52(next);for(const k of r.seatKeys)if(!next.seatKeys.includes(k))delete slots[k];t.set(rr,next);if(g.seatInfo||rr.id!==r.ownerUid)t.set(pubRef52(),mutationPublic52(p,slots,rr.id,r.ownerUid));return next;}for(const k of r.seatKeys)delete slots[k];t.delete(rr);t.delete(fRef52(r.fAccount));t.delete(emailRef52(r.email));t.set(pubRef52(),mutationPublic52(p,slots,rr.id,r.ownerUid));return {ok:true};});
+        let stage='查詢原報名紀錄';
+        try {
+          const r0=await getReg52(d.fAccount);require52(r0&&(admin||r0.cancelCode===d.cancelCode),'資料不符；跨裝置請洽管理員');const rr=regRef52(r0._docId);
+          if(d.guestId){
+            stage='查驗 V11.39 取消規則';await getDocFromServer(baseRef('system_state','cancel_rules_v1139'));
+            stage='取消陪同者與釋出座位的原子交易';
+            return await runTransaction(db,async t=>{
+              const [s,rs]=await Promise.all([t.get(pubRef52()),t.get(rr)]);const r=readData(rs),p=readData(s);
+              require52(r&&p&&(admin||r.cancelCode===d.cancelCode),'資料不存在或驗證失效');
+              require52(!r.seatKeys.some(k=>Object.hasOwn(p.checkedInSlots||{},k)),'已報到，不可自行取消，請洽主辦單位');
+              const g=r.guests.find(x=>x.id===d.guestId);require52(g,'該陪同者不存在或已取消，請重新查詢');
+              require52(r.guests.filter(x=>x.id===d.guestId).length===1,'陪同者識別資料重複，請洽管理員');
+              const guests=r.guests.filter(x=>x.id!==d.guestId);
+              const k=g.needsSeat&&g.seatInfo?seatKey52(g.seatInfo):null;
+              require52(!g.needsSeat||k,'陪同者座位資料不完整，請洽管理員');
+              if(k)require52(k!==seatKey52(r.mainSeat)&&r.seatKeys.includes(k)&&Object.hasOwn(p.slots,k),'座位資料不一致，請洽管理員');
+              const seatKeys=r.seatKeys.filter(v=>v!==k),totalAmount=r.totalAmount-g.fee;
+              require52(Number.isInteger(totalAmount)&&totalAmount>=0&&totalAmount===guests.reduce((n,x)=>n+x.fee,0),'原報名費用不一致，請洽管理員');
+              const changes={guests,totalAmount,seatKeys};
+              t.update(rr,changes);
+              if(k||rr.id!==r.ownerUid){
+                const slots={...p.slots},seatAliases={...p.seatAliases};
+                if(k){delete slots[k];delete seatAliases[k];}
+                const pubChanges={slots,seatAliases};
+                if(rr.id!==r.ownerUid)pubChanges.registrationMutation={id:rr.id,nonce:opaqueId52()};
+                t.update(pubRef52(),pubChanges);
+              }
+              return {...r,...changes,_docId:rr.id};
+            });
+          }
+          stage='取消整筆報名交易';
+          return await runTransaction(db,async t=>{const [s,rs]=await Promise.all([t.get(pubRef52()),t.get(rr)]);const r=readData(rs),p=readData(s);require52(r&&(admin||r.cancelCode===d.cancelCode),'資料不存在');require52(!r.seatKeys.some(k=>p.checkedInSlots[k]),'已報到，不可取消，請洽主辦單位');const slots={...p.slots};for(const k of r.seatKeys)delete slots[k];t.delete(rr);t.delete(fRef52(r.fAccount));t.delete(emailRef52(r.email));t.set(pubRef52(),mutationPublic52(p,slots,rr.id,r.ownerUid));return {ok:true};});
+        } catch(e){e.cancelStage=stage;throw e;}
       }
       if(action==='waitlist'){require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');await setDoc(baseRef('waitlist_entries',d.fAccount),{...d,email:d.email.toLowerCase(),ownerUid:uid,createdAt:Date.now()});return {ok:true};}
       if(action==='checkin')return selfCheckin118(d);
@@ -5449,16 +5480,22 @@ function phaseOpen(config,key,now=Date.now()){
       `;
     }
 
+    let cancelGuestBusy139=false;
     window.cancelSpecificGuest = async function(fAccount, cancelCode, guestId) {
+      if(cancelGuestBusy139)return;
+      if(!confirm('確定取消這位陪同者？將釋出其座位並重新計算費用。'))return;
       const fAccUpper = fAccount.toUpperCase();
+      cancelGuestBusy139=true;
+      const buttons=[...document.querySelectorAll('#cancelResultArea button')];buttons.forEach(b=>b.disabled=true);
       try {
         const updatedRegResult=await callBackend("cancel",{fAccount:fAccUpper,cancelCode,guestId});
         showToast("已取消該位陪同者並釋出座位，總金額已自動重算！");
         if (updatedRegResult) renderCancelManagementView(updatedRegResult);
       } catch (e) {
         console.error(e);
-        showToast("取消陪同者失敗，請確認驗證碼或網路狀態。");
-      }
+        const detail=e.code||e.message||'未知錯誤';
+        showToast('取消陪同者未完成｜'+(e.cancelStage||'查驗')+'｜'+detail+'。請重新查詢確認結果。',10000);
+      } finally {cancelGuestBusy139=false;buttons.forEach(b=>b.disabled=false);}
     };
 
     window.cancelEntireRegistration = async function(fAccount, cancelCode) {
