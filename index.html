@@ -2643,8 +2643,12 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 #activeTableDetailStage>div,#checkinExpandedTableStage>div{background:linear-gradient(145deg,#F9FDFF,#E8F6FC)!important;border-color:#B8DDEB!important;}
 </style>
 <style>#eventModeBanner[data-mode="formal"]{background:#E8F8F4!important;color:#17624C!important;border-color:#B0DDCE!important}</style>
+<style id="lottery-access-v1131">
+#btnStartLottery[hidden],#lotteryViewerStatus131[hidden],[data-lottery-admin131][hidden]{display:none!important}
+#lotteryViewerStatus131{width:90%;margin:8px auto;padding:12px 8px;border:2px solid #d5ab59;border-radius:18px;background:linear-gradient(120deg,#e1f5ff,#f4fbff 50%,#c4e8fb);color:#174777;font-weight:800;font-size:clamp(18px,2vw,30px);text-align:center;box-shadow:inset 0 0 0 2px #fff;cursor:default}
+</style>
 </head>
-<body data-page="register" class="min-h-screen flex flex-col"><div id="eventModeBanner" class="event-mode" hidden></div>
+<body data-page="register" class="min-h-screen flex flex-col">
 
 
   <!-- 頂部導覽列 -->
@@ -3063,11 +3067,11 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           <div class="px-4 py-2.5 rounded-xl bg-[#E9F0EA] border border-[#C6D8C9] text-sm font-bold text-[#4E6B54]">
             🎯 目前可抽獎報到人數：<span id="lotteryEligibleCount" class="text-xl font-serif">0</span> 人
           </div>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm font-medium text-[#35546D] cursor-pointer select-none">
+          <label data-lottery-admin131 hidden class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm font-medium text-[#35546D] cursor-pointer select-none">
             <input id="lotteryExcludeWinners" type="checkbox" checked onchange="renderLotteryPage()" class="w-4 h-4 accent-[#397DA8]" />
             <span>排除已得獎者</span>
           </label>
-          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm font-medium text-[#35546D] cursor-pointer select-none">
+          <label data-lottery-admin131 hidden class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-sm font-medium text-[#35546D] cursor-pointer select-none">
             <input id="lotterySoundToggle" type="checkbox" checked class="w-4 h-4 accent-[#397DA8]" />
             <span>🔊 跑燈音效</span>
           </label>
@@ -3080,7 +3084,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       </div>
       <!-- 獎項由程式固定，現場僅選擇本輪獎項 -->
       <div id="stageSelectorRow">
-        <label for="lotteryPrizeSelect">本輪抽獎獎項
+        <label for="lotteryPrizeSelect" data-lottery-admin131 hidden>本輪抽獎獎項
           <select id="lotteryPrizeSelect" onchange="handlePrizePresetChange()"></select>
         </label>
         <button type="button" id="stageFullscreenBtn" onclick="toggleStageFullscreen()">⛶ 全螢幕投影</button>
@@ -3091,15 +3095,16 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <div class="award-ribbon" aria-hidden="true"></div>
         <div id="stagePrizeAmount"></div>
         <p id="jackpotQuotaStatus" role="status"></p>
-        <button type="button" id="btnStartLottery" onclick="startFullHallLottery()" disabled data-state="locked"><span aria-hidden="true">✦</span><span>請先登入管理員</span></button>
+        <button type="button" id="btnStartLottery" onclick="startFullHallLottery()" hidden disabled data-state="locked"><span aria-hidden="true">✦</span><span>請先登入管理員</span></button>
+        <div id="lotteryViewerStatus131" role="status" aria-live="polite">等待長官抽獎</div>
         <div id="stageBurst" aria-hidden="true"></div>
-        <div id="stageCue" role="status" aria-live="polite">管理員登入後，邀請貴賓按下抽獎按鈕</div>
+        <div id="stageCue" role="status" aria-live="polite">得獎名單將於抽獎完成後更新。</div>
         <div id="stageCandidate"></div>
       </section>
 
       <!-- 跑燈進行中即時狀態橫幅 -->
       <div id="lotteryLiveTicker" class="mt-4 px-4 py-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] flex flex-wrap items-center justify-between gap-2">
-        <span class="text-sm font-semibold text-[#35546D]">準備就緒：請選擇獎項，再由貴賓按下「開始抽獎」</span>
+        <span class="text-sm font-semibold text-[#35546D]">得獎名單將於抽獎完成後更新。</span>
         <span id="lotterySweepPreview" class="font-mono text-base font-bold text-[#397DA8]"></span>
       </div>
     </section>
@@ -3137,7 +3142,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           <p class="text-sm text-[#506D82]">記錄本場活動已抽出之獎項與幸運得主，支援匯出得獎清冊</p>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="btnExportWinners" onclick="exportLotteryWinnersCSV()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#6E8B74] text-[#FFFFFF] hover:bg-[#5A7560] cursor-pointer">
+          <button type="button" id="btnExportWinners" data-lottery-admin131 hidden onclick="exportLotteryWinnersCSV()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#6E8B74] text-[#FFFFFF] hover:bg-[#5A7560] cursor-pointer">
             匯出得獎名單 (.csv)
           </button>
           <button type="button" id="btnClearWinners" hidden style="display:none" onclick="openClearWinnersModal()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-[#F9EFEA] text-[#B2564E] hover:bg-[#F2DDD7] border border-[#E8CFC9] cursor-pointer">
@@ -3409,7 +3414,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <p class="admin-subtitle">開放抽獎不會自動抽出得主，仍需管理員按下開始抽獎。</p>
       </div>
       <div id="adminDataPanel" class="admin-content">
-      <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>V11.29｜正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
+      <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>V11.31｜正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
       <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–54桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
@@ -3513,7 +3518,7 @@ function phaseOpen(config,key,now=Date.now()){
     const appId = PRODUCTION_APP_ID;
     const formerRehearsalLink129 = new URLSearchParams(location.search).has('rehearsal');
     if(formerRehearsalLink129){const u=new URL(location.href);u.searchParams.delete('rehearsal');history.replaceState(null,'',u.href);}
-    function eventModeUI(){const b=document.getElementById('eventModeBanner');b.hidden=false;b.dataset.mode='formal';b.textContent=formerRehearsalLink129?'原排演連結已停用｜目前為正式活動，送出即為正式報名':'正式活動｜V11.29｜所有報名、報到與抽獎使用同一資料區';document.getElementById('adminModeLabel').textContent='正式活動';}
+    function eventModeUI(){document.getElementById('adminModeLabel').textContent='正式活動｜V11.31';}
 
     let activeMainPage = "register"; // "register" | "checkin" | "lottery"
 
@@ -3577,6 +3582,8 @@ function phaseOpen(config,key,now=Date.now()){
     function activePrizes(){return normalizePrizes(livePrizes,luckyDrawWinners);}
     function selectedPrize(){return activePrizes().find(p=>p.id===document.getElementById("lotteryPrizeSelect").value);}
     function remainingPrize(p,wins){return Math.max(0,p.quota-usedCount(p.id,wins));}
+    // V11.31: only a verified non-anonymous admin session may operate the draw.
+    function lotteryAdminSession131(){const u=auth?.currentUser;return Boolean(isAdminAuthenticated&&u&&!u.isAnonymous&&u.uid===handledAuthUid52);}
     function refreshPrizeQuota(){
       const select=document.getElementById("lotteryPrizeSelect"), prev=select.value, prizes=activePrizes();
       const wins=luckyDrawWinners;
@@ -3589,8 +3596,14 @@ function phaseOpen(config,key,now=Date.now()){
       document.getElementById("jackpotQuotaStatus").textContent=p?`已抽出 ${usedCount(p.id,wins)} / ${p.quota} 名　｜　剩餘 ${left} 名`:"";
       const btn=document.getElementById("btnStartLottery"), cue=document.getElementById("stageCue");
       const pool=p?getEligibleLotteryParticipants(document.getElementById("lotteryExcludeWinners").checked).filter(x=>!wins.some(w=>recordKey(w)===p.id&&w.fAccount===x.fAccount)):[];
-      const state=(isLotterySpinning||prizeSaving)?"spinning":!isAdminAuthenticated?"locked":!isCloudConnected||!configReady?"offline":!phaseAllowed("lottery")?"closed":!p||left===0?"done":pool.length===0?"empty":"ready";
-      btn.dataset.state=state;btn.disabled=state!=="ready";
+      const state=!lotteryAdminSession131()?"locked":(isLotterySpinning||prizeSaving)?"spinning":!isCloudConnected||!configReady?"offline":!phaseAllowed("lottery")?"closed":!p||left===0?"done":pool.length===0?"empty":"ready";
+      btn.dataset.state=state;btn.disabled=state!=="ready";btn.hidden=!lotteryAdminSession131();
+      const viewer=document.getElementById('lotteryViewerStatus131');viewer.hidden=lotteryAdminSession131();
+      if(!lotteryAdminSession131()){
+        document.getElementById('stagePrizeName').textContent='幸運抽獎';document.getElementById('stagePrizeAmount').textContent='';document.getElementById('jackpotQuotaStatus').textContent='';document.getElementById('drawStage').classList.remove('president-stage');
+        viewer.textContent=!configReady||!isCloudConnected?'等待雲端同步':phaseAllowed('lottery')?'等待長官抽獎':'抽獎尚未開放';
+        cue.classList.remove('countdown');cue.textContent='得獎名單將於抽獎完成後更新。';return;
+      }
       btn.lastElementChild.textContent=({spinning:"抽獎進行中",locked:"請先登入管理員",offline:"雲端連線中斷",closed:"抽獎尚未開放",done:"本獎項已抽完",empty:"尚無符合資格人員",ready:"開始抽獎"})[state];
       if(!isLotterySpinning){cue.classList.remove("countdown");cue.textContent=({locked:"管理員登入後，邀請貴賓按下抽獎按鈕",offline:"請確認雲端連線",closed:"請管理員開放抽獎時段",done:"請選擇下一個尚有名額的獎項",empty:"請先完成報到",ready:"邀請貴賓按下按鈕 · 每次抽出 1 名"})[state]||"";}
     }
@@ -3602,16 +3615,20 @@ function phaseOpen(config,key,now=Date.now()){
     document.addEventListener("fullscreenchange",()=>{document.getElementById("stageFullscreenBtn").textContent=document.fullscreenElement?"⛶ 離開全螢幕":"⛶ 全螢幕投影";});
 
     function updateLotteryAccess() {
-      const allowed=isCloudConnected && isAdminAuthenticated && !isLotterySpinning && !prizeSaving;
+      const operator=lotteryAdminSession131();
+      const allowed=isCloudConnected && operator && !isLotterySpinning && !prizeSaving;
+      document.querySelectorAll('[data-lottery-admin131]').forEach(el=>el.hidden=!operator);
+      document.getElementById('lotterySoundToggle').disabled=!operator;
+      if(!operator){document.getElementById('lotteryLiveTicker').firstElementChild.textContent='觀賞模式｜得獎名單將於抽獎完成後更新。';document.getElementById('lotterySweepPreview').textContent='';}
       for(const id of ['btnStartLottery','lotteryExcludeWinners','lotteryPrizeSelect','btnClearWinners','btnExportWinners']) {
         const el=document.getElementById(id); if(el) el.disabled=!allowed;
       }
       const status=document.getElementById('lotteryAccessStatus');
-      status.textContent=isAdminAuthenticated?(phaseAllowed('lottery')?'管理員已登入｜抽獎已開放':'管理員已登入｜抽獎未開放'):'訪客觀賞模式｜僅管理員登入後可操作抽獎';
-      document.getElementById('lotteryLoginBtn').classList.toggle('hidden',isAdminAuthenticated);
-      document.getElementById('lotteryLogoutBtn').classList.toggle('hidden',!isAdminAuthenticated);
+      status.textContent=operator?(phaseAllowed('lottery')?'管理員已登入｜抽獎已開放':'管理員已登入｜抽獎未開放'):'訪客觀賞模式｜僅供查看得獎結果';
+      document.getElementById('lotteryLoginBtn').classList.toggle('hidden',operator);
+      document.getElementById('lotteryLogoutBtn').classList.toggle('hidden',!operator);
       document.getElementById('lotteryLogoutBtn').disabled=isLotterySpinning;
-      document.getElementById('lotteryDashboardBtn').classList.toggle('hidden',!isAdminAuthenticated);
+      document.getElementById('lotteryDashboardBtn').classList.toggle('hidden',!operator);
       document.getElementById('lotteryDashboardBtn').disabled=isLotterySpinning;
       refreshPrizeQuota();
     }
@@ -3918,7 +3935,7 @@ function phaseOpen(config,key,now=Date.now()){
       }
       if(action==='waitlist'){require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');await setDoc(baseRef('waitlist_entries',d.fAccount),{...d,email:d.email.toLowerCase(),ownerUid:uid,createdAt:Date.now()});return {ok:true};}
       if(action==='checkin')return selfCheckin118(d);
-      if(action==='draw'){adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
+      if(action==='draw'){adminOnly();require52(lotteryAdminSession131()&&await adminRole52(user)&&auth.currentUser?.uid===uid&&lotteryAdminSession131(),'管理員授權已失效，請重新登入');require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
       if(action==='revokeWinner'){
         adminOnly();await getDocFromServer(baseRef('system_state','rules_v1129'));require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');
         const prizeRef=baseRef('prize_results',d.prize);
@@ -5825,7 +5842,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     window.startFullHallLottery = async function() {
       if (isLotterySpinning) return;
-      if (!isAdminAuthenticated) return showToast("正式抽獎僅限管理員登入後操作。");
+      if (!lotteryAdminSession131()) return showToast("正式抽獎僅限已授權的管理員帳號操作。");
       if (!isCloudConnected) return showToast("雲端資料庫尚未連線，無法進行抽獎。");
 
       if(!phaseAllowed("lottery"))return showToast("抽獎尚未開放或已關閉。");
