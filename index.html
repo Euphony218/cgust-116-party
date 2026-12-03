@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會 V11.19｜桌次同步・全場抽獎投影</title>
+  <title>長庚科技大學116年旺年會</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -3148,7 +3148,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3.5 rounded-xl bg-[#294A66] text-[#FFFFFF] text-base font-medium shadow-lg border border-[#45657D]"></div>
 
   <script>
-    let initializeApp, getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, onSnapshot;
+    let initializeApp, getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, writeBatch, FieldPath, onSnapshot;
     let callBackend;
 
 
@@ -3558,39 +3558,55 @@ function phaseOpen(config,key,now=Date.now()){
     // No visitor reads private_event; Rules authorize the exact matching staff addition.
     function ciError1111(stage,error){error.checkinStage=stage;return error;}
     function ciNotice1111(message){const el=document.getElementById('checkinWriteDiagnostic');el.hidden=!message;el.textContent=message||'';}
+    // V11.22: server reads first, then atomic field-level batch. No transaction Verify writes.
+    // Rules check the latest state at commit; no stale whole-map overwrite and no private read by guests.
     async function selfCheckin118(d){
       let stage='查驗報到身分與時程';
       const uid=auth.currentUser?.uid;
       try {
         require52(uid&&phaseAllowed('checkin'),'報到未開放或尚未完成同步');
+        stage='驗證雲端 V11.22 規則版本';
+        await getDocFromServer(baseRef('system_state','checkin_rules_v1122'));
+        stage='查驗已驗證的報名紀錄';
         const cached=checkinRecord118&&checkinRecord118.fAccount===d.fAccount?checkinRecord118:(isAdminAuthenticated?await getReg52(d.fAccount):null);
         require52(cached&&cached._docId&&cached.fAccount===d.fAccount,'請先查詢並驗證報名紀錄');
         const rr=regRef52(cached._docId);
-        return await runTransaction(db,async t=>{
-          stage='讀取活動設定';const cs=await t.get(cfgRef52());
+        for(let attempt=0;attempt<2;attempt++){
+          stage='讀取活動設定、公開座位圖及已驗證報名紀錄';
+          const [cs,ps,rs]=await Promise.all([getDocFromServer(cfgRef52()),getDocFromServer(pubRef52()),getDocFromServer(rr)]);
           require52(phaseOpen(readData(cs),'checkin'),'雲端報到未開放');
-          stage='讀取公開座位圖';const ps=await t.get(pubRef52());
-          stage='讀取已驗證報名紀錄';const rs=await t.get(rr);
           const p=readData(ps),r=readData(rs);
           require52(auth.currentUser?.uid===uid,'登入身分已變更，請重新查詢');
           require52(p&&r&&r.fAccount===d.fAccount,'報名已取消或變更');
           stage='核對報名座位與報到狀態';
           require52(Array.isArray(r.seatKeys)&&r.seatKeys.length>=1,'報名資料缺少座位識別資料，請管理員核對');
-          const main=seatKey52(r.mainSeat),lit={...p.checkedInSlots},staff={...p.checkedInStaff};
+          const main=seatKey52(r.mainSeat),lit=p.checkedInSlots||{},staff=p.checkedInStaff||{};
           require52(d.target==='ALL'||r.seatKeys.includes(d.target),'座位不符');
-          const selected=r.seatKeys.filter(k=>d.target==='ALL'||d.target===k);let changed=false;
-          for(const k of selected){require52(['已預訂','已預訂・素食'].includes(p.slots[k]),'報名紀錄存在，但座位圖沒有相應的預訂座位，請管理員核對');if(lit[k]!==true){lit[k]=true;changed=true;}}
-          if(!changed){if(selected.includes(main))require52(!!staff[main],'座位已亮燈，但公開報到名單缺少本人紀錄，請管理員核對');return {...r,_docId:rr.id};}
-          if(selected.includes(main)&&p.checkedInSlots[main]!==true){
+          const selected=r.seatKeys.filter(k=>d.target==='ALL'||d.target===k);
+          for(const k of selected)require52(['已預訂','已預訂・素食'].includes(p.slots[k]),'報名紀錄存在，但座位圖沒有相應的預訂座位，請管理員核對');
+          const changed=selected.filter(k=>lit[k]!==true);
+          if(!changed.length){if(selected.includes(main))require52(!!staff[main],'座位已亮燈，但公開報到名單缺少本人紀錄，請管理員核對');return {...r,_docId:rr.id};}
+          const batch=writeBatch(db);
+          const fields=[new FieldPath('checkinMutation'),{id:rr.id,nonce:opaqueId52()}];
+          for(const k of changed)fields.push(new FieldPath('checkedInSlots',k),true);
+          if(changed.includes(main)){
             require52(!Object.hasOwn(staff,main),'公開報到名單與亮燈狀態不一致，請管理員核對');
-            const checkedInAt=Date.now();const entry={fAccount:r.fAccount,name:r.name,table:r.mainSeat.table,seat:r.mainSeat.seat,checkedInAt};
-            staff[main]={...entry,fAccount:main,name:'同仁'};
-            t.update(evtRef52(),{['checkedInStaff.'+r.fAccount]:entry});
+            const entry={fAccount:r.fAccount,name:r.name,table:r.mainSeat.table,seat:r.mainSeat.seat,checkedInAt:Date.now()};
+            fields.push(new FieldPath('checkedInStaff',main),{...entry,fAccount:main,name:'同仁'});
+            batch.update(evtRef52(),new FieldPath('checkedInStaff',r.fAccount),entry);
           }
-          t.update(pubRef52(),{checkedInSlots:lit,checkedInStaff:staff,checkinMutation:{id:rr.id,nonce:opaqueId52()}});
-          stage='提交報到交易（座位亮燈／本人抽獎資格）';
-          return {...r,_docId:rr.id};
-        });
+          batch.update(pubRef52(),...fields);
+          stage='提交原子批次報到（座位亮燈／本人抽獎資格）';
+          try{await batch.commit();return {...r,_docId:rr.id};}
+          catch(e){
+            // Retry only if another device actually changed one of our selected seats.
+            if(attempt===0&&e.code==='permission-denied'){
+              const fresh=readData(await getDocFromServer(pubRef52()));
+              if(fresh&&changed.some(k=>fresh.checkedInSlots?.[k]===true))continue;
+            }
+            throw e;
+          }
+        }
       }catch(e){throw ciError1111(stage,e);}
     }
     function pollGate52(){ /* V11.8: all phases use the same realtime configuration listener. */ }
@@ -3665,7 +3681,7 @@ function phaseOpen(config,key,now=Date.now()){
       try {
         ({ initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"));
         ({ getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"));
-        ({ getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"));
+        ({ getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, writeBatch, FieldPath, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"));
         const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
         callBackend=sparkAction52;
         auth = getAuth(app);
@@ -5167,7 +5183,7 @@ function phaseOpen(config,key,now=Date.now()){
       } catch (e) {
         console.error("Confirm check-in error:", e);
         const stage=e.checkinStage||'報到交易';const code=e.code||'local-error';
-        ciNotice1111('報到未完成（V11.11）\n失敗階段：'+stage+'\n錯誤代碼：'+code+'\n目前場次：'+appId+'\n'+(code==='permission-denied'?'已驗證的報名紀錄不代表報到寫入已獲授權。請確認已發布 V11.11 規則、報到仍開放；跨裝置請重新查詢並驗證取消碼。':'原因：'+(e.message||'請管理員核對資料。')));
+        ciNotice1111('報到未完成（V11.22）\n失敗階段：'+stage+'\n錯誤代碼：'+code+'\n目前場次：'+appId+'\n登入方式：'+(isAdminAuthenticated?'管理員':'一般報到')+'\n'+(code==='permission-denied'?(stage.includes('規則版本')?'雲端尚未允許 V11.22 版本驗證；請確認 Rules 已發布至正確專案。':'V11.22 雲端規則版本已通過驗證（若失敗階段在版本驗證之後）；請管理員核對該場次的公開亮燈及私有名單狀態，不要重新報名。'):'原因：'+(e.message||'請管理員核對資料。')));
         showToast('報到未完成，請查看報到區下方的詳細訊息。');
       }finally{checkinSubmitting118=false;}
     };
