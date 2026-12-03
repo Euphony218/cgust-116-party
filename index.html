@@ -2642,6 +2642,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 .round-table-surface.table-reserve .round-table-lazy-susan{background:#FFF7DCE8!important;}
 #activeTableDetailStage>div,#checkinExpandedTableStage>div{background:linear-gradient(145deg,#F9FDFF,#E8F6FC)!important;border-color:#B8DDEB!important;}
 </style>
+<style>#eventModeBanner[data-mode="formal"]{background:#E8F8F4!important;color:#17624C!important;border-color:#B0DDCE!important}</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col"><div id="eventModeBanner" class="event-mode" hidden></div>
 
@@ -2971,7 +2972,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             <input id="checkinFAccountInput" type="text" maxlength="10" placeholder="例：F000009999"
               oninput="this.value = this.value.toUpperCase()"
               onkeydown="if(event.key==='Enter') lookupCheckInGroup()"
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base font-mono font-bold text-[#193D58] uppercase focus:outline-none focus:border-[#397DA8]" />
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base font-mono font-bold text-[#193D58] uppercase focus:outline-none focus:border-[#397DA8]"  autocomplete="off" autocapitalize="characters" inputmode="text" />
             <button type="button" id="btnLookupCheckin" onclick="lookupCheckInGroup()"
               class="px-4 py-2.5 rounded-xl bg-[#397DA8] hover:bg-[#27658E] text-[#FFFFFF] text-sm font-bold shrink-0 cursor-pointer">
               查詢報到
@@ -3149,7 +3150,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       <div id="lotteryWinnersBoard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       <details id="revokedDrawHistory119" class="hidden rounded-xl border border-[#CADFEE] bg-[#F3F9FE] p-3" hidden>
         <summary class="cursor-pointer font-bold text-[#193D58]">管理員｜中獎作廢紀錄</summary>
-        <p class="text-xs text-[#506D82] mt-2">未在場作廢者將喪失本場活動所有後續抽獎資格（不受「排除已得獎者」選項影響）。作廢紀錄不公開，亦不列入正式得獎名單。</p>
+        <p class="text-xs text-[#506D82] mt-2">取消中獎後，獎項名額恢復；仍已報到且符合其他資格的人可以再次被抽中。下方紀錄僅管理員可見，可逐筆永久刪除。</p>
         <div id="revokedDrawHistoryList119" class="mt-2 space-y-2"></div>
       </details>
     </section>
@@ -3216,7 +3217,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       </div>
       <div id="confirmModalContent" class="space-y-3 text-base text-[#294A66]"></div>
       <div class="flex items-center justify-end gap-3 pt-3 border-t border-[#E1EDF5]">
-        <button onclick="closeModal('confirmSubmitModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#E4EFF8] text-[#35546D] hover:bg-[#CADFEE] cursor-pointer">返回修改</button>
+        <button id="btnReturnEdit128" onclick="closeModal('confirmSubmitModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#E4EFF8] text-[#35546D] hover:bg-[#CADFEE] cursor-pointer">返回修改</button>
         <button id="btnFinalSave" onclick="executeSaveRegistration()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#397DA8] text-[#FFFFFF] hover:bg-[#27658E] shadow-sm cursor-pointer">確定鎖定座位並存檔</button>
       </div>
     </div>
@@ -3351,7 +3352,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       <div class="flex items-center justify-between border-b border-[#E1EDF5] pb-3">
         <div>
           <h3 class="serif-title text-xl font-bold text-[#193D58]">管理員安全驗證登入</h3>
-          <p class="text-xs text-[#506D82] mt-0.5">Firebase 管理員安全驗證｜正式與排演場次使用同一管理員授權</p>
+          <p class="text-xs text-[#506D82] mt-0.5">Firebase 管理員安全驗證｜單一正式活動</p>
         </div>
         <button onclick="closeModal('adminLoginModal')" class="text-[#607C91] hover:text-[#193D58] text-xl cursor-pointer">✕</button>
       </div>
@@ -3385,7 +3386,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button id="btnSyncSeatMap" class="hidden" disabled>同步校正座位圖</button>
-          <span id="adminModeLabel" class="admin-mode-label"></span><button id="btnNewRehearsal" onclick="newRehearsal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#397DA8] text-white">建立新排演／排演歸零</button><button id="btnCopyRehearsal" onclick="copyRehearsal()" class="px-3 py-2 rounded-xl text-sm font-bold border" hidden>複製排演連結</button><button id="btnFormalMode" onclick="returnFormal()" class="px-3 py-2 rounded-xl text-sm font-bold border" hidden>返回正式活動</button>
+          <span id="adminModeLabel" class="admin-mode-label"></span>
           <button onclick="closeModal('adminDashboardModal')" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#E6F1FA] border border-[#BCD4E7]">返回活動頁面</button>
           <button onclick="exportAdminExcelCSV()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#6E8B74] text-[#FFFFFF] hover:bg-[#5A7560] shadow-sm cursor-pointer">
             匯出報到與發獎 Excel (.csv)
@@ -3408,7 +3409,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <p class="admin-subtitle">開放抽獎不會自動抽出得主，仍需管理員按下開始抽獎。</p>
       </div>
       <div id="adminDataPanel" class="admin-content">
-      <p class="admin-rehearsal-help">排演歸零採新場次隔離：座位、報到、獎項、候補與鎖定紀錄皆從空白開始；請分享同一場次網址。正式資料不會被刪除。</p><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
+      <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>V11.29｜正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
+      <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–54桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 flex-wrap">
@@ -3435,7 +3437,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3.5 rounded-xl bg-[#294A66] text-[#FFFFFF] text-base font-medium shadow-lg border border-[#45657D]"></div>
 
   <script>
-    let initializeApp, getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, writeBatch, FieldPath, onSnapshot;
+    let initializeApp, getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, writeBatch, FieldPath, onSnapshot, serverTimestamp;
     let callBackend;
 
 
@@ -3508,14 +3510,10 @@ function phaseOpen(config,key,now=Date.now()){
 }
 
     const PRODUCTION_APP_ID = "cgust-116-banquet-spark52";
-    const rehearsalId = new URLSearchParams(location.search).get('rehearsal');
-    const validRehearsal = rehearsalId && /^[a-f0-9]{16}$/.test(rehearsalId);
-    const appId = rehearsalId === null ? PRODUCTION_APP_ID : validRehearsal ? PRODUCTION_APP_ID+'-test-'+rehearsalId : PRODUCTION_APP_ID+'-invalid';
-    const rehearsalMode = rehearsalId !== null;
-    function eventModeUI(){const b=document.getElementById('eventModeBanner');b.hidden=!rehearsalMode;b.textContent=validRehearsal?'排演模式｜測試資料與正式活動完全分開｜場次 '+rehearsalId:'無效排演場次，請向管理員取得新連結';const l=document.getElementById('adminModeLabel');l.textContent=rehearsalMode?'目前：排演 '+rehearsalId:'目前：正式活動';document.getElementById('btnFormalMode').hidden=!rehearsalMode;document.getElementById('btnCopyRehearsal').hidden=!validRehearsal;}
-    window.newRehearsal=async function(){if(!isAdminAuthenticated||isLotterySpinning)return; if(!confirm('建立新的空白排演場次？舊排演資料將保留，正式資料不受影響。新場次須重新開放三個活動階段。'))return;const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');const u=new URL(location.href);u.searchParams.set('rehearsal',id);location.assign(u.href);};
-    window.copyRehearsal=async function(){if(!isAdminAuthenticated||!validRehearsal)return;try{await navigator.clipboard.writeText(location.href);showToast('已複製本輪排演連結，請所有測試者使用相同連結。');}catch{prompt('請複製排演連結',location.href);}};
-    window.returnFormal=()=>{if(!isAdminAuthenticated||isLotterySpinning)return;if(confirm('回到正式活動？排演資料不會帶入正式資料區。')){const u=new URL(location.href);u.searchParams.delete('rehearsal');location.assign(u.href);}};
+    const appId = PRODUCTION_APP_ID;
+    const formerRehearsalLink129 = new URLSearchParams(location.search).has('rehearsal');
+    if(formerRehearsalLink129){const u=new URL(location.href);u.searchParams.delete('rehearsal');history.replaceState(null,'',u.href);}
+    function eventModeUI(){const b=document.getElementById('eventModeBanner');b.hidden=false;b.dataset.mode='formal';b.textContent=formerRehearsalLink129?'原排演連結已停用｜目前為正式活動，送出即為正式報名':'正式活動｜V11.29｜所有報名、報到與抽獎使用同一資料區';document.getElementById('adminModeLabel').textContent='正式活動';}
 
     let activeMainPage = "register"; // "register" | "checkin" | "lottery"
 
@@ -3552,12 +3550,6 @@ function phaseOpen(config,key,now=Date.now()){
     let currentWinnerKey = null;
     let displayedWinnerId119 = null;
     // V11.16: existing per-prize audit keys also imply event-wide exclusion.
-    function absentFromLottery1116(event,participant){
-      const seat=seatKey52(participant);
-      const account=String(participant.fAccount||'').toUpperCase();
-      return Object.entries(event?.voidedSeats||{}).some(([k,v])=>v===true&&k.endsWith('|'+seat)) ||
-        Boolean(account && (event?.revokedDraws||[]).some(a=>a.reason==='absent'&&String(a.winner?.fAccount||'').toUpperCase()===account));
-    }
     function clearRevokedDisplay119(){
       if(isLotterySpinning||!displayedWinnerId119||luckyDrawWinners.some(w=>w.id===displayedWinnerId119))return;
       displayedWinnerId119=null;currentWinnerKey=null;currentSweepKey=null;
@@ -3796,8 +3788,16 @@ function phaseOpen(config,key,now=Date.now()){
     // ==================== Firebase 雲端連線與監聽 ====================
     // Spark 專用：資料庫交易 + Rules；完全不依賴 Cloud Functions。
     let unsubAdminRegs=null,unsubAdminWaitlist=null;
-    function stopAdminDataListeners(){if(unsubAdminRegs)unsubAdminRegs();if(unsubAdminWaitlist)unsubAdminWaitlist();unsubAdminRegs=unsubAdminWaitlist=null;}
-    function subscribeAdminData(){stopAdminDataListeners();if(!isAdminAuthenticated)return;const uid=auth.currentUser?.uid;const current=()=>isAdminAuthenticated&&auth.currentUser?.uid===uid;const fail=e=>{if(current()){console.error("Admin list sync",e);showToast("後台名單同步失敗：請確認此場次管理員讀取權限。");}};unsubAdminRegs=onSnapshot(regCollection52(),{includeMetadataChanges:true},snap=>{if(!current()||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;adminRegistrations=snap.docs.map(x=>({...x.data(),_docId:x.id})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));renderAdminDashboard();},fail);unsubAdminWaitlist=onSnapshot(collection(db,"artifacts",appId,"public","data","waitlist_entries"),{includeMetadataChanges:true},snap=>{if(!current()||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;adminWaitlist=snap.docs.map(x=>({...x.data(),_docId:x.id})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));renderAdminDashboard();},fail);}
+    let adminSyncGeneration127=0, adminSync127={regs:{state:'idle'},waitlist:{state:'idle'}};
+    const time127=v=>{const ms=typeof v==='number'?v:v?.toMillis?.();return Number.isFinite(ms)&&ms>0?new Date(ms).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'未記錄';};
+    const registrationTime129=r=>r.registeredAt?time127(r.registeredAt):time127(r.createdAt)+'（裝置時間）';
+    function adminStatus127(){const el=document.getElementById('adminCloudStatus127');if(!el)return;const fmt=(x)=>x.state==='ok'?`已確認 ${x.count} 筆｜${time127(x.at)}`:x.state==='error'?`讀取失敗（${x.code}）`:'尚未取得伺服器確認';el.textContent=`場次：正式活動\n資料路徑：artifacts/${appId}/public/data/private_registrations\n報名：${fmt(adminSync127.regs)}　候補：${fmt(adminSync127.waitlist)}`;}
+    function stopAdminDataListeners(){++adminSyncGeneration127;if(unsubAdminRegs)unsubAdminRegs();if(unsubAdminWaitlist)unsubAdminWaitlist();unsubAdminRegs=unsubAdminWaitlist=null;adminSync127={regs:{state:'idle'},waitlist:{state:'idle'}};adminStatus127();}
+    function applyAdminSnapshot127(kind,snap){const rows=snap.docs.map(x=>({...x.data(),_docId:x.id})).sort((a,b)=>(b.registeredAt?.toMillis?.()??b.createdAt??0)-(a.registeredAt?.toMillis?.()??a.createdAt??0));if(kind==='regs'){adminRegistrations=rows;for(const id of selected129)if(!rows.some(r=>r._docId===id))selected129.delete(id);}else adminWaitlist=rows;adminSync127[kind]={state:'ok',count:rows.length,at:Date.now()};adminStatus127();renderAdminDashboard();}
+    function adminFailure127(kind,e){adminSync127[kind]={state:'error',code:e?.code||e?.message||'unknown'};if(kind==='regs')adminRegistrations=[];else adminWaitlist=[];adminStatus127();renderAdminDashboard();console.error('Admin '+kind,e);}
+    function subscribeAdminData(){stopAdminDataListeners();if(!isAdminAuthenticated)return;const gen=adminSyncGeneration127,uid=auth.currentUser?.uid;const current=()=>gen===adminSyncGeneration127&&isAdminAuthenticated&&auth.currentUser?.uid===uid;const watch=(kind,ref)=>onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(!current())return;if(snap.metadata.fromCache||snap.metadata.hasPendingWrites){adminSync127[kind]={state:'idle'};adminStatus127();renderAdminDashboard();return;}applyAdminSnapshot127(kind,snap);},e=>{if(current())adminFailure127(kind,e);});unsubAdminRegs=watch('regs',regCollection52());unsubAdminWaitlist=watch('waitlist',collection(db,'artifacts',appId,'public','data','waitlist_entries'));adminStatus127();}
+    window.refreshAdmin127=async()=>{if(!isAdminAuthenticated)return;await loadAdminData();};
+    window.copyFormal127=async()=>{if(!isAdminAuthenticated)return;const u=new URL(location.href);u.search='';u.hash='';try{await navigator.clipboard.writeText(u.href);showToast('已複製正式活動網址');}catch(e){prompt('正式活動網址',u.href);}};
     let unsubPrivate=null, privateReady=false, publicData=null, privateData=null, gateBusy=false, publicRegistrationOpen=false;
     const baseRef=(...p)=>doc(db,'artifacts',appId,'public','data',...p);
     const cfgRef52=()=>baseRef('system_state','banquet_config');
@@ -3897,7 +3897,7 @@ function phaseOpen(config,key,now=Date.now()){
       }catch(e){throw ciError1111(stage,e);}
     }
     function pollGate52(){ /* V11.8: all phases use the same realtime configuration listener. */ }
-    function syncViews52(){if(!publicData)return;isCloudConnected=!isAdminAuthenticated||privateReady;publicSeatSlots=publicData.slots||{};checkedInSlots=publicData.checkedInSlots||{};const e=isAdminAuthenticated?(privateData||blankEvent52()):publicData;checkedInStaff=e.checkedInStaff||{};luckyDrawWinners=(e.luckyDrawWinners||[]).filter(w=>PRESET_PRIZES.some(p=>p[0]===w.prize));updateSyncBadge(isCloudConnected);if(isCloudConnected)hideSystemAlert();updateNavBadges();refreshPhaseAccess(true);refreshAllUI();if(activeMainPage==='checkin'){renderCheckinPage();if(checkinRecord118&&phaseAllowed('checkin')&&!checkinLookupBusy&&!checkinSubmitting118)renderCheckinActionCard(checkinRecord118);}if(!isLotterySpinning){clearRevokedDisplay119();renderLotteryPage();}}
+    function syncViews52(){if(!publicData)return;isCloudConnected=!isAdminAuthenticated||privateReady;publicSeatSlots=publicData.slots||{};checkedInSlots=publicData.checkedInSlots||{};const e=isAdminAuthenticated?(privateData||blankEvent52()):publicData;checkedInStaff=e.checkedInStaff||{};luckyDrawWinners=(e.luckyDrawWinners||[]).filter(w=>PRESET_PRIZES.some(p=>p[0]===w.prize));updateSyncBadge(isCloudConnected);if(isCloudConnected)hideSystemAlert();updateNavBadges();refreshPhaseAccess(true);refreshAllUI();if(activeMainPage==='checkin'){renderCheckinPage();if(checkinRecord118&&phaseAllowed('checkin')&&!checkinLookupBusy&&!checkinSubmitting118){if(!(checkinRecord118.seatKeys||regKeys52(checkinRecord118)).every(k=>publicSeatSlots[k])){checkinRecord118=null;document.getElementById('checkinResultCard').textContent='原報名已取消或變更，請重新查詢。';}else renderCheckinActionCard(checkinRecord118);}}if(!isLotterySpinning){clearRevokedDisplay119();renderLotteryPage();}}
     function validEmailForRules(e){return typeof e==='string'&&e.length<=120&&/^[a-z0-9._%+-]+@mail\.cgust\.edu\.tw$/.test(e);}
     async function sparkAction52(action,d={}){
       const user=auth.currentUser;require52(user,'請先登入');const uid=user.uid, admin=isAdminAuthenticated;
@@ -3907,9 +3907,10 @@ function phaseOpen(config,key,now=Date.now()){
       if(action==='exists'){return {exists:Boolean(await getReg52(d.fAccount))};}
       if(action==='lookup'){const r=await getReg52(d.fAccount);require52(r&&r.cancelCode===d.cancelCode,'資料不符；如已更換瀏覽器請洽管理員');return r;}
       if(action==='register'){
+        await getDocFromServer(baseRef('system_state','rules_v1129'));
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
-        return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),r);t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return r;});
+        return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};});
       }
       if(action==='cancel'){
         const r0=await getReg52(d.fAccount);require52(r0&&(admin||r0.cancelCode===d.cancelCode),'資料不符；跨裝置請洽管理員');const rr=regRef52(r0._docId);
@@ -3917,21 +3918,18 @@ function phaseOpen(config,key,now=Date.now()){
       }
       if(action==='waitlist'){require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');await setDoc(baseRef('waitlist_entries',d.fAccount),{...d,email:d.email.toLowerCase(),ownerUid:uid,createdAt:Date.now()});return {ok:true};}
       if(action==='checkin')return selfCheckin118(d);
-      if(action==='draw'){adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&!absentFromLottery1116(e,v)&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
+      if(action==='draw'){adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');const prizeRef=baseRef('prize_results',d.prize);return runTransaction(db,async t=>{const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);require52(phaseOpen(readData(cs),'lottery'),'抽獎未開放');require52(!ws.exists(),'此獎項已抽完');const p=readData(ps),e=readData(es),prev=e.luckyDrawWinners||[];require52(!prev.some(w=>w.prize===d.prize),'此獎項已抽完');const eligible=Object.values(e.checkedInStaff).filter(v=>isValidFAccountFormat(v.fAccount)&&p.slots[seatKey52(v)]&&p.checkedInSlots[seatKey52(v)]&&(!d.excludeWinners||!prev.some(w=>w.fAccount===v.fAccount)));require52(eligible.length,'無符合抽獎資格者');const winner=eligible[randomIndex(eligible.length)];const win={id:'win_'+crypto.randomUUID(),prize:d.prize,prizeId:prizeKey(d.prize),amount:null,fAccount:winner.fAccount,name:winner.name,table:winner.table,seat:winner.seat,drawnAt:Date.now()};const next={...e,luckyDrawWinners:[win,...prev]};t.set(prizeRef,win);t.set(evtRef52(),next);t.set(pubRef52(),publicMirror52(p,next));return win;});}
       if(action==='revokeWinner'){
-        adminOnly();require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');
+        adminOnly();await getDocFromServer(baseRef('system_state','rules_v1129'));require52(PRESET_PRIZES.some(x=>x[0]===d.prize),'獎項不符');
         const prizeRef=baseRef('prize_results',d.prize);
         return runTransaction(db,async t=>{
           const [ps,es,cs,ws]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(prizeRef)]);
-          require52(phaseOpen(readData(cs),'lottery'),'請先開放抽獎');
           const p=readData(ps),e=readData(es),w=readData(ws);require52(p&&e&&w&&w.id===d.id,'結果已變更，請重新確認得獎清冊');
           const old=e.luckyDrawWinners||[],pubOld=p.luckyDrawWinners||[],index=old.findIndex(x=>x.id===w.id);
           require52(index>=0&&pubOld[index]?.id===w.id&&old.filter(x=>x.id===w.id).length===1,'清冊不一致，請勿重抽');
-          const key=d.prize+'|'+seatKey52(w),voidedSeats={...(e.voidedSeats||{}),[key]:true};
-          require52(!(e.voidedSeats||{})[key],'此得獎紀錄已作廢');
           const audit={winner:w,index,reason:'absent',operatorUid:uid,revokedAt:Date.now()};
-          const next={...e,luckyDrawWinners:old.filter(x=>x.id!==w.id),voidedSeats,revokedDraws:[audit,...(e.revokedDraws||[])]};
-          t.set(evtRef52(),next);t.set(pubRef52(),{...p,luckyDrawWinners:pubOld.filter(x=>x.id!==w.id),voidedSeats});t.delete(prizeRef);
+          const next={...e,luckyDrawWinners:old.filter(x=>x.id!==w.id),voidedSeats:{},revokedDraws:[audit,...(e.revokedDraws||[])]};
+          t.set(evtRef52(),next);t.set(pubRef52(),{...p,luckyDrawWinners:pubOld.filter(x=>x.id!==w.id),voidedSeats:{}});t.delete(prizeRef);
           return {winner:w};
         });
       }
@@ -3941,7 +3939,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
     let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
-    function resetAuthViews52(){ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
+    function resetAuthViews52(){selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
     }
     function adminDiagnostic52(message){
@@ -3950,13 +3948,13 @@ function phaseOpen(config,key,now=Date.now()){
     }
     function adminError52(stage,e){
       const err=e?.code||'local-error';
-      const advice=err==='permission-denied'?'Firestore 拒絕此步驟。請確認專案 cgust-year-end-party 的已發布 Rules 支援排演路徑，並檢查正式區 admin_users 的授權。':err==='auth/invalid-credential'||err==='auth/wrong-password'||err==='auth/user-not-found'?'請確認管理員 Email 與密碼。':err==='auth/operation-not-allowed'?'請在 Firebase Authentication 啟用 Email/Password。':err==='auth/too-many-requests'?'登入嘗試過多，請稍後再試。':err==='auth/network-request-failed'||err==='unavailable'?'請確認網路與 Firebase 服務連線。':err==='ADMIN_NOT_AUTHORIZED'?'帳號已驗證，但正式區沒有 active=true 的管理員授權文件。':String(e?.message||e);
+      const advice=err==='permission-denied'?'Firestore 拒絕此步驟。請確認專案 cgust-year-end-party 的已發布 V11.29 Rules 支援正式活動路徑，並檢查正式區 admin_users 的授權。':err==='auth/invalid-credential'||err==='auth/wrong-password'||err==='auth/user-not-found'?'請確認管理員 Email 與密碼。':err==='auth/operation-not-allowed'?'請在 Firebase Authentication 啟用 Email/Password。':err==='auth/too-many-requests'?'登入嘗試過多，請稍後再試。':err==='auth/network-request-failed'||err==='unavailable'?'請確認網路與 Firebase 服務連線。':err==='ADMIN_NOT_AUTHORIZED'?'帳號已驗證，但正式區沒有 active=true 的管理員授權文件。':String(e?.message||e);
       return '失敗步驟：'+stage+'\n錯誤代碼：'+err+'\n'+advice+'\n場次：'+appId;
     }
     async function activateAdmin52(user,progress,stillCurrent){
       const step=async(label,fn)=>{progress(label);try{const result=await fn();if(!stillCurrent())throw Error('登入狀態已變更，請重新登入');return result;}catch(e){e.adminStage=label;throw e;}};
       await step('2/4 讀取正式區管理員 UID 授權',async()=>{if(!(await adminRole52(user))){const e=Error('未獲管理員授權');e.code='ADMIN_NOT_AUTHORIZED';throw e;}});
-      // Each read is isolated so an old ruleset denying rehearsal paths can be identified.
+      // Each read is isolated to identify permission failures.
       for(const [label,ref] of [['公開座位圖',pubRef52()],['私有活動資料',evtRef52()],['活動時程',cfgRef52()],['報名閘門',gateRef52()]]){
         await step('3/4 查驗場次讀取權限：'+label,()=>getDocFromServer(ref));
       }
@@ -3964,11 +3962,10 @@ function phaseOpen(config,key,now=Date.now()){
       try{await step('4/4 建立缺少的場次文件（不覆蓋既有資料）',()=>callBackend('initialize'));}catch(e){isAdminAuthenticated=false;throw e;}
     }
     async function initDatabase() {
-      if(rehearsalMode&&!validRehearsal){showSystemAlert("無效排演連結","請使用管理員提供的有效排演連結。");return;}
       try {
         ({ initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"));
         ({ getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"));
-        ({ getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, writeBatch, FieldPath, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"));
+        ({ getFirestore, collection, doc, getDoc, getDocFromServer, getDocs, getDocsFromServer, query, where, setDoc, deleteDoc, runTransaction, writeBatch, FieldPath, onSnapshot, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"));
         const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
         callBackend=sparkAction52;
         auth = getAuth(app);
@@ -4052,7 +4049,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(panel==='phase'){
         document.getElementById('phaseLoading').hidden=configReady;
         if(configReady)renderPhaseEditor();else document.getElementById('phaseEditor').replaceChildren();
-      }
+      }else{document.getElementById('adminSearchInput').value='';void loadAdminData();}
     };
     window.openPhaseControl=function(){if(!isAdminAuthenticated||isLotterySpinning)return;showAdminPanel('phase');};
     function renderPhaseEditor(){
@@ -5036,7 +5033,7 @@ function phaseOpen(config,key,now=Date.now()){
       const code=String(e?.code||'').replace(/^firestore\//,'');
       if(e?.message==='INVALID_EMAIL_FORMAT')return '學校 Email 帳號格式不符合資料庫規則，請確認英數字及合法符號。';
       if(e?.message==='INVALID_NAME_LENGTH')return '姓名不可超過 60 字。';
-      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員確認 Firebase 已發布的排演場次寫入規則及識別鎖權限。請勿反覆送出。';
+      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員確認 Firebase 已發布的目前場次寫入規則及識別鎖權限。請勿反覆送出。';
       if(code==='unauthenticated')return '登入驗證已失效（unauthenticated）。請重新整理頁面，確認雲端連線後再試。';
       if(code==='unavailable'||code==='deadline-exceeded')return '雲端連線暫時異常（'+code+'）。請確認網路，先查詢是否已完成報名後再試。';
       if(code==='resource-exhausted')return 'Firebase 服務額度或資源限制（resource-exhausted）。請管理員檢查 Firebase 使用量。';
@@ -5046,13 +5043,24 @@ function phaseOpen(config,key,now=Date.now()){
       if(String(e?.message||'')==='座位重複')return '您選擇的座位重複，請重新選位。';
       return '送出未成功（'+(code||'未分類錯誤')+'）。請聯絡管理員確認瀏覽器 Console 的錯誤資訊。';
     }
+    // V11.28: after a successful transaction, independently read the exact private document from the server.
+    // Pending verification is not a new submission. No local/cache-only receipt is issued.
+    let pendingRegistration128=null;
+    async function confirmSavedRegistration128(saved){
+      const ref=regRef52(saved._docId);
+      const snap=await getDocFromServer(ref);
+      const data=snap.data();
+      if(!snap.exists()||snap.metadata.fromCache||snap.metadata.hasPendingWrites||data.regId!==saved.regId||data.ownerUid!==saved.ownerUid||data.fAccount!==saved.fAccount){throw Error('REGISTRATION_VERIFICATION_PENDING');}
+      return {...data,_docId:snap.id,_confirmedAt:Date.now(),_eventId:appId};
+    }
     window.executeSaveRegistration = async function() {
-      if(!isCloudConnected || !isRegistrationOpen) return showToast("目前無法報名。");
+      if(!pendingRegistration128&&(!isCloudConnected || !isRegistrationOpen)) return showToast("目前無法報名。");
       const btn = document.getElementById("btnFinalSave");
       btn.disabled = true;
       btn.textContent = "雲端原子鎖定中...";
 
       try {
+        if(!pendingRegistration128){
         const regId = generateUniqueRegId();
         const cancelCode = generateCancelCode();
         const totalAmount = calculateTotalAmount();
@@ -5097,7 +5105,11 @@ function phaseOpen(config,key,now=Date.now()){
           createdAt: Date.now()
         };
 
-        const saved=await callBackend("register",{registration:newReg});
+        pendingRegistration128=await callBackend("register",{registration:newReg});
+        }
+        btn.textContent="向伺服器確認報名紀錄中...";
+        const saved=await confirmSavedRegistration128(pendingRegistration128);
+        pendingRegistration128=null;
         closeModal("confirmSubmitModal");
         showReceiptModal(saved);
 
@@ -5118,6 +5130,12 @@ function phaseOpen(config,key,now=Date.now()){
         renderBanquetHall();
       } catch (e) {
         console.error("Save transaction failed:", {code:e?.code||"unknown", name:e?.name||"Error"});
+        if(pendingRegistration128){
+          const msg=document.createElement('div');msg.id='pendingNotice128';msg.className='p-3 rounded-xl bg-[#FFF7E6] text-[#8A5A19]';msg.setAttribute('role','alert');
+          msg.textContent='交易已提交，但尚未完成伺服器回讀確認。請勿重新報名。請按「重新確認雲端紀錄」，或將報名編號 '+pendingRegistration128.regId+' 提供管理員查驗。場次：'+appId+'。錯誤：'+(e?.code||'verification-pending');
+          document.getElementById('pendingNotice128')?.remove();document.getElementById('confirmModalContent').prepend(msg);
+          return;
+        }
         closeModal("confirmSubmitModal");
         const msg = String(e?.message || "");
         if (msg === "DUPLICATE_F_ACCOUNT") {
@@ -5136,7 +5154,8 @@ function phaseOpen(config,key,now=Date.now()){
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "確定鎖定座位並存檔";
+        document.getElementById("btnReturnEdit128").disabled=Boolean(pendingRegistration128);
+        btn.textContent = pendingRegistration128?"重新確認雲端紀錄":"確定鎖定座位並存檔";
       }
     };
 
@@ -5154,6 +5173,11 @@ function phaseOpen(config,key,now=Date.now()){
       lastReceiptRegId = reg.regId;
       lastReceiptPlainText = [
         `【長庚科技大學116年旺年會 報名成功憑證】`,
+        `場次：正式活動`,
+        `資料場次 ID：${reg._eventId}`,
+        `報名文件 ID：${reg._docId}`,
+        `報名時間：${registrationTime129(reg)}`,
+        `雲端回讀確認時間（裝置時間）：${time127(reg._confirmedAt)}`,
         `報名編號：${reg.regId}`,
         `專屬取消碼：${reg.cancelCode}（請妥善保存，憑 F 帳號 + 取消碼可取消特定人或整筆重選）`,
         `報名同仁：${reg.name}（${reg.fAccount}／分機 ${reg.ext}）`,
@@ -5164,6 +5188,7 @@ function phaseOpen(config,key,now=Date.now()){
       ].join("\n");
 
       document.getElementById("receiptContent").innerHTML = `
+        <div class="p-2 rounded-xl bg-[#EEF4EF] text-[#4E6B54] text-sm" style="overflow-wrap:anywhere"><strong>✓ 已從 Firestore 伺服器讀回報名紀錄｜正式活動</strong><div>場次：${escapeHtml(reg._eventId)}</div><div>文件 ID：${escapeHtml(reg._docId)}</div><div>報名時間：${escapeHtml(registrationTime129(reg))}</div></div>
         <div class="grid grid-cols-2 gap-3">
           <div class="p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE]">
             <div class="text-xs text-[#506D82]">報名編號</div>
@@ -5338,7 +5363,7 @@ function phaseOpen(config,key,now=Date.now()){
         }
       } catch (e) {
         console.error(e);
-        showToast("取消整筆報名失敗，請確認權限或網路連線。");
+        showToast("取消整筆報名失敗："+(e.code||e.message||"未知原因"),8500);
       }
     };
 
@@ -5651,7 +5676,6 @@ function phaseOpen(config,key,now=Date.now()){
         if (!item || (isAdminAuthenticated && !isValidFAccountFormat(item.fAccount))) return false;
         const slotKey = `${item.table}-${item.seat}`;
         if (!publicSeatSlots[slotKey] || !checkedInSlots[slotKey]) return false;
-        if (absentFromLottery1116(isAdminAuthenticated?privateData:publicData,item)) return false;
         if (excludePreviousWinners && wonSet.has(item.fAccount.toUpperCase())) return false;
         return true;
       });
@@ -5918,7 +5942,7 @@ function phaseOpen(config,key,now=Date.now()){
       const history=document.getElementById('revokedDrawHistory119'), historyList=document.getElementById('revokedDrawHistoryList119');
       history.hidden=!isAdminAuthenticated;history.classList.toggle('hidden',!isAdminAuthenticated);
       if(!isAdminAuthenticated){historyList.replaceChildren();history.open=false;}
-      else {const records=privateData?.revokedDraws||[];historyList.innerHTML=records.length?records.map(a=>`<div class="rounded-lg border border-[#CADFEE] bg-white p-2 text-sm"><strong>${escapeHtml(a.winner.prize)}｜${escapeHtml(a.winner.name)}</strong>　未在場作廢<br><span class="text-xs text-[#506D82]">${escapeHtml(new Date(a.revokedAt).toLocaleString('zh-TW'))}｜${formatTableName(a.winner.table)} ${a.winner.seat}號席</span></div>`).join(''):'<p class="text-sm text-[#506D82]">尚無作廢紀錄。</p>';}
+      else {const records=privateData?.revokedDraws||[];historyList.innerHTML=records.length?records.map(a=>`<div class="rounded-lg border border-[#CADFEE] bg-white p-2 text-sm"><strong>${escapeHtml(a.winner.prize)}｜${escapeHtml(a.winner.name)}</strong>　${a.reason==='registration_cancelled'?'報名取消連動':'已取消中獎'} <button type="button" data-win-id="${escapeHtml(a.winner.id)}" onclick="purgeRevoked129(this.dataset.winId)" class="px-2 py-1 rounded-lg border text-xs font-bold text-[#B2564E]">永久刪除</button><br><span class="text-xs text-[#506D82]">${escapeHtml(new Date(a.revokedAt).toLocaleString('zh-TW'))}｜${formatTableName(a.winner.table)} ${a.winner.seat}號席</span></div>`).join(''):'<p class="text-sm text-[#506D82]">尚無作廢紀錄。</p>';}
       const board = document.getElementById("lotteryWinnersBoard");
       if (!board) return;
       if (luckyDrawWinners.length === 0) {
@@ -5935,7 +5959,7 @@ function phaseOpen(config,key,now=Date.now()){
           </div>
           <div class="text-right text-xs text-[#607C91]">
             <div>#${luckyDrawWinners.length - idx}</div>
-            ${isAdminAuthenticated?`<button type="button" data-win-id="${escapeHtml(w.id)}" onclick="revokeWinner119(this.dataset.winId)" ${isLotterySpinning||prizeSaving||!isCloudConnected||!phaseAllowed('lottery')?'disabled':''} class="mt-2 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[#C86D65] text-[#A84B40] bg-white" style="white-space:nowrap">未在場／取消中獎</button>`:''}
+            ${isAdminAuthenticated?`<button type="button" data-win-id="${escapeHtml(w.id)}" onclick="revokeWinner119(this.dataset.winId)" ${isLotterySpinning||prizeSaving||!isCloudConnected?'disabled':''} class="mt-2 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[#C86D65] text-[#A84B40] bg-white" style="white-space:nowrap">取消中獎</button>`:''}
             <div>${new Date(w.drawnAt || Date.now()).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}</div>
           </div>
         </div>
@@ -5943,10 +5967,9 @@ function phaseOpen(config,key,now=Date.now()){
     }
 
     window.revokeWinner119=async function(id){
-      if(!isAdminAuthenticated||isLotterySpinning||prizeSaving||!isCloudConnected)return;
-      if(!phaseAllowed('lottery'))return showToast('請先開放抽獎。');
+      if(!isAdminAuthenticated||isLotterySpinning||prizeSaving||maintenance129||!isCloudConnected)return;
       const w=luckyDrawWinners.find(x=>x.id===id);if(!w)return showToast('此中獎紀錄已不存在。');
-      if(!window.confirm(`確定因得獎者未在場，取消 ${w.name} 的【${w.prize}】？\n此操作會保留作廢紀錄、恢復此獎項名額，並永久排除該人於本場活動的所有後續抽獎。其他已成立獎項及報到紀錄不變。`))return;
+      if(!window.confirm(`確定取消 ${w.name} 的【${w.prize}】？\n此操作會保留作廢紀錄、恢復此獎項名額，該人仍可依現行資格再次被抽中。其他有效獎項及報到紀錄不變。`))return;
       prizeSaving=true;renderLotteryPage();
       try{
         await callBackend('revokeWinner',{id:w.id,prize:w.prize});
@@ -5956,7 +5979,7 @@ function phaseOpen(config,key,now=Date.now()){
         if(displayedWinnerId119===id||currentWinnerKey===seatKey52(w)){displayedWinnerId119=null;currentWinnerKey=null;currentSweepKey=null;document.getElementById('winnerCelebrationModal').classList.add('hidden');closePresidentShow();document.getElementById('stageCandidate').textContent='';document.getElementById('lotterySweepPreview').textContent='';}
         document.getElementById('lotteryLiveTicker').firstElementChild.textContent=`【${w.prize}】原中獎結果已作廢，請按「開始抽獎」重新抽出得主。`;
         document.getElementById('lotteryPrizeSelect').value=recordKey(w);
-        showToast('已取消中獎，獎項名額已恢復；該人已排除本場所有後續抽獎。');
+        showToast('已取消中獎，獎項名額已恢復；該人仍可依資格再次抽獎。');
       }catch(e){console.error('Revoke winner',e);showToast('未能確認取消結果：'+(e.code||e.message||'請檢查連線')+'。請確認雲端清冊後再操作。');}
       finally{prizeSaving=false;renderLotteryPage();updateNavBadges();}
     };
@@ -6056,7 +6079,6 @@ function phaseOpen(config,key,now=Date.now()){
       if(isLotterySpinning||manualAdminLogin52)return;
       if(!email||!pwd)return showToast('請輸入管理員帳號與密碼。');
       if(!auth||!db)return adminDiagnostic52('Firebase 尚未載入，請確認網路後重新整理。');
-      if(rehearsalMode&&!validRehearsal)return adminDiagnostic52('無效排演連結。');
       const btn=document.getElementById('btnAdminLogin');
       manualAdminLogin52=true;++authEpoch52;btn.disabled=true;btn.textContent='驗證中...';
       let stage='1/4 Firebase Email/Password 登入',authenticated=false;
@@ -6090,6 +6112,7 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     window.adminSignOut = async function() {
+      if(maintenance129)return showToast('批次取消進行中，請待作業完成');selected129.clear();
       ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       if(isLotterySpinning||prizeSaving) return showToast("請等待本輪操作完成。");
       stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
@@ -6141,29 +6164,13 @@ function phaseOpen(config,key,now=Date.now()){
       }catch(e){console.error('Seat aliases backfill',e);showToast('遮罩姓名同步未完成：'+(e.code||e.message)+'。可重新執行補齊。');}
       finally{b.disabled=false;b.textContent='補齊既有座位遮罩姓名';}
     };
-    async function loadAdminData() {
-      if (!isAdminAuthenticated) return;
-      try {
-        const uid=auth.currentUser?.uid;
-        const regsSnap = await getDocsFromServer(regCollection52());
-        if(!isAdminAuthenticated||auth.currentUser?.uid!==uid)return;
-        const regs = [];
-        regsSnap.forEach(d => regs.push({...d.data(),_docId:d.id}));
-        regs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        adminRegistrations = regs;
-
-        const wlSnap = await getDocsFromServer(collection(db, "artifacts", appId, "public", "data", "waitlist_entries"));
-        if(!isAdminAuthenticated||auth.currentUser?.uid!==uid)return;
-        const wls = [];
-        wlSnap.forEach(d => wls.push({...d.data(),_docId:d.id}));
-        wls.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        adminWaitlist = wls;
-
-        renderAdminDashboard();
-      } catch (e) {
-        console.error("Load admin data error:", e);
-        showToast("讀取管理員後台資料失敗，請確認 Firestore Security Rules 已授權管理員 list 權限。");
-      }
+    async function loadAdminData(){
+      if(!isAdminAuthenticated)return;
+      // Restart listeners to recover from terminal permission/network errors. Each stream confirms independently.
+      subscribeAdminData();const gen=adminSyncGeneration127,uid=auth.currentUser?.uid;
+      const current=()=>isAdminAuthenticated&&auth.currentUser?.uid===uid&&gen===adminSyncGeneration127;
+      const read=async(kind,ref)=>{try{const snap=await getDocsFromServer(ref);if(current()&&adminSync127[kind].state!=='ok')applyAdminSnapshot127(kind,snap);}catch(e){if(current()&&adminSync127[kind].state!=='ok')adminFailure127(kind,e);}};
+      await Promise.all([read('regs',regCollection52()),read('waitlist',collection(db,'artifacts',appId,'public','data','waitlist_entries'))]);
     }
 
     window.switchAdminTab = function(tab) {
@@ -6179,7 +6186,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     function renderAdminDashboard() {
       updateAdminRegStatusButton();
-      let totalGroups = adminRegistrations.length;
+      let totalGroups = adminSync127.regs.state==='ok'?adminRegistrations.length:'—';
       let totalSeatedPeople = 0;
       let totalUnseatedInfants = 0;
       let grandTotalFee = 0;
@@ -6200,19 +6207,19 @@ function phaseOpen(config,key,now=Date.now()){
         </div>
         <div class="p-3 rounded-xl bg-[#FFFFFF] border border-[#CADFEE]">
           <div class="text-xs text-[#506D82]">實際佔位總人數（含主桌12席）</div>
-          <div class="serif-title text-xl font-bold text-[#4E6B54] mt-0.5">${totalSeatedPeople} 人</div>
+          <div class="serif-title text-xl font-bold text-[#4E6B54] mt-0.5">${adminSync127.regs.state==='ok'?totalSeatedPeople:'—'} 人</div>
         </div>
         <div class="p-3 rounded-xl bg-[#FFFFFF] border border-[#CADFEE]">
           <div class="text-xs text-[#506D82]">不佔位嬰幼兒（未滿1歲）</div>
-          <div class="serif-title text-xl font-bold text-[#8C7A68] mt-0.5">${totalUnseatedInfants} 人</div>
+          <div class="serif-title text-xl font-bold text-[#8C7A68] mt-0.5">${adminSync127.regs.state==='ok'?totalUnseatedInfants:'—'} 人</div>
         </div>
         <div class="p-3 rounded-xl bg-[#FFF3DF] border border-[#E6C794]">
           <div class="text-xs text-[#8A5A19]">線上候補登記</div>
-          <div class="serif-title text-xl font-bold text-[#8A5A19] mt-0.5">${adminWaitlist.length} 組</div>
+          <div class="serif-title text-xl font-bold text-[#8A5A19] mt-0.5">${adminSync127.waitlist.state==='ok'?adminWaitlist.length:'—'} 組</div>
         </div>
         <div class="p-3 rounded-xl bg-[#F9F1EE] border border-[#E8CFC9]">
           <div class="text-xs text-[#8C534C]">應收款總金額</div>
-          <div class="serif-title text-xl font-bold text-[#A85D55] mt-0.5">NT$ ${grandTotalFee.toLocaleString()}</div>
+          <div class="serif-title text-xl font-bold text-[#A85D55] mt-0.5">NT$ ${adminSync127.regs.state==='ok'?grandTotalFee.toLocaleString():'—'}</div>
         </div>
       `;
 
@@ -6221,9 +6228,13 @@ function phaseOpen(config,key,now=Date.now()){
 
     window.renderAdminTable = function() {
       const kw = (document.getElementById("adminSearchInput").value || "").trim().toLowerCase();
+      document.getElementById("adminBulk129").style.display=activeAdminTab==="regs"?"flex":"none";
       const thead = document.getElementById("adminTableHead");
       const tbody = document.getElementById("adminTableBody");
 
+      if(adminSync127[activeAdminTab==='waitlist'?'waitlist':'regs'].state!=='ok'){
+        thead.replaceChildren();tbody.innerHTML='<tr><td class="py-8 text-center">名單尚未取得雲端確認，請查看上方同步狀態並重新讀取。</td></tr>';document.getElementById('adminRowCount').textContent='未確認';return;
+      }
       if (activeAdminTab === "waitlist") {
         thead.innerHTML = `
           <tr class="border-b-2 border-[#CADFEE] text-[#35546D] bg-[#F3F9FE]">
@@ -6264,7 +6275,7 @@ function phaseOpen(config,key,now=Date.now()){
 
       thead.innerHTML = `
         <tr class="border-b-2 border-[#CADFEE] text-[#35546D] bg-[#F3F9FE]">
-          <th class="py-2.5 px-2.5">報名編號</th>
+          <th class="py-2.5 px-2.5">勾選</th><th class="py-2.5 px-2.5">報名編號</th><th class="py-2.5 px-2.5">報名時間（臺灣）</th>
           <th class="py-2.5 px-2.5">F 帳號</th>
           <th class="py-2.5 px-2.5">主報名人</th>
           <th class="py-2.5 px-2.5">分機 / Email</th>
@@ -6284,8 +6295,9 @@ function phaseOpen(config,key,now=Date.now()){
 
       document.getElementById("adminRowCount").textContent = `顯示 ${filtered.length} / ${adminRegistrations.length} 筆紀錄`;
 
+      updateSelection129();
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-[#607C91]">目前尚無符合條件的報名紀錄</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-[#607C91]">目前尚無符合條件的報名紀錄</td></tr>`;
         return;
       }
 
@@ -6293,6 +6305,7 @@ function phaseOpen(config,key,now=Date.now()){
         const vegTag = r.mainSeat.table === VEGETARIAN_TABLE ? "(素食桌)" : "";
         const tableStr = `${formatTableName(r.mainSeat.table)}${vegTag}`;
         const isChecked = Boolean(checkedInStaff[r.fAccount.toUpperCase()]);
+        const anyChecked127=(r.seatKeys||regKeys52(r)).some(k=>checkedInSlots[k]===true)||isChecked;
         const peopleList = [
           `<div class="font-semibold text-[#193D58]">・${escapeHtml(r.name)}（本人・${tableStr} ${r.mainSeat.seat}號${dietTag(r.mainSeat)}）</div>`,
           ...(r.guests || []).map(g => {
@@ -6305,7 +6318,8 @@ function phaseOpen(config,key,now=Date.now()){
 
         return `
           <tr class="hover:bg-[#F3F9FE]">
-            <td class="py-2.5 px-2.5 font-mono font-semibold text-[#294A66]">${escapeHtml(r.regId)}</td>
+            <td class="py-2.5 px-2.5"><input type="checkbox" aria-label="勾選報名" data-reg-id="${escapeHtml(r._docId)}" ${selected129.has(r._docId)?"checked":""} onchange="toggleSelection129(this.dataset.regId,this.checked)" style="width:18px;height:18px;accent-color:#397DA8"></td>
+            <td class="py-2.5 px-2.5 font-mono font-semibold text-[#294A66]">${escapeHtml(r.regId)}</td><td class="py-2.5 px-2.5 text-xs" style="white-space:nowrap">${escapeHtml(registrationTime129(r))}</td>
             <td class="py-2.5 px-2.5 font-mono font-bold text-[#6E8B74]">${escapeHtml(r.fAccount)}</td>
             <td class="py-2.5 px-2.5 font-bold text-[#193D58]">${escapeHtml(r.name)}</td>
             <td class="py-2.5 px-2.5 text-[#46677C]">分機 ${escapeHtml(r.ext)}<br/><span class="text-xs">${escapeHtml(r.email)}</span></td>
@@ -6317,15 +6331,58 @@ function phaseOpen(config,key,now=Date.now()){
                 ? `<span class="block px-2 py-0.5 rounded bg-[#FFF7E6] text-[#B87D2E] text-xs font-bold border border-[#E6C794]">✨ 已報到</span>`
                 : `<button onclick="adminQuickCheckIn('${escapeHtml(r.fAccount)}')" class="block w-full px-2.5 py-1 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] border border-[#C6D8C9] text-xs font-bold cursor-pointer">代辦報到</button>`
               }
-              <button onclick="cancelEntireRegistration('${escapeHtml(r.fAccount)}', '${escapeHtml(r.cancelCode)}')" class="block w-full px-2.5 py-1 rounded-lg bg-[#F9EFEA] text-[#B2564E] hover:bg-[#F2DDD7] border border-[#E8CFC9] text-xs cursor-pointer">
-                刪除釋出
-              </button>
+              <button onclick="adminDelete127('${escapeHtml(r._docId)}')" class="block w-full px-2.5 py-1 rounded-lg bg-[#F9EFEA] text-[#B2564E] border text-xs font-bold">取消整組報名</button>
             </td>
           </tr>
         `;
       }).join("");
     };
 
+    const selected129=new Set();
+    let maintenance129=false;
+    function updateSelection129(){const el=document.getElementById('selectedCount129');if(el)el.textContent=`已選 ${selected129.size} 組`;}
+    function ready129(){return isAdminAuthenticated&&adminSync127.regs.state==='ok'&&isCloudConnected&&!maintenance129&&!isLotterySpinning&&!prizeSaving;}
+    window.toggleSelection129=(id,checked)=>{if(!ready129())return;checked?selected129.add(id):selected129.delete(id);updateSelection129();};
+    window.clearSelection129=()=>{selected129.clear();renderAdminTable();};
+    window.selectVisible129=()=>{if(!ready129())return showToast('請先確認雲端名單');document.querySelectorAll('#adminTableBody input[data-reg-id]').forEach(x=>selected129.add(x.dataset.regId));renderAdminTable();};
+    window.selectAll129=()=>{if(!ready129())return showToast('請先確認雲端名單');adminRegistrations.forEach(r=>selected129.add(r._docId));renderAdminTable();};
+    window.selectRow129=()=>{if(!ready129())return showToast('請先確認雲端名單');const n=document.getElementById('adminRow129').value;if(n==='')return showToast('請選擇排別');const tables=n==='0'?[0]:HALL_ROWS[Number(n)-1].filter(t=>t!==null);adminRegistrations.filter(r=>(r.seatKeys||regKeys52(r)).some(k=>tables.includes(Number(k.split('-')[0])))).forEach(r=>selected129.add(r._docId));renderAdminTable();};
+    function allClosed129(c){return ['registration','checkin','lottery'].every(k=>c?.phases?.[k]?.mode==='closed');}
+    async function cancelGroup129(id,expected){
+      await getDocFromServer(baseRef('system_state','rules_v1129'));
+      return runTransaction(db,async t=>{
+        const rr=regRef52(id),[ps,es,rs,cs]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(rr),t.get(cfgRef52())]);
+        const p=readData(ps),e=readData(es),r=readData(rs);require52(allClosed129(readData(cs)),'請先關閉報名、報到、抽獎三項功能');
+        if(!r)return 'missing';require52(p&&e&&r.fAccount===expected.fAccount&&r.regId===expected.regId,'報名已變更，請重新選取');
+        const fk=fRef52(r.fAccount),ek=emailRef52(r.email);const wins=(e.luckyDrawWinners||[]).filter(w=>w.fAccount===r.fAccount);
+        const refs=wins.map(w=>baseRef('prize_results',w.prize));const [fs,ems,...ws]=await Promise.all([t.get(fk),t.get(ek),...refs.map(x=>t.get(x))]);
+        require52(!fs.exists()||lockRegId52(fs.data())===id,'F帳號鎖屬於其他報名，請核對');require52(!ems.exists()||lockRegId52(ems.data())===id,'Email鎖屬於其他報名，請核對');
+        wins.forEach((w,i)=>require52(!ws[i].exists()||ws[i].data().id===w.id,'獎項文件不一致，請核對'));
+        const ids=new Set(wins.map(w=>w.id)),keys=r.seatKeys||regKeys52(r),slots={...p.slots},aliases={...p.seatAliases},lit={...p.checkedInSlots},pubStaff={...p.checkedInStaff},staff={...e.checkedInStaff};
+        for(const k of keys){delete slots[k];delete aliases[k];delete lit[k];}delete pubStaff[seatKey52(r.mainSeat)];delete staff[r.fAccount];
+        const audit=wins.map(w=>({winner:w,index:(e.luckyDrawWinners||[]).findIndex(x=>x.id===w.id),reason:'registration_cancelled',operatorUid:auth.currentUser.uid,revokedAt:Date.now()}));
+        t.update(pubRef52(),{slots,seatAliases:aliases,checkedInSlots:lit,checkedInStaff:pubStaff,luckyDrawWinners:(p.luckyDrawWinners||[]).filter(w=>!ids.has(w.id)),voidedSeats:{}});
+        t.update(evtRef52(),{checkedInStaff:staff,luckyDrawWinners:(e.luckyDrawWinners||[]).filter(w=>!ids.has(w.id)),revokedDraws:[...audit,...(e.revokedDraws||[])],voidedSeats:{}});
+        t.delete(rr);if(fs.exists())t.delete(fk);if(ems.exists())t.delete(ek);refs.forEach((ref,i)=>{if(ws[i].exists())t.delete(ref);});return 'deleted';
+      });
+    }
+    async function cancelSelected129(ids){
+      if(!ready129())return showToast('請先確認雲端名單，並等待目前操作完成');
+      const targets=ids.map(id=>adminRegistrations.find(r=>r._docId===id)).filter(Boolean);if(!targets.length)return showToast('尚未勾選報名');
+      if(!allClosed129(phaseConfig))return showToast('請先關閉報名、報到及抽獎三項功能');
+      if(!confirm(`即將永久取消 ${targets.length} 組正式報名（含眷屬），釋出座位、移除報到與有效中獎，恢復獎項名額。
+請先匯出備份。確認繼續？`))return;
+      if(targets.length>1&&prompt(`請輸入「取消${targets.length}組」確認批次刪除`)!==`取消${targets.length}組`)return;
+      maintenance129=true;let done=0,missing=0,fail='';const el=document.getElementById('bulkStatus129');
+      try{for(const item of targets){el.textContent=`處理中 ${done+missing}/${targets.length} 組`;try{const result=await cancelGroup129(item._docId,item);if(result==='deleted')done++;else missing++;selected129.delete(item._docId);}catch(e){fail=`${item.regId}：${e.code||e.message}`;break;}}}finally{maintenance129=false;await loadAdminData();try{const [p,e]=await Promise.all([getDocFromServer(pubRef52()),getDocFromServer(evtRef52())]);publicData=readData(p);privateData=readData(e);syncViews52();}catch(e){console.error(e);}el.textContent=`已取消 ${done} 組；原已不存在 ${missing} 組；未處理 ${targets.length-done-missing} 組${fail?'｜停止原因：'+fail:''}`;updateSelection129();}
+    }
+    window.bulkCancel129=()=>cancelSelected129([...selected129]);
+    window.adminDelete127=id=>cancelSelected129([id]);
+    window.purgeRevoked129=async function(id){
+      if(!isAdminAuthenticated||!isCloudConnected||isLotterySpinning||prizeSaving||maintenance129)return;
+      if(!confirm('永久刪除此筆已取消的中獎紀錄？此操作不可復原，不影響任何有效中獎及報到。'))return;
+      prizeSaving=true;try{await getDocFromServer(baseRef('system_state','rules_v1129'));await runTransaction(db,async t=>{const [es,ps]=await Promise.all([t.get(evtRef52()),t.get(pubRef52())]);const e=readData(es),p=readData(ps);require52(e&&p,'活動資料不存在');const old=e.revokedDraws||[];require52(old.some(a=>a.winner.id===id),'已取消紀錄不存在');t.update(evtRef52(),{revokedDraws:old.filter(a=>a.winner.id!==id),voidedSeats:{}});if(Object.keys(p.voidedSeats||{}).length)t.update(pubRef52(),{voidedSeats:{}});});privateData=readData(await getDocFromServer(evtRef52()));syncViews52();showToast('已從雲端永久刪除該筆取消中獎紀錄');}catch(e){showToast('刪除失敗：'+(e.code||e.message));}finally{prizeSaving=false;renderLotteryPage();}
+    };
     window.adminQuickCheckIn = async function(fAccount) {
       await confirmCheckInMembers(fAccount, "ALL");
       renderAdminTable();
@@ -6350,10 +6407,11 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     window.exportAdminExcelCSV = function() {
-      if (!isAdminAuthenticated) return showToast("僅管理員可匯出報表。");
+      if (!isAdminAuthenticated||adminSync127.regs.state!=='ok') return showToast("請先確認雲端報名名單同步成功再匯出。");
 
       const headers = [
         "報名編號",
+        "報名時間（臺灣）",
         "專屬取消碼",
         "桌次",
         "桌別屬性",
@@ -6382,6 +6440,7 @@ function phaseOpen(config,key,now=Date.now()){
           table: r.mainSeat.table,
           seat: r.mainSeat.seat,
           regId: r.regId,
+          createdAt:r.registeredAt??r.createdAt, serverRecorded:!!r.registeredAt,
           cancelCode: r.cancelCode,
           personName: r.name,
           roleCategory: r.mainSeat.table === VIP_HEAD_TABLE ? "受邀長官本人" : "教職員本人",
@@ -6402,6 +6461,7 @@ function phaseOpen(config,key,now=Date.now()){
             table: g.seatInfo ? g.seatInfo.table : r.mainSeat.table,
             seat: g.seatInfo ? g.seatInfo.seat : 99,
             regId: r.regId,
+            createdAt:r.registeredAt??r.createdAt, serverRecorded:!!r.registeredAt,
             cancelCode: r.cancelCode,
             personName: g.name,
             roleCategory: g.roleLabel || "一般眷屬",
@@ -6430,6 +6490,7 @@ function phaseOpen(config,key,now=Date.now()){
               : "一般桌";
         rows.push([
           item.regId,
+          time127(item.createdAt)+(item.serverRecorded?"":"（裝置時間）"),
           item.cancelCode,
           formatTableName(item.table),
           tableAttr,
