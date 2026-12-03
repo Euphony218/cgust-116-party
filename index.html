@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會 V11.16｜水彩宴會版・未在場全場排除</title>
+  <title>長庚科技大學116年旺年會 V11.19｜桌次同步・全場抽獎投影</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -2320,6 +2320,43 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
 #page-lottery #stageCandidate:empty{display:none!important;}
 @media(max-width:650px){#page-lottery #drawStage,#page-lottery #drawStage.president-stage{background-size:auto 100%!important;padding:14px 8px 50px!important;min-height:310px!important;}#page-lottery #btnStartLottery{width:95%!important;letter-spacing:0!important;padding:10px!important;}#page-lottery #stagePrizeName{letter-spacing:.02em!important;gap:4px!important;}#page-lottery #drawStage .award-ribbon{width:75%;}#page-lottery #stageCue:not(.countdown):before,#page-lottery #stageCue:not(.countdown):after{padding:0 .25em;}}
 </style>
+<style id="v1119-floorplan">
+.phase-card{display:grid;gap:14px}.phase-card h3{font-weight:800}.phase-state{font-weight:700;color:#28566e}.phase-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phase-actions button{border-radius:10px;font-weight:800;border:1px solid;padding:10px}.phase-open{background:#d8f2e4;color:#176344;border-color:#84c6a7!important}.phase-close{background:#ffe5df;color:#a13d30;border-color:#e8aa9e!important}
+.gala-mini:before{width:60px!important;height:60px!important}.gala-mini>div.mini-label{width:60px!important;height:60px!important}.gala-mini .mini-special{font-size:10px!important;line-height:1.1!important;color:#244c64!important;white-space:nowrap}.hall-empty{min-width:0;pointer-events:none}
+#vipHeadTableContainer .vip-big-table-wrapper{width:260px!important;height:260px!important;aspect-ratio:1!important}#vipHeadTableContainer .vip-big-table-surface,#vipHeadTableContainer .vip-big-lazy-susan{border-radius:50%!important;aspect-ratio:1!important}#vipHeadTableContainer .vip-big-table-surface{width:128px!important;height:128px!important}#vipHeadTableContainer .vip-big-lazy-susan{width:86px!important;height:86px!important}
+.vip-ring{--ring:148px;position:relative;width:var(--ring);height:var(--ring);margin:0 auto;aspect-ratio:1;isolation:isolate}.vip-ring-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60%;height:60%;border-radius:50%;border:2px solid #e0b56b;background:#fff1d0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px;font-weight:800;color:#80521e;line-height:1.05}.vip-ring-center small{font-size:10px}.vip-ring>span{position:absolute!important;left:calc(50% + var(--dx));top:calc(50% + var(--dy));transform:translate(-50%,-50%);width:calc(var(--ring)*.16)!important;height:calc(var(--ring)*.16)!important;font-size:10px!important;border:1px solid #ffffff;z-index:2;line-height:1;display:flex;align-items:center;justify-content:center}
+#lotteryHallGrid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important;max-height:none!important;overflow:visible!important;padding:4px!important;background:#f5fbfd!important;border:1px solid #c5dce7!important;box-shadow:none!important}
+.lot-circle{--cell:clamp(54px,calc((100dvh - 340px)/8),91px);height:var(--cell);position:relative;isolation:isolate;border-radius:9px;background:#fffdf6;border:1px solid #d6e5eb;min-width:0}.lot-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--cell)*.61);height:calc(var(--cell)*.61);border-radius:50%;background:#F5F0CD;border:1px solid #c8ae72;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.03;gap:1px;color:#173c53;white-space:nowrap;font-weight:800}.lot-center .mini-number{font-size:clamp(12px,calc(var(--cell)*.22),20px);font-weight:900}.lot-center .mini-special{font-size:clamp(8px,calc(var(--cell)*.126),12px);font-weight:700;letter-spacing:-.025em}.table-committee .lot-center{background:#B1F0F7;border-color:#60adbb}.table-veg .lot-center{background:#8BDFDD;border-color:#4caa9c}.table-reserve .lot-center{background:#FFE394;border-color:#b69643}
+.lot-seat-dot{position:absolute;left:calc(50% + var(--dx));top:calc(50% + var(--dy));transform:translate(-50%,-50%);width:calc(var(--cell)*.17);height:calc(var(--cell)*.17);border-radius:50%;background:#d4e1e6;color:#456275;font-size:clamp(6px,calc(var(--cell)*.105),10px);font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;border:1px solid #fff;z-index:2}.lot-seat-dot.lottery-dot-eligible,.lottery-vip-ring .lottery-dot-eligible{background:#429d72!important;color:#fff!important}.lot-seat-dot.lottery-dot-sweep,.lottery-vip-ring .lottery-dot-sweep{background:#ffce32!important;color:#402900!important;box-shadow:0 0 0 2px #ffb800,0 0 12px 4px #ffc225!important;z-index:5;transform:translate(-50%,-50%) scale(1.25)!important}.lot-seat-dot.lottery-dot-winner,.lottery-vip-ring .lottery-dot-winner{background:#ec493b!important;color:white!important;box-shadow:0 0 0 2px #ffda57,0 0 12px 4px #f46540!important;z-index:6;transform:translate(-50%,-50%) scale(1.35)!important}.lot-circle.is-sweep,.lottery-vip-ring.is-sweep{outline:2px solid #f4ae00;outline-offset:-1px}.lot-circle.is-winner,.lottery-vip-ring.is-winner{outline:3px solid #e74635;outline-offset:-2px}
+#lotteryVipTableRow>div{display:flex!important;align-items:center;justify-content:center;gap:8px;padding:0!important;background:transparent!important;border:none!important;max-width:none!important}.lottery-vip-ring{--ring:clamp(65px,9dvh,89px);margin:0}.lottery-vip-ring>span{font-size:7px!important}.lottery-vip-ring .vip-ring-center{font-size:11px}.lottery-vip-ring .vip-ring-center small{font-size:8px}
+#page-lottery:not(.hidden){display:grid!important;grid-template-columns:minmax(240px,1fr) minmax(0,3.05fr)!important;gap:8px!important;max-width:none!important;padding:8px!important;align-items:start;scroll-margin-top:0}#page-lottery>section{margin:0!important;padding:9px!important;outline:none!important}#page-lottery>section:first-child{grid-column:1!important;grid-row:1!important}#page-lottery>section:nth-child(2){grid-column:2!important;grid-row:1!important;position:relative}#page-lottery>section:nth-child(3){grid-column:1/-1!important;grid-row:2!important}#page-lottery>section:nth-child(2)>*{margin-block:3px!important}#page-lottery>section:nth-child(2)>div:first-child{gap:3px!important}#page-lottery>section:nth-child(2) h3{font-size:14px!important}#page-lottery .regular-hall-label{display:none}#page-lottery .vip-front-zone{padding:0!important;margin:2px 0!important;background:transparent!important;border:0!important}#page-lottery .gala-stage-ribbon{padding:2px!important;margin:0 auto!important;max-width:58%!important}#page-lottery .gala-stage-ribbon span{font-size:12px!important}#page-lottery>section:first-child>div:first-child{padding-bottom:4px!important;gap:6px!important}#page-lottery>section:first-child h2{font-size:17px!important;line-height:1.3}#page-lottery>section:first-child>div:first-child>div:first-child p{display:none}#page-lottery>section:first-child>div:first-child>div:first-child>div{flex-wrap:wrap;gap:4px!important}#page-lottery>section:first-child>div:first-child>div:nth-child(2){gap:4px!important}#page-lottery>section:first-child>div:nth-child(2){margin:5px 0!important;padding:6px!important;gap:4px!important;font-size:12px}#page-lottery #stageSelectorRow{display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding:5px 0!important;margin:0!important}#page-lottery #stageSelectorRow label{width:100%}#page-lottery #stageSelectorRow select{width:100%;min-width:0!important}#page-lottery #drawStage,#page-lottery #drawStage.president-stage{min-height:0!important;padding:10px 5px!important;background-size:cover!important}#page-lottery #drawStage>div:first-child{font-size:11px!important;letter-spacing:0!important}#page-lottery #stagePrizeName{font-size:clamp(20px,2vw,32px)!important;letter-spacing:0!important}#page-lottery #stagePrizeName:before,#page-lottery #stagePrizeName:after{width:20px!important;height:32px!important}#page-lottery #drawStage .award-ribbon{height:18px!important}#page-lottery #stagePrizeAmount{font-size:20px!important}#page-lottery #btnStartLottery{font-size:clamp(18px,2vw,30px)!important;min-height:64px!important;width:95%!important;padding:8px!important;letter-spacing:0!important}#page-lottery #stageCue,#page-lottery #stageCandidate{font-size:14px!important;line-height:1.25!important;min-height:0!important}#page-lottery #lotteryLiveTicker{margin:6px 0!important;padding:7px!important;display:block!important}#lotterySweepPreview{display:block;font-size:14px!important;color:#195374!important;overflow-wrap:anywhere}#page-lottery #lotteryWinnersBoard{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
+@media(min-width:900px){body[data-page=lottery] .gala-header{position:relative!important}body[data-page=lottery] .gala-header>div{padding-top:4px!important;padding-bottom:4px!important;gap:3px!important}body[data-page=lottery] .gala-header .school-logo{width:45px!important}body[data-page=lottery] .gala-header h1{font-size:21px!important}body[data-page=lottery] .gala-header nav button{min-height:32px!important;padding:4px!important;font-size:13px!important}body[data-page=lottery] .gala-header nav{padding:1px!important}body[data-page=lottery] .gala-motto{display:none!important}}
+@media(max-width:899px){#page-lottery:not(.hidden){grid-template-columns:1fr!important}#page-lottery>section:first-child,#page-lottery>section:nth-child(2),#page-lottery>section:nth-child(3){grid-column:1!important;grid-row:auto!important}#lotteryHallGrid{min-width:450px}#page-lottery>section:nth-child(2){overflow-x:auto}.lot-circle{--cell:62px}}
+.vip-ring>span:nth-child(2){--dx:calc(var(--ring)*0.00000);--dy:calc(var(--ring)*-0.40000);}
+.vip-ring>span:nth-child(3){--dx:calc(var(--ring)*0.20000);--dy:calc(var(--ring)*-0.34641);}
+.vip-ring>span:nth-child(4){--dx:calc(var(--ring)*0.34641);--dy:calc(var(--ring)*-0.20000);}
+.vip-ring>span:nth-child(5){--dx:calc(var(--ring)*0.40000);--dy:calc(var(--ring)*0.00000);}
+.vip-ring>span:nth-child(6){--dx:calc(var(--ring)*0.34641);--dy:calc(var(--ring)*0.20000);}
+.vip-ring>span:nth-child(7){--dx:calc(var(--ring)*0.20000);--dy:calc(var(--ring)*0.34641);}
+.vip-ring>span:nth-child(8){--dx:calc(var(--ring)*0.00000);--dy:calc(var(--ring)*0.40000);}
+.vip-ring>span:nth-child(9){--dx:calc(var(--ring)*-0.20000);--dy:calc(var(--ring)*0.34641);}
+.vip-ring>span:nth-child(10){--dx:calc(var(--ring)*-0.34641);--dy:calc(var(--ring)*0.20000);}
+.vip-ring>span:nth-child(11){--dx:calc(var(--ring)*-0.40000);--dy:calc(var(--ring)*0.00000);}
+.vip-ring>span:nth-child(12){--dx:calc(var(--ring)*-0.34641);--dy:calc(var(--ring)*-0.20000);}
+.vip-ring>span:nth-child(13){--dx:calc(var(--ring)*-0.20000);--dy:calc(var(--ring)*-0.34641);}
+.lot-circle>span:nth-child(2){--dx:calc(var(--cell)*0.00000);--dy:calc(var(--cell)*-0.40000);}
+.lot-circle>span:nth-child(3){--dx:calc(var(--cell)*0.23511);--dy:calc(var(--cell)*-0.32361);}
+.lot-circle>span:nth-child(4){--dx:calc(var(--cell)*0.38042);--dy:calc(var(--cell)*-0.12361);}
+.lot-circle>span:nth-child(5){--dx:calc(var(--cell)*0.38042);--dy:calc(var(--cell)*0.12361);}
+.lot-circle>span:nth-child(6){--dx:calc(var(--cell)*0.23511);--dy:calc(var(--cell)*0.32361);}
+.lot-circle>span:nth-child(7){--dx:calc(var(--cell)*0.00000);--dy:calc(var(--cell)*0.40000);}
+.lot-circle>span:nth-child(8){--dx:calc(var(--cell)*-0.23511);--dy:calc(var(--cell)*0.32361);}
+.lot-circle>span:nth-child(9){--dx:calc(var(--cell)*-0.38042);--dy:calc(var(--cell)*0.12361);}
+.lot-circle>span:nth-child(10){--dx:calc(var(--cell)*-0.38042);--dy:calc(var(--cell)*-0.12361);}
+.lot-circle>span:nth-child(11){--dx:calc(var(--cell)*-0.23511);--dy:calc(var(--cell)*-0.32361);}
+
+.lot-seat-dot.bg-\[\#C86D65\],.lottery-vip-ring .bg-\[\#C86D65\]{background:#c86d65;color:white} #lotteryHallGrid .lot-center .mini-special{font-size:clamp(8px,calc(var(--cell)*.14),12px)!important} #lotteryHallGrid .lot-center{width:calc(var(--cell)*.66);height:calc(var(--cell)*.66)}
+</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col"><div id="eventModeBanner" class="event-mode" hidden></div>
 
@@ -2458,7 +2495,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
               <label class="block text-sm font-semibold text-[#35546D] mb-1">參加者姓名 <span class="text-[#C86D65]">*</span></label>
               <input id="inputName" type="text" placeholder="請輸入真實姓名" oninput="handleMainInput()"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base text-[#193D58] placeholder-[#ACA397] focus:outline-none focus:border-[#397DA8] focus:bg-[#FFFFFF] transition" />
-              <p id="committeeHint" class="committee-hint" hidden>福委專屬桌：請優先選擇第 28、35 桌；若已滿或需與非委員同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人請選長官大主桌，陪同者請選一般桌次</p>
+              <p id="committeeHint" class="committee-hint" hidden>福委專屬桌：請優先選擇第 21、28、35 桌；若已滿或需與非委員同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人請選長官大主桌，陪同者請選一般桌次</p>
             </div>
           </div>
 
@@ -2536,7 +2573,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
         </button>
       </section>
 
-      <!-- 選位區：長官大主桌 + 宴會廳 53 桌實景圓桌平面圖（佔 8 欄） -->
+      <!-- 選位區：長官大主桌 + 宴會廳 54 桌實景圓桌平面圖（佔 8 欄） -->
       <section id="seatSelectionSection" class="hidden lg:col-span-8 bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] shadow-sm p-5 sm:p-6">
         <!-- 圖例與統計列 -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E1EDF5]">
@@ -2560,11 +2597,11 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
             </span>
             <span class="flex items-center gap-1.5 text-[#4A6850]">
               <span class="w-3.5 h-3.5 rounded-full bg-[#628368] inline-block"></span>
-              素食桌 (第 21 桌)
+              素食桌 (第 14 桌)
             </span>
             <span class="flex items-center gap-1.5 text-[#7A7269]">
               <span class="w-3.5 h-3.5 rounded-full bg-[#968E84] inline-block"></span>
-              預備桌 (第 53 桌)
+              預備桌 (第 54 桌)
             </span>
           </div>
         </div>
@@ -2587,23 +2624,23 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
           <span id="hallTargetHint" class="text-[#506D82]">請先點選下方桌次卡片，再於展開的大圓桌中點擊綠燈空位</span>
         </div>
 
-        <div class="special-table-note">第 28、35 桌｜福委專屬桌　・　第 21 桌｜🌱 素食桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
-        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 21 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
+        <div class="special-table-note">第 21、28、35 桌｜福委專屬桌　・　第 14 桌｜🌱 素食桌　・　<span class="veg-label">🌱 紫色座位＝個別素食</span></div>
+        <div id="mealOverflow" class="meal-overflow" hidden><label for="nextMeal">第 14 桌已滿｜下一位選位者餐別：</label><select id="nextMeal"><option value="meat">葷食</option><option value="veg">🌱 素食</option></select><small>每次選位後回到葷食，請逐人選擇。</small></div>
         <!-- 桌次快速篩選器 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-[#506D82] font-medium">快速篩選：</span>
-            <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 53 桌 (7×7+4)</button>
-            <button onclick="filterTables('veg')" id="filter-veg" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">🌱 素食桌 (21桌)</button>
+            <button onclick="filterTables('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-lg bg-[#397DA8] text-[#FFFFFF] font-medium cursor-pointer">全部 54 桌 (7×7+5)</button>
+            <button onclick="filterTables('veg')" id="filter-veg" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">🌱 素食桌 (14桌)</button>
             <button onclick="filterTables('1-21')" id="filter-1-21" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">前區 (01–21桌)</button>
             <button onclick="filterTables('22-42')" id="filter-22-42" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">中區 (22–42桌)</button>
-            <button onclick="filterTables('43-53')" id="filter-43-53" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–53桌)</button>
+            <button onclick="filterTables('43-54')" id="filter-43-54" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] cursor-pointer">後區 (43–54桌)</button>
             <button onclick="filterTables('available')" id="filter-available" class="filter-chip px-3 py-1.5 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] cursor-pointer">僅看尚有空位</button>
           </div>
         </div>
 
         <!-- 上半部：一行 7 桌迷你圓點選桌總覽 -->
-        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
+        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–54 桌 · 不含長官大主桌</small></div>
         <div id="banquetHallContainer" class="max-h-[420px] overflow-y-auto pr-1 space-y-3.5 pb-2"></div>
 
         <!-- 下半部：點選桌次後展開的置中大圓桌與 10 席明細 -->
@@ -2641,7 +2678,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
           </div>
         </div>
 
-        <div class="special-table-note">🌱 第21桌為素食專桌；其他桌次紫色外框／🌱 標示個別素食。第28、35桌為福委專屬。</div>
+        <div class="special-table-note">🌱 第14桌為素食專桌；其他桌次紫色外框／🌱 標示個別素食。第21、28、35桌為福委專屬。</div>
         <!-- F 帳號報到輸入 -->
         <div class="space-y-3">
           <label class="block text-sm font-bold text-[#35546D]">請輸入報名同仁 F 帳號（共 10 碼）</label>
@@ -2708,8 +2745,8 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
 
         <div class="vip-front-zone" aria-label="舞臺前獨立長官大主桌"><div id="checkinVipTableBox" class="max-w-lg mx-auto"></div></div>
 
-        <!-- 53 桌報到亮燈 7 欄網格 -->
-        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
+        <!-- 54 桌報到亮燈 7 欄網格 -->
+        <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–54 桌 · 不含長官大主桌</small></div>
         <div id="checkinHallGrid" class="max-h-[520px] overflow-y-auto pr-1 space-y-3"></div>
 
         <!-- 點選桌次展開亮燈大圓桌 -->
@@ -2784,7 +2821,7 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
     <!-- 中央大舞台：全場參與者座位跑燈矩陣 -->
     <section class="bg-[#FFFFFF] rounded-2xl border border-[#CADFEE] shadow-sm p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="serif-title text-lg font-bold text-[#193D58]">全場座位跑燈燈陣（舞台前長官主桌 ＋ 第 01～53 桌）</h3>
+        <h3 class="serif-title text-lg font-bold text-[#193D58]">全場座位跑燈燈陣（舞台前長官主桌 ＋ 第 01～54 桌）</h3>
         <div class="flex items-center gap-4 text-xs font-medium text-[#46677C]">
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full lottery-dot-eligible inline-block"></span>具抽獎資格座位（已報到 F 帳號）</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#F59E0B] inline-block"></span>跑燈掃描亮起</span>
@@ -2799,8 +2836,8 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
       <!-- 長官大主桌跑燈區 -->
       <div class="vip-front-zone" aria-label="舞臺前獨立長官大主桌"><div id="lotteryVipTableRow" class="flex justify-center"></div></div>
 
-      <!-- 53 桌全場跑燈矩陣 -->
-      <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–53 桌 · 不含長官大主桌</small></div>
+      <!-- 54 桌全場跑燈矩陣 -->
+      <div class="regular-hall-label"><span>宴會廳一般桌次</span><small>第 01–54 桌 · 不含長官大主桌</small></div>
         <div id="lotteryHallGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5"></div>
     </section>
 
@@ -3073,16 +3110,15 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
       </div>
 
       <div class="admin-nav" role="group" aria-label="管理員後台功能">
-        <button type="button" id="btnToggleRegOpen" onclick="openPhaseControl()" aria-pressed="false">活動時程與開放控制</button>
+        <button type="button" id="btnToggleRegOpen" onclick="openPhaseControl()" aria-pressed="false">活動開放控制</button>
         <button type="button" id="tabAdminData" onclick="showAdminPanel('data')" aria-pressed="true">報名與候補管理</button>
-        <button type="button" id="tabAdminDiagnostics" onclick="showAdminPanel('diagnostics')" aria-pressed="false">報名故障診斷</button>
       </div>
       <div id="phaseControlModal" class="admin-content hidden">
-        <h2>活動時程與開放控制</h2>
-        <p class="admin-subtitle">臺灣時間 UTC+8｜各功能獨立設定。手動開關會覆蓋預約時程，保留原時程供恢復。</p>
+        <h2>活動開放控制</h2>
+        <p class="admin-subtitle">各功能獨立手動開關，設定儲存至目前活動場次。</p>
         <p id="phaseLoading" role="status" class="admin-subtitle" hidden>正在同步活動設定，請稍候。</p>
         <div id="phaseEditor"></div>
-        <p class="admin-subtitle">截止時間可留空，表示不自動關閉。每張卡片分別儲存；開放抽獎不會自動抽出得主，仍需管理員登入並按下大型按鈕。</p>
+        <p class="admin-subtitle">開放抽獎不會自動抽出得主，仍需管理員按下開始抽獎。</p>
       </div>
       <div id="adminDataPanel" class="admin-content">
       <p class="admin-rehearsal-help">排演歸零採新場次隔離：座位、報到、獎項、候補與鎖定紀錄皆從空白開始；請分享同一場次網址。正式資料不會被刪除。</p><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
@@ -3105,14 +3141,6 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
         </table>
       </div>
       </div><!-- adminDataPanel -->
-      <div id="adminDiagnosticsPanel" class="admin-content hidden">
-        <h2>報名故障診斷</h2><p class="admin-subtitle">僅管理員可操作。此功能只讀取資料，不會清除或寫入任何紀錄。</p>
-        <details id="registrationDiagnostics" class="px-6 py-3 bg-[#F3F9FE] border-b border-[#CADFEE]" style="flex-shrink:0">
-<summary style="cursor:pointer;font-weight:700;color:#193D58">報名故障診斷（管理員專用・唯讀）</summary>
-<p class="text-sm mt-2">查驗目前場次、報名開放狀態、F 帳號及 Email 鎖定紀錄。只讀取資料，不刪除或變更任何紀錄。</p>
-<div class="flex flex-wrap gap-2 mt-2"><input id="diagF" autocomplete="off" placeholder="F 帳號（F＋9碼）" maxlength="10" class="border rounded-lg px-3 py-2 bg-white"/><input id="diagEmail" autocomplete="off" placeholder="學校 Email 帳號或完整地址" class="border rounded-lg px-3 py-2 bg-white"/><button type="button" id="diagRun" onclick="runRegistrationDiagnostics()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#397DA8] text-white">開始查驗</button></div>
-<pre id="diagResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;margin-top:10px" aria-live="polite"></pre></details>
-      </div>
     </div>
   </div>
 
@@ -3144,18 +3172,21 @@ html{background:#bce4f6!important}body{background:transparent!important;isolatio
     const SCHOOL_EMAIL_DOMAIN = "@mail.cgust.edu.tw";
     const VIP_HEAD_TABLE = 0; // 0 代表舞台前長官大主桌（12席）
     const VIP_SEATS_COUNT = 12;
-    const TOTAL_REGULAR_TABLES = 53;
+    const TOTAL_REGULAR_TABLES = 54;
+    const TABLE_UNITS = {"1": "學務主管", "2": "研發處", "3": "秘書室", "4": "國際處", "5": "民生學院", "6": "護理主管", "7": "護理", "8": "學務處", "9": "環安室", "10": "秘書室", "11": "藥物研發", "12": "藥物研發", "13": "護理", "14": "素食", "15": "學務處", "16": "總務處", "17": "食安中心", "18": "妝品", "19": "高照", "20": "護理", "21": "福委", "22": "學務處", "23": "總務處", "24": "人事室", "25": "妝品", "26": "健科", "27": "護理", "28": "福委", "29": "學務處", "30": "會計室", "31": "圖資處", "32": "保營", "33": "健科", "34": "護理", "35": "福委", "36": "學務處", "37": "教務處", "38": "進推", "39": "保營", "40": "護理", "41": "護理", "42": "護理", "43": "通識中心", "44": "教務處", "45": "幼兒園", "46": "幼保", "47": "護理", "48": "護理", "49": "護理", "50": "通識中心", "51": "幼保", "52": "護理", "53": "護理", "54": "預備桌"};
+    const HALL_ROWS = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 32, 33, 34, 35], [36, 37, 38, 39, 40, 41, 42], [43, 44, 45, 46, 47, 48, 49], [50, null, null, 51, 52, 53, 54]];
+    const tableUnit = t => t===0?"長官主桌":TABLE_UNITS[t]||"";
     const SEATS_PER_TABLE = 10;
-    const VEGETARIAN_TABLE = 21;
-    const RESERVE_TABLE = 53;
-    const COMMITTEE_TABLES = [28,35];
+    const VEGETARIAN_TABLE = 14;
+    const RESERVE_TABLE = 54;
+    const COMMITTEE_TABLES = [21,28,35];
     const COMMITTEE_NAMES = new Set(["李秉憲", "徐詠涵", "楊馥宇", "蕭國隆", "鄒柔涓", "黃郁茹", "廖柏翔", "柯秀君", "陳亭儒", "葉姵君", "黃桂祥", "余淑芬", "郭玟佑", "阮長海", "江貞紅", "陳竑錫", "林麗敏", "劉岳幗", "李玉秀", "鍾成沛", "曹燕釗", "陳楓旻", "巫蕙伶"]);
     const isCommittee = name=>COMMITTEE_NAMES.has(String(name||'').trim());
     const isCommitteeTable = t=>COMMITTEE_TABLES.includes(t);
     const vegFull = slots=>Array.from({length:SEATS_PER_TABLE},(_,i)=>slots[`${VEGETARIAN_TABLE}-${i+1}`]).every(Boolean);
     const isVegSlot = (s,slots=publicSeatSlots)=>s.table===VEGETARIAN_TABLE||s.meal==='veg'||slots[`${s.table}-${s.seat}`]==='已預訂・素食';
     const dietTag = s=>s&&isVegSlot(s)?' 🌱 素食':'';
-    function validateSpecialSeats(r,slots){const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第21桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第21桌為素食桌。');}}
+    function validateSpecialSeats(r,slots){const persons=[{name:r.name,seat:r.mainSeat},...r.guests.filter(g=>g.seatInfo).map(g=>({name:g.name,seat:g.seatInfo}))];for(const p of persons){if(isCommitteeTable(p.seat.table)&&(!isCommittee(r.name)||!isCommittee(p.name)))throw Error('第21、28、35桌為福委專屬桌，僅名單內委員本人可選。');if(p.seat.table!==VEGETARIAN_TABLE&&p.seat.meal==='veg'&&!vegFull(slots))throw Error('第14桌尚有空位，請優先選擇素食桌。');if(p.seat.table===VEGETARIAN_TABLE&&p.seat.meal!=='veg')throw Error('第14桌為素食桌。');}}
     function refreshMealSelector(){const el=document.getElementById('mealOverflow');if(!el)return;el.hidden=!vegFull(publicSeatSlots);if(el.hidden)document.getElementById('nextMeal').value='meat';}
 
     const COMPANION_ROLES = [
@@ -3287,7 +3318,7 @@ function phaseOpen(config,key,now=Date.now()){
     window.refreshPrizeQuota=refreshPrizeQuota;
     window.toggleStageFullscreen=async function(){
       try{if(document.fullscreenElement){await document.exitFullscreen();}else{await document.documentElement.requestFullscreen();}}catch{showToast("瀏覽器不支援全螢幕，請使用 F11。");}
-      document.getElementById("drawStage").scrollIntoView({block:"center",behavior:"instant"});
+      document.getElementById("page-lottery").scrollIntoView({block:"start",behavior:"instant"});
     };
     document.addEventListener("fullscreenchange",()=>{document.getElementById("stageFullscreenBtn").textContent=document.fullscreenElement?"⛶ 離開全螢幕":"⛶ 全螢幕投影";});
 
@@ -3380,7 +3411,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     function formatTableName(tableNum) {
       if (tableNum === VIP_HEAD_TABLE) return "長官大主桌";
-      return `第 ${String(tableNum).padStart(2, "0")} 桌${tableNum===VEGETARIAN_TABLE?"（素食桌）":isCommitteeTable(tableNum)?"（福委專屬）":""}`;
+      return `第 ${String(tableNum).padStart(2,"0")} 桌（${tableUnit(tableNum)}）`;
     }
 
     function isReserveTableUnlocked() {
@@ -3477,6 +3508,9 @@ function phaseOpen(config,key,now=Date.now()){
 
     // ==================== Firebase 雲端連線與監聽 ====================
     // Spark 專用：資料庫交易 + Rules；完全不依賴 Cloud Functions。
+    let unsubAdminRegs=null,unsubAdminWaitlist=null;
+    function stopAdminDataListeners(){if(unsubAdminRegs)unsubAdminRegs();if(unsubAdminWaitlist)unsubAdminWaitlist();unsubAdminRegs=unsubAdminWaitlist=null;}
+    function subscribeAdminData(){stopAdminDataListeners();if(!isAdminAuthenticated)return;const uid=auth.currentUser?.uid;const current=()=>isAdminAuthenticated&&auth.currentUser?.uid===uid;const fail=e=>{if(current()){console.error("Admin list sync",e);showToast("後台名單同步失敗：請確認此場次管理員讀取權限。");}};unsubAdminRegs=onSnapshot(regCollection52(),{includeMetadataChanges:true},snap=>{if(!current()||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;adminRegistrations=snap.docs.map(x=>({...x.data(),_docId:x.id})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));renderAdminDashboard();},fail);unsubAdminWaitlist=onSnapshot(collection(db,"artifacts",appId,"public","data","waitlist_entries"),{includeMetadataChanges:true},snap=>{if(!current()||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;adminWaitlist=snap.docs.map(x=>({...x.data(),_docId:x.id})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));renderAdminDashboard();},fail);}
     let unsubPrivate=null, privateReady=false, publicData=null, privateData=null, gateBusy=false, publicRegistrationOpen=false;
     const baseRef=(...p)=>doc(db,'artifacts',appId,'public','data',...p);
     const cfgRef52=()=>baseRef('system_state','banquet_config');
@@ -3561,53 +3595,18 @@ function phaseOpen(config,key,now=Date.now()){
     }
     function pollGate52(){ /* V11.8: all phases use the same realtime configuration listener. */ }
     function syncViews52(){if(!publicData)return;isCloudConnected=!isAdminAuthenticated||privateReady;publicSeatSlots=publicData.slots||{};checkedInSlots=publicData.checkedInSlots||{};const e=isAdminAuthenticated?(privateData||blankEvent52()):publicData;checkedInStaff=e.checkedInStaff||{};luckyDrawWinners=(e.luckyDrawWinners||[]).filter(w=>PRESET_PRIZES.some(p=>p[0]===w.prize));updateSyncBadge(isCloudConnected);if(isCloudConnected)hideSystemAlert();updateNavBadges();refreshPhaseAccess(true);refreshAllUI();if(activeMainPage==='checkin'){renderCheckinPage();if(checkinRecord118&&phaseAllowed('checkin')&&!checkinLookupBusy&&!checkinSubmitting118)renderCheckinActionCard(checkinRecord118);}if(!isLotterySpinning){clearRevokedDisplay119();renderLotteryPage();}}
-    // V11.2: management-only read-only diagnostics; no writes or permission bypass.
-    window.runRegistrationDiagnostics = async function(){
-      const out=document.getElementById('diagResult'), btn=document.getElementById('diagRun');
-      const user=auth?.currentUser;
-      if(!isAdminAuthenticated||!user||user.isAnonymous){out.textContent='請先以授權管理員登入。';return;}
-      const uid=user.uid;
-      const f=document.getElementById('diagF').value.trim().toUpperCase();
-      const raw=document.getElementById('diagEmail').value.trim().toLowerCase();
-      const e=raw.includes('@')?raw:normalizeSchoolEmail(raw).toLowerCase();
-      if(!isValidFAccountFormat(f)||!validEmailForRules(e)){out.textContent='請輸入正確的 F 帳號及學校 Email。';return;}
-      btn.disabled=true;out.textContent='查驗中…';
-      const lines=['場次：'+appId, '專案：'+DEFAULT_FIREBASE_CONFIG.projectId];
-      async function probe(label,ref){try{const x=await getDocFromServer(ref);lines.push(label+'：'+(x.exists()?'存在':'不存在'));return {ok:true,data:readData(x)};}catch(err){lines.push(label+'：讀取失敗（'+(err.code||'unknown')+'）');return {ok:false,data:null};}}
-      try{
-        if(!(await adminRole52(user)))throw Error('未獲管理員授權');
-        const c=await probe('活動設定',cfgRef52());
-        if(c.data)lines.push('報名時程（依本機時間判斷）：'+(phaseOpen(c.data,'registration')?'開放':'關閉或未到開放時間'));
-        const gate=await probe('報名閘門',gateRef52());
-        if(gate.data)lines.push('閘門 enabled：'+String(gate.data.enabled));
-        const p=await probe('公開座位圖',pubRef52());
-        if(p.data){const fields=['slots','checkedInSlots','checkedInStaff','luckyDrawWinners'];const missing=fields.filter(k=>!Object.hasOwn(p.data,k));lines.push('座位圖欄位：'+(missing.length?'缺少 '+missing.join('、'):'四項齊全'));const slots=p.data.slots||{};const bad=Object.values(slots).filter(v=>v!=='已預訂'&&v!=='已預訂・素食').length;lines.push('座位狀態格式：'+(bad?'有 '+bad+' 筆不符合 V11 規則':'符合 V11 規則'));}
-        const fl=await probe('F 帳號鎖',fRef52(f));const el=await probe('Email 鎖',emailRef52(e));
-        if(fl.ok&&el.ok&&!fl.data&&!el.data)lines.push('兩項識別鎖均不存在；尚未發現重複鎖定。');
-        for(const [label,result] of [['F 帳號',fl],['Email',el]]){
-          if(!result.data)continue;
-          if(typeof result.data.uid!=='string'||!result.data.uid){lines.push(label+'鎖格式異常，請管理員人工查核。');continue;}
-          const rr=await probe(label+'鎖所指報名紀錄',regRef52(lockRegId52(result.data)));
-          if(rr.ok&&!rr.data)lines.push(label+'：疑似殘留鎖，勿直接刪除，先人工核對。');
-          if(rr.data){const same=label==='F 帳號'?rr.data.fAccount===f:rr.data.email===e;lines.push(label+'：'+(same?'已有報名紀錄，請勿重複送出。':'鎖與報名識別資料不一致，需人工核對。'));}
-        }
-        if(fl.data&&el.data&&lockRegId52(fl.data)!==lockRegId52(el.data))lines.push('兩項識別鎖指向不同報名者，需人工核對。');
-        lines.push('此為唯讀查驗，無法直接取得 Firebase 已部署的 Rules 版本或拒絕的特定條件。');
-      }catch(err){lines.push('查驗中止：'+(err.code||err.message||'unknown'));}
-      finally{if(auth?.currentUser?.uid===uid&&isAdminAuthenticated)out.textContent=lines.join('\n');else out.textContent='管理員登入已變更，請重新登入。';btn.disabled=false;}
-    };
     function validEmailForRules(e){return typeof e==='string'&&e.length<=120&&/^[a-z0-9._%+-]+@mail\.cgust\.edu\.tw$/.test(e);}
     async function sparkAction52(action,d={}){
       const user=auth.currentUser;require52(user,'請先登入');const uid=user.uid, admin=isAdminAuthenticated;
       const adminOnly=()=>require52(admin,'僅管理員可以操作');
       if(action==='initialize'){adminOnly();return runTransaction(db,async t=>{const [p,e,c,g]=await Promise.all([t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52()),t.get(gateRef52())]);if(!p.exists())t.set(pubRef52(),blankPublic52());if(!e.exists())t.set(evtRef52(),blankEvent52());if(!c.exists())t.set(cfgRef52(),{phases:Object.fromEntries(Object.keys(PHASE_LABELS).map(k=>[k,{mode:'closed',start:null,end:null}]))});if(!g.exists())t.set(gateRef52(),{enabled:true});return {ok:true};});}
-      if(action==='setPhase'){adminOnly();require52(Object.keys(PHASE_LABELS).includes(d.phase),'無效階段');return runTransaction(db,async t=>{const c=readData(await t.get(cfgRef52()));require52(c,'請先初始化');const phases={...c.phases,[d.phase]:d.settings};t.set(cfgRef52(),{phases});return {phases};});}
+      if(action==='setPhase'){adminOnly();require52(Object.keys(PHASE_LABELS).includes(d.phase),'無效階段');return runTransaction(db,async t=>{const [cs,gs]=await Promise.all([t.get(cfgRef52()),t.get(gateRef52())]);const c=readData(cs);require52(c,'請先初始化');const phases={...c.phases,[d.phase]:d.settings};t.set(cfgRef52(),{phases});if(d.phase==='registration'&&(!gs.exists()||gs.data().enabled!==(d.settings.mode==='open')))t.set(gateRef52(),{enabled:d.settings.mode==='open'});return {phases};});}
       if(action==='exists'){return {exists:Boolean(await getReg52(d.fAccount))};}
       if(action==='lookup'){const r=await getReg52(d.fAccount);require52(r&&r.cancelCode===d.cancelCode,'資料不符；如已更換瀏覽器請洽管理員');return r;}
       if(action==='register'){
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
-        return runTransaction(db,async t=>{const s=await t.get(pubRef52());const p=readData(s);require52(p,'未初始化');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),r);t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return r;});
+        return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),r);t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return r;});
       }
       if(action==='cancel'){
         const r0=await getReg52(d.fAccount);require52(r0&&(admin||r0.cancelCode===d.cancelCode),'資料不符；跨裝置請洽管理員');const rr=regRef52(r0._docId);
@@ -3640,7 +3639,7 @@ function phaseOpen(config,key,now=Date.now()){
     // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
     let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
     function resetAuthViews52(){ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
-      isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
+      stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
     }
     function adminDiagnostic52(message){
       const el=document.getElementById('adminLoginDiagnostic');
@@ -3705,6 +3704,7 @@ function phaseOpen(config,key,now=Date.now()){
       const uid=auth.currentUser?.uid, admin=isAdminAuthenticated;
       const error=err=>{console.error(err);isCloudConnected=false;updateSyncBadge(false);refreshPhaseAccess(true);showSystemAlert('雲端尚未初始化或同步中斷','請由管理員登入完成初始化，或確認新版 Rules 已發布。');};
       unsubSeat=onSnapshot(pubRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;if(s.metadata.fromCache||!s.exists()){publicData=null;error('公開座位圖尚未就緒');return;}publicData=s.data();syncViews52();if(!admin&&!configReady)pollGate52();},err=>{publicData=null;error(err);});
+      if(admin)subscribeAdminData();else stopAdminDataListeners();
       if(admin)unsubPrivate=onSnapshot(evtRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;privateReady=!s.metadata.fromCache&&s.exists();privateData=privateReady?s.data():null;if(!privateReady){error('管理資料尚未就緒');return;}syncViews52();},err=>{privateReady=false;privateData=null;error(err);});
     }
     function phaseAllowed(key){return configReady&&isCloudConnected&&phaseOpen(phaseConfig,key);}
@@ -3739,10 +3739,10 @@ function phaseOpen(config,key,now=Date.now()){
     setInterval(refreshPhaseAccess,1000);
     let adminPanel='data';
     window.showAdminPanel=function(panel){
-      if(!isAdminAuthenticated||!['phase','data','diagnostics'].includes(panel))return;
+      if(!isAdminAuthenticated||!['phase','data'].includes(panel))return;
       if(phaseBusy && panel!==adminPanel)return showToast('時程設定正在儲存，請完成後再切換。');
       adminPanel=panel;
-      for(const [key,id,btn] of [['phase','phaseControlModal','btnToggleRegOpen'],['data','adminDataPanel','tabAdminData'],['diagnostics','adminDiagnosticsPanel','tabAdminDiagnostics']]){
+      for(const [key,id,btn] of [['phase','phaseControlModal','btnToggleRegOpen'],['data','adminDataPanel','tabAdminData']]){
         document.getElementById(id).classList.toggle('hidden',panel!==key);
         document.getElementById(btn).setAttribute('aria-pressed',String(panel===key));
       }
@@ -3750,19 +3750,17 @@ function phaseOpen(config,key,now=Date.now()){
         document.getElementById('phaseLoading').hidden=configReady;
         if(configReady)renderPhaseEditor();else document.getElementById('phaseEditor').replaceChildren();
       }
-      if(panel==='diagnostics')document.getElementById('registrationDiagnostics').open=true;
     };
     window.openPhaseControl=function(){if(!isAdminAuthenticated||isLotterySpinning)return;showAdminPanel('phase');};
     function renderPhaseEditor(){
-      document.getElementById('phaseEditor').innerHTML=Object.keys(PHASE_LABELS).map(k=>{const p=getPhase(phaseConfig,k);return `<section class="p-4 rounded-2xl border border-[#CADFEE] bg-[#F3F9FE] space-y-3"><h3 class="serif-title text-lg font-bold">${PHASE_LABELS[k]}</h3><p id="phaseState-${k}" class="font-bold text-[#A85D55]">${phaseStatus(k)}</p><label class="block text-sm">預約開始（臺灣時間）<input id="phaseStart-${k}" type="datetime-local" value="${taipeiInput(p.start)}" class="block w-full mt-1 p-2 rounded-lg border bg-white"></label><label class="block text-sm">預約截止（可留空）<input id="phaseEnd-${k}" type="datetime-local" value="${taipeiInput(p.end)}" class="block w-full mt-1 p-2 rounded-lg border bg-white"></label><button onclick="savePhase('${k}','scheduled')" class="w-full p-3 rounded-xl bg-[#6E8B74] text-white font-bold">儲存並啟用預約時程</button><div class="grid grid-cols-2 gap-2"><button onclick="savePhase('${k}','open')" class="p-3 rounded-xl bg-[#E9F0EA] text-[#4E6B54] font-bold border">立即開放</button><button onclick="savePhase('${k}','closed')" class="p-3 rounded-xl bg-[#F9EFEA] text-[#A85D55] font-bold border">立即關閉</button></div><div id="phaseMsg-${k}" role="status" class="text-sm text-[#506D82]">目前模式：${p.mode==='scheduled'?'預約':p.mode==='open'?'手動開放':'手動關閉'}</div></section>`;}).join('');
+      document.getElementById('phaseEditor').innerHTML=Object.keys(PHASE_LABELS).map(k=>`<section class="phase-card"><h3>${PHASE_LABELS[k]}</h3><p id="phaseState-${k}" class="phase-state">${phaseStatus(k)}</p><div class="phase-actions"><button class="phase-open" onclick="savePhase('${k}','open')">開放</button><button class="phase-close" onclick="savePhase('${k}','closed')">關閉</button></div><p id="phaseMsg-${k}" role="status" class="text-sm text-[#506D82]"></p></section>`).join('');
     }
     window.savePhase=async function(key,mode){
+      if(!Object.keys(PHASE_LABELS).includes(key)||!['open','closed'].includes(mode))return;
       if(!isAdminAuthenticated||!isCloudConnected||!configReady||phaseBusy||isLotterySpinning)return showToast('請先登入並確認雲端同步。');
-      const msg=document.getElementById('phaseMsg-'+key), buttons=document.querySelectorAll('#phaseEditor button');
-      try{const previous=getPhase(phaseConfig,key), start=mode==='scheduled'?parseTaipei(document.getElementById('phaseStart-'+key).value):previous.start, end=mode==='scheduled'?parseTaipei(document.getElementById('phaseEnd-'+key).value):previous.end;
-        if(mode==='scheduled'&&(start===null||(end!==null&&end<=start)))throw Error('請設定開始時間，截止須晚於開始時間。');
-        phaseBusy=true;buttons.forEach(b=>b.disabled=true);msg.textContent='儲存中…';
-        const result=await callBackend('setPhase',{phase:key,settings:{mode,start,end}});
+      const msg=document.getElementById('phaseMsg-'+key),buttons=document.querySelectorAll('#phaseEditor button');
+      try{phaseBusy=true;buttons.forEach(b=>b.disabled=true);msg.textContent='儲存中…';
+        await callBackend('setPhase',{phase:key,settings:{mode,start:null,end:null}});
         const confirmed=await getDocFromServer(cfgRef52());require52(confirmed.exists(),'設定文件不存在');phaseConfig=confirmed.data();configReady=true;refreshPhaseAccess(true);
         msg.textContent='雲端已確認｜'+phaseStatus(key);showToast(PHASE_LABELS[key]+'設定已儲存。');
       }catch(e){msg.textContent=e.message||'儲存失敗';}finally{phaseBusy=false;buttons.forEach(b=>b.disabled=false);}
@@ -4285,17 +4283,11 @@ function phaseOpen(config,key,now=Date.now()){
       document.getElementById("statSelected").textContent = draftSeats.length;
       document.getElementById("statOccupied").textContent = Object.keys(publicSeatSlots).length;
 
-      const gridRows = [];
-      for (let r = 0; r < 7; r++) {
-        const rowTables = [];
-        for (let c = 1; c <= 7; c++) rowTables.push(r * 7 + c);
-        gridRows.push({ label: `第 ${r + 1} 排（7 桌）`, tables: rowTables });
-      }
-      gridRows.push({ label: "第 8 排（4 桌）", tables: [50, 51, 52, 53] });
+      const gridRows=HALL_ROWS.map((tables,i)=>({label:`第 ${i+1} 排（${tables.filter(Boolean).length} 桌）`,tables}));
 
       const sectionsHtml = [];
       gridRows.forEach(rowObj => {
-        const visibleTables = rowObj.tables.filter(tNum => shouldShowTable(tNum, reserveUnlocked));
+        const visibleTables = rowObj.tables.filter(tNum => tNum!==null && shouldShowTable(tNum, reserveUnlocked));
         if (visibleTables.length === 0) return;
 
         sectionsHtml.push(`
@@ -4305,7 +4297,7 @@ function phaseOpen(config,key,now=Date.now()){
               <div class="flex-1 h-px bg-[#D5E7F2]"></div>
             </div>
             <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
-              ${visibleTables.map(tNum => renderMiniTableCard(tNum, draftSeats, reserveUnlocked)).join("")}
+              ${(currentTableFilter==='all'?rowObj.tables:visibleTables).map(tNum=>tNum===null?'<div class="hall-empty" aria-hidden="true"></div>':renderMiniTableCard(tNum,draftSeats,reserveUnlocked)).join("")}
             </div>
           </div>
         `);
@@ -4324,7 +4316,7 @@ function phaseOpen(config,key,now=Date.now()){
       if (currentTableFilter === "veg") return tableNum === VEGETARIAN_TABLE;
       if (currentTableFilter === "1-21") return tableNum >= 1 && tableNum <= 21;
       if (currentTableFilter === "22-42") return tableNum >= 22 && tableNum <= 42;
-      if (currentTableFilter === "43-53") return tableNum >= 43 && tableNum <= 53;
+      if (currentTableFilter === "43-54") return tableNum >= 43 && tableNum <= 54;
       if (currentTableFilter === "available") {
         if (tableNum === RESERVE_TABLE && !reserveUnlocked) return false;
         let used = 0;
@@ -4336,7 +4328,7 @@ function phaseOpen(config,key,now=Date.now()){
       return true;
     }
 
-    function miniTableLabel(t){const special=isCommitteeTable(t)?"福委專屬":t===VEGETARIAN_TABLE?"素食桌":t===RESERVE_TABLE?"預備桌":"";return `<span class="mini-number">${String(t).padStart(2,"0")}</span>${special?`<span class="mini-special">${special}</span>`:""}`;}
+    function miniTableLabel(t){return `<span class="mini-number">${String(t).padStart(2,"0")}</span><span class="mini-special">${tableUnit(t)}</span>`;}
     function miniTableType(t){return isCommitteeTable(t)?"table-committee":t===VEGETARIAN_TABLE?"table-veg":t===RESERVE_TABLE?"table-reserve":"";}
     function renderMiniTableCard(tableNum, draftSeats, reserveUnlocked) {
       const isVeg = tableNum === VEGETARIAN_TABLE;
@@ -4422,7 +4414,7 @@ function phaseOpen(config,key,now=Date.now()){
         if (isReserveLocked) {
           btnClass = "seat-locked";
           subText = "未開";
-          clickAttr = `onclick="showToast('第 53 桌為「預備桌」，必須等第 01～52 桌全滿或已無同桌連續空位時才會開放！')"`;
+          clickAttr = `onclick="showToast('第 54 桌為「預備桌」，必須等第 01～53 桌全滿或已無同桌連續空位時才會開放！')"`;
           hoverAttr = `onmouseenter="showSeatTooltip(event, '預備桌（尚未開放）')" onmouseleave="hideSeatTooltip()"`;
         } else if (occLabel) {
           btnClass = isVegSlot({table:tableNum,seat:s})?"seat-occupied veg-seat":"seat-occupied";
@@ -4439,7 +4431,7 @@ function phaseOpen(config,key,now=Date.now()){
           hoverAttr = `onmouseenter="showSeatTooltip(event, '${formatTableName(tableNum)} ${s} 號空位')" onmouseleave="hideSeatTooltip()"`;
         }
 
-        if(isCommitteeLocked&&!occLabel){btnClass='seat-locked';subText='專屬';clickAttr=`onclick="showToast('第28、35桌為福委專屬桌')"`;}
+        if(isCommitteeLocked&&!occLabel){btnClass='seat-locked';subText='專屬';clickAttr=`onclick="showToast('第21、28、35桌為福委專屬桌')"`;}
         seatsHtml += `
           <button type="button" style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px;"
             class="seat-btn ${btnClass}" ${clickAttr} ${hoverAttr}>
@@ -4452,7 +4444,7 @@ function phaseOpen(config,key,now=Date.now()){
       const freeCount = isReserveLocked ? 0 : SEATS_PER_TABLE - occupiedCount;
       let tableSurfaceClass = "";
       let centerTitleColor = "text-[#285D85]";
-      let centerSubText = "歡聚一堂";
+      let centerSubText = tableUnit(tableNum);
       let badgeHtml = "";
 
       if (isCommitteeTable(tableNum)) {centerSubText="福委專屬桌";badgeHtml=`<span class="committee-badge">福利委員會委員專屬</span>`;} else if (isVeg) {
@@ -4475,7 +4467,7 @@ function phaseOpen(config,key,now=Date.now()){
               ${badgeHtml}
             </div>
             <span class="text-sm font-semibold ${isReserveLocked ? "text-[#7A7269]" : freeCount > 0 ? "text-[#4E6B54]" : "text-[#B2564E]"}">
-              ${isReserveLocked ? "第 01～52 桌滿席或無同桌空位時自動開放" : `尚餘 ${freeCount} 席`}
+              ${isReserveLocked ? "第 01～53 桌滿席或無同桌空位時自動開放" : `尚餘 ${freeCount} 席`}
             </span>
           </div>
 
@@ -4485,7 +4477,7 @@ function phaseOpen(config,key,now=Date.now()){
                 <div class="round-table-lazy-susan">
                   <span class="text-[10px] tracking-widest text-[#607C91]">TABLE</span>
                   <span class="serif-title text-2xl font-bold ${centerTitleColor} leading-tight">${String(tableNum).padStart(2, "0")}</span>
-                  <span class="text-xs text-[#506D82]">${isVeg || isReserve || isCommitteeTable(tableNum) ? centerSubText : "CGUST 116"}</span>
+                  <span class="text-xs text-[#506D82]">${tableUnit(tableNum)}</span>
                 </div>
               </div>
               ${seatsHtml}
@@ -4521,7 +4513,7 @@ function phaseOpen(config,key,now=Date.now()){
       }
 
       if (tableNum === RESERVE_TABLE && !isReserveTableUnlocked()) {
-        showToast("第 53 桌為「預備桌」，必須等第 01～52 桌全滿或已無同桌連續空位時才會開放！");
+        showToast("第 54 桌為「預備桌」，必須等第 01～53 桌全滿或已無同桌連續空位時才會開放！");
         return;
       }
 
@@ -4563,7 +4555,7 @@ function phaseOpen(config,key,now=Date.now()){
 
       const isVip = isVipExecutiveName(formState.name);
       const targetName=target.type==='main'?formState.name:formState.guests.find(g=>g.id===target.guestId)?.name;
-      if(isCommitteeTable(tableNum)&&(!isCommittee(formState.name)||!isCommittee(targetName)))return showToast('第 28、35 桌為福利委員會委員專屬桌，請選擇其他桌次。');
+      if(isCommitteeTable(tableNum)&&(!isCommittee(formState.name)||!isCommittee(targetName)))return showToast('第 21、28、35 桌為福利委員會委員專屬桌，請選擇其他桌次。');
       if(publicSeatSlots[`${tableNum}-${seatNum}`])return showToast('此座位已被預訂，請選擇其他空位。');
       const meal=tableNum===VEGETARIAN_TABLE?'veg':vegFull(publicSeatSlots)?document.getElementById('nextMeal').value:'meat';
       if (target.type === "main") {
@@ -4685,7 +4677,7 @@ function phaseOpen(config,key,now=Date.now()){
       }
 
       if (draftSeats.some(s => s.table === RESERVE_TABLE) && !isReserveTableUnlocked()) {
-        return showToast("第 53 桌為預備桌，必須等第 01～52 桌全滿或無同桌空位時才開放選擇！");
+        return showToast("第 54 桌為預備桌，必須等第 01～53 桌全滿或無同桌空位時才開放選擇！");
       }
 
       for (const s of draftSeats) {
@@ -4741,7 +4733,7 @@ function phaseOpen(config,key,now=Date.now()){
       const code=String(e?.code||'').replace(/^firestore\//,'');
       if(e?.message==='INVALID_EMAIL_FORMAT')return '學校 Email 帳號格式不符合資料庫規則，請確認英數字及合法符號。';
       if(e?.message==='INVALID_NAME_LENGTH')return '姓名不可超過 60 字。';
-      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員使用後台「報名故障診斷」查驗識別鎖與場次，並確認已發布 V11.16 相容規則。請勿反覆送出。';
+      if(code==='permission-denied')return '報名未寫入（permission-denied）。請管理員確認 Firebase 已發布的排演場次寫入規則及識別鎖權限。請勿反覆送出。';
       if(code==='unauthenticated')return '登入驗證已失效（unauthenticated）。請重新整理頁面，確認雲端連線後再試。';
       if(code==='unavailable'||code==='deadline-exceeded')return '雲端連線暫時異常（'+code+'）。請確認網路，先查詢是否已完成報名後再試。';
       if(code==='resource-exhausted')return 'Firebase 服務額度或資源限制（resource-exhausted）。請管理員檢查 Firebase 使用量。';
@@ -5231,18 +5223,12 @@ function phaseOpen(config,key,now=Date.now()){
       vipBox.innerHTML = `
         <div class="p-3.5 rounded-2xl bg-[#FBF5EA] border border-[#DFC397] text-center space-y-2">
           <div class="text-xs font-bold text-[#8A6736]">👑 長官大主桌</div>
-          <div class="flex flex-wrap items-center justify-center gap-1.5">${vipDots}</div>
+          <div class="vip-ring checkin-vip-ring"><div class="vip-ring-center">主桌<small>長官</small></div>${vipDots}</div>
         </div>
       `;
 
-      // 53 桌報到亮燈 7 欄網格
-      const gridRows = [];
-      for (let r = 0; r < 7; r++) {
-        const rowTables = [];
-        for (let c = 1; c <= 7; c++) rowTables.push(r * 7 + c);
-        gridRows.push({ label: `第 ${r + 1} 排`, tables: rowTables });
-      }
-      gridRows.push({ label: "第 8 排", tables: [50, 51, 52, 53] });
+      // 54 桌報到亮燈 7 欄網格
+      const gridRows=HALL_ROWS.map((tables,i)=>({label:`第 ${i+1} 排`,tables}));
 
       const gridEl = document.getElementById("checkinHallGrid");
       gridEl.innerHTML = gridRows.map(rowObj => `
@@ -5250,6 +5236,7 @@ function phaseOpen(config,key,now=Date.now()){
           <div class="text-xs font-semibold text-[#607C91]">${rowObj.label}</div>
           <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2">
             ${rowObj.tables.map(tNum => {
+              if(tNum===null)return '<div class="hall-empty" aria-hidden="true"></div>';
               let tableLit = 0;
               let tableBooked = 0;
               const dots = [];
@@ -5342,7 +5329,7 @@ function phaseOpen(config,key,now=Date.now()){
                 <div class="round-table-lazy-susan">
                   <span class="text-[10px] text-[#607C91]">TABLE</span>
                   <span class="serif-title text-2xl font-bold text-[#285D85]">${String(tableNum).padStart(2, "0")}</span>
-                  <span class="text-xs text-[#506D82]">${isCommitteeTable(tableNum)?"福委專屬":tableNum===VEGETARIAN_TABLE?"素食桌":tableNum===RESERVE_TABLE?"預備桌":""}</span>
+                  <span class="text-xs text-[#506D82]">${tableUnit(tableNum)}</span>
                 </div>
               </div>
               ${seatsHtml}
@@ -5409,11 +5396,11 @@ function phaseOpen(config,key,now=Date.now()){
       vipRow.innerHTML = `
         <div class="px-5 py-3 rounded-2xl bg-[#FBF5EA] border border-[#DFC397] text-center space-y-1.5">
           <div class="text-xs font-bold text-[#8A6736]">👑 長官大主桌</div>
-          <div class="flex flex-wrap justify-center gap-1.5">${vipDots}</div>
+          <div class="vip-ring lottery-vip-ring ${currentWinnerKey?.startsWith('0-')?'is-winner':''}"><div class="vip-ring-center">主桌<small>長官</small></div>${vipDots}</div>
         </div>
       `;
 
-      // 53 桌全場跑燈燈陣
+      // 54 桌全場跑燈燈陣
       const gridEl = document.getElementById("lotteryHallGrid");
       const cards = [];
       for (let tNum = 1; tNum <= TOTAL_REGULAR_TABLES; tNum++) {
@@ -5430,19 +5417,18 @@ function phaseOpen(config,key,now=Date.now()){
           const tip = p ? `${formatTableName(tNum)} ${s}號：${occupiedLabel1112(k)}` : `${formatTableName(tNum)} ${s}號`;
           dots.push(`
             <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
-              class="w-2.5 h-2.5 rounded-full inline-block transition ${cls}"></span>
+              class="lot-seat-dot ${cls}">${s}</span>
           `);
         }
 
         cards.push(`
-          <div class="gala-mini gala-lot ${miniTableType(tNum)} p-2 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] text-center space-y-1">
-            <div class="mini-label">${miniTableLabel(tNum)}</div>
-            <div class="flex justify-center gap-1">${dots.slice(0, 5).join("")}</div>
-            <div class="flex justify-center gap-1">${dots.slice(5, 10).join("")}</div>
+          <div class="lot-circle ${miniTableType(tNum)} ${currentWinnerKey?.startsWith(tNum+'-')?'is-winner':''}" data-table="${tNum}">
+            <div class="lot-center">${miniTableLabel(tNum)}</div>
+            ${dots.join("")}
           </div>
         `);
       }
-      gridEl.innerHTML = Array.from({length:8},(_,r)=>`<div class="lottery-row-label">第 ${r+1} 排${r===7?"（4 桌）":"（7 桌）"}</div>${cards.slice(r*7,r*7+7).join("")}`).join("");
+      gridEl.innerHTML=HALL_ROWS.flat().map(t=>t===null?'<div class="hall-empty" aria-hidden="true"></div>':cards[t-1]).join("");
 
       renderLotteryWinnersBoard();
     }
@@ -5498,6 +5484,8 @@ function phaseOpen(config,key,now=Date.now()){
       }
       currentSweepKey = mode === "sweep" ? seatKey : null;
       const targetEl = document.getElementById(`lot-seat-${seatKey}`);
+      document.querySelectorAll(".lot-circle.is-sweep,.lottery-vip-ring.is-sweep").forEach(e=>e.classList.remove("is-sweep"));
+      if(targetEl)targetEl.closest(".lot-circle,.lottery-vip-ring")?.classList.add(mode==="winner"?"is-winner":"is-sweep");
       if (targetEl) {
         if (mode === "sweep") {
           targetEl.classList.add("lottery-dot-sweep");
@@ -5538,7 +5526,7 @@ function phaseOpen(config,key,now=Date.now()){
       btn.classList.add("opacity-60");
 
       const stage=document.getElementById("drawStage"), cue=document.getElementById("stageCue"), candidateEl=document.getElementById("stageCandidate");
-      stage.scrollIntoView({block:"center",behavior:"instant"});
+      document.getElementById("page-lottery").scrollIntoView({block:"start",behavior:"instant"});
       btn.classList.add("is-pressed");stage.classList.add("triggered");
       cue.textContent="貴賓已啟動抽獎！";candidateEl.textContent="";
       playSweepBeep(130,.24,"triangle");playSweepBeep(520,.22,"sine");
@@ -5801,7 +5789,7 @@ function phaseOpen(config,key,now=Date.now()){
     window.adminSignOut = async function() {
       ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       if(isLotterySpinning||prizeSaving) return showToast("請等待本輪操作完成。");
-      isAdminAuthenticated=false;document.getElementById('diagF').value='';document.getElementById('diagEmail').value='';document.getElementById('diagResult').textContent='';document.getElementById('registrationDiagnostics').open=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
+      stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
       updateLotteryAccess();renderLotteryPage();
       closeModal("clearWinnersConfirmModal");closeModal("adminDashboardModal");closeModal("phaseControlModal");configReady=false;phaseConfig=null;if(unsubConfig)unsubConfig();refreshPhaseAccess(true);
       try {
@@ -5832,7 +5820,7 @@ function phaseOpen(config,key,now=Date.now()){
       }
     };
 
-    function updateAdminRegStatusButton(){const btn=document.getElementById('btnToggleRegOpen');if(btn)btn.textContent='活動時程與開放控制';}
+    function updateAdminRegStatusButton(){const btn=document.getElementById('btnToggleRegOpen');if(btn)btn.textContent='活動開放控制';}
 
     window.backfillAliases1112=async function(){
       if(!isAdminAuthenticated)return showToast('僅管理員可操作');
@@ -5853,13 +5841,16 @@ function phaseOpen(config,key,now=Date.now()){
     async function loadAdminData() {
       if (!isAdminAuthenticated) return;
       try {
-        const regsSnap = await getDocs(collection(db, "artifacts", appId, "public", "data", "private_registrations"));
+        const uid=auth.currentUser?.uid;
+        const regsSnap = await getDocsFromServer(regCollection52());
+        if(!isAdminAuthenticated||auth.currentUser?.uid!==uid)return;
         const regs = [];
-        regsSnap.forEach(d => regs.push(d.data()));
+        regsSnap.forEach(d => regs.push({...d.data(),_docId:d.id}));
         regs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         adminRegistrations = regs;
 
-        const wlSnap = await getDocs(collection(db, "artifacts", appId, "public", "data", "waitlist_entries"));
+        const wlSnap = await getDocsFromServer(collection(db, "artifacts", appId, "public", "data", "waitlist_entries"));
+        if(!isAdminAuthenticated||auth.currentUser?.uid!==uid)return;
         const wls = [];
         wlSnap.forEach(d => wls.push({...d.data(),_docId:d.id}));
         wls.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
