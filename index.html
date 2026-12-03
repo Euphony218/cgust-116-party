@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>長庚科技大學116年旺年會</title>
+  <title>長庚科技大學116年旺年會｜V11.27</title>
   <style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -2739,6 +2739,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 #page-lottery>section:has(#featuredWinner)>div:first-child h3::after{transform:scaleX(-1);}
 @media(max-width:650px){#featuredWinner.featured-winner{aspect-ratio:1608/287;background-size:100% 100%!important;border-radius:10px!important;}#featuredWinner.featured-winner.has-winner{aspect-ratio:auto;min-height:0!important;padding-top:0!important;background-size:100% auto!important;background-position:center top!important;padding-bottom:0!important;}#featuredWinner.featured-winner.has-winner::before{content:""!important;display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:1608/150;background:none!important;mask-image:none!important;filter:none!important;}#featuredWinner .honor-plaque{position:relative!important;left:auto;top:auto;width:100%;height:auto;display:grid!important;grid-template-columns:1fr 1.15fr;gap:4px 9px!important;padding:8px 12px!important;background:linear-gradient(#fffdf5,#fff0c9)!important;border:1px solid #dbb35c!important;border-radius:10px!important;box-shadow:inset 0 0 0 2px #fff8e9!important;}#featuredWinner .honor-plaque .honor-prize{font-size:clamp(14px,4.2cqw,22px)!important;padding-right:7px!important;}#featuredWinner .honor-plaque .honor-name{font-size:clamp(19px,6cqw,32px)!important;}#featuredWinner .honor-plaque .honor-seat{grid-column:1/-1;font-size:clamp(12px,3.5cqw,18px)!important;}#page-lottery>section:has(#featuredWinner)>div:first-child h3::before,#page-lottery>section:has(#featuredWinner)>div:first-child h3::after{display:none;}}
 </style>
+<style id="entry-welcome-v1141">#entryRetry141{background:var(--blue-button,#397DA8);color:white;border:1px solid #a9def6;box-shadow:0 2px 6px #3479a31a}#entryRetry141[hidden]{display:none!important}</style>
 </head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
@@ -2755,9 +2756,9 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <h1 class="serif-title text-2xl sm:text-3xl font-bold text-[#193D58] tracking-wide">
                 長庚科技大學116年旺年會
               </h1>
-              <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-[#E4EFF8] text-[#506D82] border border-[#C9DCEB]">
+              <span id="syncStatusBadge" role="status" aria-live="polite" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-[#E4EFF8] text-[#506D82] border border-[#C9DCEB]">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#D9A05B]"></span>
-                雲端資料庫安全驗證中...
+                活動資料準備中…
               </span>
             </div>
             <p class="text-sm text-[#506D82] mt-0.5">
@@ -2813,11 +2814,11 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
   <div id="systemAlertBanner" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
     <div id="systemAlertBox" class="p-4 rounded-2xl bg-[#F9EFEA] border-2 border-[#C86D65] text-[#8C3B34] flex items-center justify-between gap-3">
       <div class="space-y-1">
-        <div id="systemAlertTitle" class="text-base font-bold">⚠️ 雲端資料庫尚未連線，已暫停報名功能</div>
-        <div id="systemAlertDesc" class="text-sm">為確保 650 人同步選位不撞位且資料確實寫入後台，系統在未連上雲端資料庫前禁止報名。請確認網路連線或重新整理頁面。</div>
+        <div id="systemAlertTitle" class="text-base font-bold">活動資料尚未準備完成</div>
+        <div id="systemAlertDesc" class="text-sm">請重新整理頁面後再繼續操作；若仍無法進入，請聯繫活動承辦人。</div>
       </div>
       <button onclick="window.location.reload()" class="px-4 py-2.5 rounded-xl bg-[#C86D65] text-[#FFFFFF] text-sm font-bold shrink-0 cursor-pointer hover:bg-[#B2564E]">
-        重新連線
+        重新整理
       </button>
     </div>
   </div>
@@ -2848,8 +2849,9 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 
       <!-- 未勾選個資同意或系統未就緒前之鎖定提示 -->
       <div id="consentLockOverlay" class="col-span-1 lg:col-span-12 rounded-2xl bg-[#FFFFFF]/85 backdrop-blur-sm border border-dashed border-[#D6C7B4] p-10 text-center space-y-2.5">
-        <div id="lockOverlayTitle" class="serif-title text-xl font-bold text-[#214D70]">請先勾選上方「我同意上述個資使用方式」</div>
-        <p id="lockOverlayDesc" class="text-base text-[#506D82]">勾選同意後，即可開始填寫報名資料與進入選位區選擇桌次。</p>
+        <div id="lockOverlayTitle" role="status" aria-live="polite" class="serif-title text-xl font-bold text-[#214D70]">歡迎參加旺年會</div>
+        <p id="lockOverlayDesc" class="text-base text-[#506D82]">活動資料準備中，請先閱讀上方個資使用告知事項。</p>
+        <button id="entryRetry141" type="button" hidden onclick="window.location.reload()" class="px-5 py-2 rounded-xl font-bold">重新整理頁面</button>
       </div>
 
       <!-- 報名登錄、陪同者與計費明細（佔 4 欄） -->
@@ -3592,6 +3594,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
     let db = null;
     let auth = null;
     let isCloudConnected = false;
+    let entryPendingSince141=Date.now(), entryHardError141=false, entryWasReady141=false;
     let isAdminAuthenticated = false;
     let isRegistrationOpen = false;
     let phaseConfig=null, configReady=false, phaseBusy=false, phaseSignature="", checkinLookupBusy=false;
@@ -4133,8 +4136,8 @@ function phaseOpen(config,key,now=Date.now()){
         isCloudConnected = false;
         updateSyncBadge(false);
         showSystemAlert(
-          "⚠️ 雲端資料庫連線失敗，已鎖定報名功能",
-          "系統無法連上 Firebase 雲端資料庫（請確認網路連線或 Firebase 匿名登入與 Firestore Rules 權限）。為避免資料遺失，目前禁止送出報名。"
+          "活動資料尚未準備完成",
+          "請重新整理頁面後再繼續操作；若仍無法進入，請聯繫活動承辦人。"
         );
         updateWorkspaceAvailability();
       }
@@ -4143,10 +4146,10 @@ function phaseOpen(config,key,now=Date.now()){
     function subscribePublicSeatMap(){
       if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();publicData=null;privateData=null;privateReady=false;
       const uid=auth.currentUser?.uid, admin=isAdminAuthenticated;
-      const error=err=>{console.error(err);isCloudConnected=false;updateSyncBadge(false);refreshPhaseAccess(true);showSystemAlert('雲端尚未初始化或同步中斷','請由管理員登入完成初始化，或確認新版 Rules 已發布。');};
-      unsubSeat=onSnapshot(pubRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;if(s.metadata.fromCache||!s.exists()){publicData=null;error('公開座位圖尚未就緒');return;}publicData=s.data();syncViews52();if(!admin&&!configReady)pollGate52();},err=>{publicData=null;error(err);});
+      const error=(err,pending=false)=>{if(!pending)console.error(err);isCloudConnected=false;updateSyncBadge(false);if(!pending)showSystemAlert('活動資料尚未準備完成','請重新整理頁面後再繼續操作；若仍無法進入，請聯繫活動承辦人。');refreshPhaseAccess(true);};
+      unsubSeat=onSnapshot(pubRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;if(s.metadata.fromCache||!s.exists()){publicData=null;error('公開座位圖尚未就緒',s.metadata.fromCache);return;}publicData=s.data();syncViews52();if(!admin&&!configReady)pollGate52();},err=>{publicData=null;error(err);});
       if(admin)subscribeAdminData();else stopAdminDataListeners();
-      if(admin)unsubPrivate=onSnapshot(evtRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;privateReady=!s.metadata.fromCache&&s.exists();privateData=privateReady?s.data():null;if(!privateReady){error('管理資料尚未就緒');return;}syncViews52();},err=>{privateReady=false;privateData=null;error(err);});
+      if(admin)unsubPrivate=onSnapshot(evtRef52(),{includeMetadataChanges:true},s=>{if(auth.currentUser?.uid!==uid)return;if(s.metadata.hasPendingWrites)return;privateReady=!s.metadata.fromCache&&s.exists();privateData=privateReady?s.data():null;if(!privateReady){error('管理資料尚未就緒',s.metadata.fromCache);return;}syncViews52();},err=>{privateReady=false;privateData=null;error(err);});
     }
     function phaseAllowed(key){return configReady&&isCloudConnected&&phaseOpen(phaseConfig,key);}
     function taipeiInput(ms){if(!Number.isSafeInteger(ms))return "";return new Date(ms+8*3600000).toISOString().slice(0,16);}
@@ -4177,7 +4180,7 @@ function phaseOpen(config,key,now=Date.now()){
         if(adminPanel==='phase'&&document.getElementById('phaseLoading')){document.getElementById('phaseLoading').hidden=configReady;if(configReady&&!document.getElementById('phaseEditor').children.length)renderPhaseEditor();}
       },err=>{if(auth.currentUser?.uid!==uid)return;console.error('活動時程同步失敗',err);configReady=false;phaseConfig=null;refreshPhaseAccess(true);});
     }
-    setInterval(refreshPhaseAccess,1000);
+    setInterval(()=>{refreshPhaseAccess();if(!isCloudConnected||!configReady)updateWorkspaceAvailability();},1000);
     let adminPanel='data';
     window.showAdminPanel=function(panel){
       if(!isAdminAuthenticated||!['phase','data'].includes(panel))return;
@@ -4212,10 +4215,10 @@ function phaseOpen(config,key,now=Date.now()){
       if (!badge) return;
       if (connected) {
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-[#E9F0EA] text-[#4E6B54] border border-[#C6D8C9]";
-        badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-[#6E8B74] animate-pulse"></span>雲端座位同步中`;
+        badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-[#6E8B74] animate-pulse"></span>座位即時更新`;
       } else {
-        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-[#F9EFEA] text-[#A85D55] border border-[#E8CFC9]";
-        badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-[#C86D65]"></span>雲端未連線（禁止報名）`;
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium bg-[#E4EFF8] text-[#506D82] border border-[#C9DCEB]";
+        badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-[#81BFDA]"></span>活動資料準備中…`;
       }
     }
 
@@ -4229,12 +4232,15 @@ function phaseOpen(config,key,now=Date.now()){
     }
 
     function showSystemAlert(title, desc) {
+      entryHardError141=true;
       document.getElementById("systemAlertTitle").textContent = title;
       document.getElementById("systemAlertDesc").textContent = desc;
-      document.getElementById("systemAlertBanner").classList.remove("hidden");
+      // Keep technical alerts in the console; the entry card provides the retry action.
+      document.getElementById("systemAlertBanner").classList.add("hidden");
     }
 
     function hideSystemAlert() {
+      entryHardError141=false;
       document.getElementById("systemAlertBanner").classList.add("hidden");
     }
 
@@ -4249,15 +4255,22 @@ function phaseOpen(config,key,now=Date.now()){
       const formSec = document.getElementById("registrationFormSection");
       const seatSec = document.getElementById("seatSelectionSection");
 
-      if (!isCloudConnected) {
+      const retry=document.getElementById("entryRetry141");
+      if(retry)retry.hidden=true;
+      updateSyncBadge(isCloudConnected&&configReady);
+      if (!isCloudConnected || !configReady) {
+        if(entryWasReady141){entryPendingSince141=Date.now();entryWasReady141=false;}
         overlay.classList.remove("hidden");
         formSec.classList.add("hidden");
         seatSec.classList.add("hidden");
-        document.getElementById("lockOverlayTitle").textContent = "雲端資料庫連線中或連線異常";
-        document.getElementById("lockOverlayDesc").textContent = "系統確認連上雲端資料庫並勾選上方個資同意後，才會開放填寫與選位。";
+        const delayed=entryHardError141||Date.now()-entryPendingSince141>=15000;
+        document.getElementById("lockOverlayTitle").textContent = delayed ? "活動資料尚未準備完成" : "歡迎參加旺年會";
+        document.getElementById("lockOverlayDesc").textContent = delayed ? "請重新整理頁面後再繼續操作；若仍無法進入，請聯繫活動承辦人。" : "活動資料準備中，請先閱讀上方個資使用告知事項。";
+        if(retry)retry.hidden=!delayed;
         return;
       }
 
+      entryWasReady141=true;entryHardError141=false;
       if (!isRegistrationOpen) {
         overlay.classList.remove("hidden");
         formSec.classList.add("hidden");
