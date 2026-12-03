@@ -3507,7 +3507,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <p class="admin-subtitle">開放抽獎不會自動抽出得主，仍需管理員按下開始抽獎。</p>
       </div>
       <div id="adminDataPanel" class="admin-content">
-      <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>V11.32｜正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
+      <div class="admin-rehearsal-help" role="status" aria-live="polite"><strong>V11.40｜正式報名名單同步</strong><div id="adminCloudStatus127" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未查驗</div><div class="flex flex-wrap gap-2 mt-2"><button type="button" onclick="refreshAdmin127()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">從雲端重新讀取名單</button><button type="button" onclick="copyFormal127()" class="px-3 py-2 rounded-xl bg-[#E6F1FA] border font-bold">複製正式報名網址</button></div><div class="mt-2 text-xs">全站只使用正式活動資料區。同步失敗時不顯示舊名單。取消報名會同步釋出座位、報到及有效中獎資格；操作前請備份。</div></div>
       <div id="adminBulk129" class="admin-rehearsal-help" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><strong>批次取消報名</strong><button type="button" class="px-3 py-2 rounded-xl border bg-[#E6F1FA]" onclick="selectVisible129()">勾選目前顯示名單</button><select id="adminRow129" class="px-3 py-2 rounded-xl border bg-white" aria-label="選擇桌次排別"><option value="">選擇整排／主桌</option><option value="0">長官主桌</option><option value="1">第1排（01–07桌）</option><option value="2">第2排（08–14桌）</option><option value="3">第3排（15–21桌）</option><option value="4">第4排（22–28桌）</option><option value="5">第5排（29–35桌）</option><option value="6">第6排（36–42桌）</option><option value="7">第7排（43–49桌）</option><option value="8">第8排（50–54桌）</option></select><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectRow129()">勾選整排</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="selectAll129()">勾選全部</button><button type="button" class="px-3 py-2 rounded-xl border" onclick="clearSelection129()">取消勾選</button><button type="button" class="px-3 py-2 rounded-xl bg-[#C86D65] text-[#FFFFFF] font-bold" onclick="bulkCancel129()">取消所選報名</button><span id="selectedCount129" aria-live="polite">已選 0 組</span><div style="width:100%" class="text-xs">單筆或批次取消均以整組（本人＋眷屬）為單位。整排包含該排任一座位的整組報名。請先關閉報名、報到、抽獎並匯出備份。批次逐組提交，若失敗將停止並列出已完成數。</div><div id="bulkStatus129" role="status" style="width:100%;white-space:pre-wrap"></div></div><div id="adminSummaryCards" class="px-6 py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-3 bg-[#F3F9FE] border-b border-[#E1EDF5]"></div>
 
       <div class="px-6 py-3 bg-[#FFFFFF] border-b border-[#E1EDF5] flex flex-wrap items-center justify-between gap-3">
@@ -3517,7 +3517,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           <input id="adminSearchInput" type="text" placeholder="搜尋報名編號、F 帳號、姓名、分機或桌號..." oninput="renderAdminTable()"
             class="w-64 sm:w-80 px-3.5 py-2 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-sm focus:outline-none focus:border-[#397DA8]" />
         </div>
-        <button type="button" id="btnBackfillAliases1112" onclick="backfillAliases1112()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#E6F1FA] text-[#35546D] border border-[#C4DCEB] cursor-pointer">補齊既有座位遮罩姓名</button>
+        <button type="button" id="btnBackfillAliases1112" onclick="backfillAliases1112()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#E6F1FA] text-[#35546D] border border-[#C4DCEB] cursor-pointer">更新既有座位眷屬匿名標籤</button>
         <span id="adminRowCount" class="text-sm text-[#506D82]"></span>
       </div>
 
@@ -3919,8 +3919,8 @@ function phaseOpen(config,key,now=Date.now()){
     const lockRegId52=l=>l.regDocId||l.uid;
     // V11.12: public display aliases are separate from occupied/vegetarian state.
     function seatMask1112(name){const n=String(name||'');return /^[㐀-鿿]{2,4}$/.test(n)?n[0]+(n.length===2?'O':('O'.repeat(n.length-2)+n.at(-1))):'同仁';}
-    function registrationAliases1112(r){const a={[seatKey52(r.mainSeat)]:seatMask1112(r.name)};for(const g of r.guests||[]){if(g.seatInfo)a[seatKey52(g.seatInfo)]=seatMask1112(g.name);}return a;}
-    function occupiedLabel1112(k){const status=publicSeatSlots[k];if(!status)return '';const a=publicData?.seatAliases?.[k];return typeof a==='string'&&/^(?:[㐀-鿿]O|[㐀-鿿]O{1,2}[㐀-鿿]|同仁)$/.test(a)?a:status;}
+    function registrationAliases1112(r){const host=seatMask1112(r.name),a={[seatKey52(r.mainSeat)]:host+'（本人）'};let n=0;for(const g of r.guests||[]){if(g.seatInfo)a[seatKey52(g.seatInfo)]=host+'眷屬'+(++n);}return a;}
+    function occupiedLabel1112(k){const status=publicSeatSlots[k];if(!status)return '';const a=publicData?.seatAliases?.[k];return typeof a==='string'&&/^(?:[㐀-鿿]O|[㐀-鿿]O{1,2}[㐀-鿿]|同仁)(?:（本人）|眷屬[1-3])$/.test(a)?a:status;}
     const mutationPublic52=(p,slots,id,owner,add={})=>{const seatAliases={...p.seatAliases,...add};for(const k of Object.keys(seatAliases))if(!slots[k])delete seatAliases[k];const q={...p,slots,seatAliases};return id===owner?q:{...q,registrationMutation:{id,nonce:opaqueId52()}};};
     const fRef52=f=>baseRef('f_account_locks',f);
     const emailRef52=e=>baseRef('email_locks',e);
@@ -4017,7 +4017,7 @@ function phaseOpen(config,key,now=Date.now()){
       if(action==='exists'){return {exists:Boolean(await getReg52(d.fAccount))};}
       if(action==='lookup'){const r=await getReg52(d.fAccount);require52(r&&r.cancelCode===d.cancelCode,'資料不符；如已更換瀏覽器請洽管理員');return r;}
       if(action==='register'){
-        try{await getDocFromServer(baseRef('system_state','rules_v1132'));}catch(e){e.registrationStage='V11.32 規則版本確認';throw e;}
+        try{await getDocFromServer(baseRef('system_state','alias_rules_v1140'));}catch(e){e.registrationStage='V11.40 匿名座位規則版本確認';throw e;}
         require52(phaseAllowed('registration'),'REGISTRATION_CLOSED');const r={...d.registration,ownerUid:uid};r.seatKeys=regKeys52(r);require52(new Set(r.seatKeys).size===r.seatKeys.length,'座位重複');
         const id=opaqueId52();
         return runTransaction(db,async t=>{const [s,c]=await Promise.all([t.get(pubRef52()),t.get(cfgRef52())]);const p=readData(s);require52(p,'未初始化');require52(phaseOpen(readData(c),'registration'),'REGISTRATION_CLOSED');validateSpecialSeats(r,p.slots);const slots={...p.slots};for(const st of [r.mainSeat,...r.guests.filter(g=>g.seatInfo).map(g=>g.seatInfo)]){const k=seatKey52(st);if(slots[k])throw Error('SEAT_TAKEN:'+k.replace('-',':'));slots[k]=isVegSlot(st,p.slots)?'已預訂・素食':'已預訂';}t.set(regRef52(id),{...r,registeredAt:serverTimestamp()});t.set(fRef52(r.fAccount),{uid,regDocId:id});t.set(emailRef52(r.email),{uid,regDocId:id});t.set(pubRef52(),mutationPublic52(p,slots,id,uid,registrationAliases1112(r)));return {...r,_docId:id};}).catch(e=>{e.registrationStage='四文件原子報名交易（本人＋'+r.guests.length+'位陪同、'+r.seatKeys.length+'席）';throw e;});
@@ -5217,7 +5217,7 @@ function phaseOpen(config,key,now=Date.now()){
           let publicAlias = null;
           if (pricing.needsSeat) {
             seatedOrder += 1;
-            publicAlias = `${maskedHost}眷屬${seatedOrder}`;
+            publicAlias = `${seatMask1112(formState.name)}眷屬${seatedOrder}`;
           }
           return {
             id: g.id,
@@ -5562,11 +5562,12 @@ function phaseOpen(config,key,now=Date.now()){
       const seatedGuests = (reg.guests || []).filter(g => g.needsSeat && g.seatInfo);
       const allLit = isMainLit && seatedGuests.every(g => Boolean(checkedInSlots[`${g.seatInfo.table}-${g.seatInfo.seat}`]));
 
-      const guestRowsHtml = (reg.guests || []).map(g => {
+      const checkinAliases=registrationAliases1112(reg);
+      const guestRowsHtml = (reg.guests || []).map((g,i) => {
         if (!g.needsSeat || !g.seatInfo) {
           return `
             <div class="flex items-center justify-between py-2 px-3 rounded-lg bg-[#FFFFFF] border border-[#DCEAF4] text-xs">
-              <span>${escapeHtml(g.name)}（未滿 1 歲・不佔位）</span>
+              <span>${escapeHtml(seatMask1112(reg.name))}眷屬（未滿 1 歲・不佔位）</span>
               <span class="text-[#506D82]">免佔位</span>
             </div>
           `;
@@ -5576,7 +5577,7 @@ function phaseOpen(config,key,now=Date.now()){
         return `
           <div class="flex items-center justify-between py-2 px-3 rounded-lg ${isGLit ? "bg-[#FFF7E6] border-[#E6C794]" : "bg-[#FFFFFF] border-[#DCEAF4]"} border text-xs gap-2">
             <div>
-              <span class="font-bold text-[#193D58]">${escapeHtml(g.name)}</span>
+              <span class="font-bold text-[#193D58]">${escapeHtml((publicData?.seatAliases?.[gKey] && /眷屬[1-3]$/.test(occupiedLabel1112(gKey)) ? occupiedLabel1112(gKey) : checkinAliases[gKey])||"陪同者")}</span>
               <span class="text-[#46677C] ml-1">${formatTableName(g.seatInfo.table)} ${g.seatInfo.seat} 號${dietTag(g.seatInfo)}</span>
             </div>
             ${isGLit
@@ -5859,7 +5860,7 @@ function phaseOpen(config,key,now=Date.now()){
         else if (wonSeatSet.has(k)) cls = "bg-[#C86D65] text-[#FFFFFF]";
         else if (p) cls = "lottery-dot-eligible text-[#FFFFFF]";
 
-        const tip = p ? `長官大主桌 ${s}號：${occupiedLabel1112(k)}（已報到具抽獎資格）` : `長官大主桌 ${s}號`;
+        const tip = publicSeatSlots[k] ? `長官大主桌 ${s}號：${occupiedLabel1112(k)}${p?"（已報到具抽獎資格）":""}` : `長官大主桌 ${s}號：空席`;
         vipDots += `
           <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
             class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition ${cls}">
@@ -5888,7 +5889,7 @@ function phaseOpen(config,key,now=Date.now()){
           else if (wonSeatSet.has(k)) cls = "bg-[#C86D65]";
           else if (p) cls = "lottery-dot-eligible";
 
-          const tip = p ? `${formatTableName(tNum)} ${s}號：${occupiedLabel1112(k)}` : `${formatTableName(tNum)} ${s}號`;
+          const tip = publicSeatSlots[k] ? `${formatTableName(tNum)} ${s}號：${occupiedLabel1112(k)}${p?"（已報到具抽獎資格）":""}` : `${formatTableName(tNum)} ${s}號：空席`;
           dots.push(`
             <span id="lot-seat-${k}" onmouseenter="showSeatTooltip(event, '${escapeHtml(tip)}')" onmouseleave="hideSeatTooltip()"
               class="lot-seat-dot ${cls}">${s}</span>
@@ -6300,19 +6301,19 @@ function phaseOpen(config,key,now=Date.now()){
 
     window.backfillAliases1112=async function(){
       if(!isAdminAuthenticated)return showToast('僅管理員可操作');
-      if(!confirm('僅補齊本場次既有座位的遮罩姓名，不變更報名、報到或抽獎紀錄。確定繼續？'))return;
+      if(!confirm('將既有公開座位姓名更新為本人遮罩及眷屬編號，不變更報名、報到或抽獎紀錄。確定繼續？'))return;
       const b=document.getElementById('btnBackfillAliases1112');b.disabled=true;b.textContent='同步遮罩姓名中…';
       try{
-        const snap=await getDocsFromServer(regCollection52());let count=0;
+        await getDocFromServer(baseRef('system_state','alias_rules_v1140'));const snap=await getDocsFromServer(regCollection52());let count=0;
         // Re-read each registration within its transaction to avoid assigning an old name to a rebooked seat.
         for(let i=0;i<snap.docs.length;i+=40){const refs=snap.docs.slice(i,i+40).map(x=>x.ref);
           count+=await runTransaction(db,async t=>{const [ps,...rs]=await Promise.all([t.get(pubRef52()),...refs.map(ref=>t.get(ref))]);const p=readData(ps);require52(p,'公開座位圖尚未初始化');const a={...p.seatAliases};let n=0;
-            for(const doc of rs){if(!doc.exists())continue;for(const [k,v] of Object.entries(registrationAliases1112(doc.data()))){if(p.slots[k]&&!Object.hasOwn(a,k)){a[k]=v;n++;}}}
+            for(const doc of rs){if(!doc.exists())continue;for(const [k,v] of Object.entries(registrationAliases1112(doc.data()))){if(p.slots[k]&&a[k]!==v){a[k]=v;n++;}}}
             if(n)t.update(pubRef52(),{seatAliases:a});return n;});
         }
-        showToast('已補齊 '+count+' 席遮罩姓名；其他資料未修改。');
+        const fresh=readData(await getDocFromServer(pubRef52()));const left=Object.keys(fresh.slots||{}).filter(k=>!(/^(?:[㐀-鿿]O|[㐀-鿿]O{1,2}[㐀-鿿]|同仁)(?:（本人）|眷屬[1-3])$/.test(fresh.seatAliases?.[k]||''))).length;showToast('已更新 '+count+' 席匿名標籤；'+(left?'尚有 '+left+' 席未能比對，公開座位僅顯示已預訂。':'所有已訂座位均有新版匿名標籤。')+' 其他資料未修改。');
       }catch(e){console.error('Seat aliases backfill',e);showToast('遮罩姓名同步未完成：'+(e.code||e.message)+'。可重新執行補齊。');}
-      finally{b.disabled=false;b.textContent='補齊既有座位遮罩姓名';}
+      finally{b.disabled=false;b.textContent='更新既有座位眷屬匿名標籤';}
     };
     async function loadAdminData(){
       if(!isAdminAuthenticated)return;
