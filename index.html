@@ -4308,31 +4308,58 @@ function phaseOpen(config,key,now=Date.now()){
     let staffLookupKey=null, staffLookupGeneration=0, staffLastName='', staffMatchedUnits=[], staffLookupStatus='idle';
     const staffHash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text.normalize('NFKC')))),b=>b.toString(16).padStart(2,'0')).join('');
     // Recommendation only: never assigns or reserves seats, never changes registration fields.
-    function staffTablePlan(units,slots,needed=1,reserveOpen=false){
+    // Similarity groups are recommendation heuristics, not official organization affiliations.
+    const STAFF_RECOMMEND_GROUPS = [
+      ['護理','高照','健科','保營','護理系','健康暨高齡照護研發中心','健康暨高齡照護研究中心'],
+      ['藥物研發','研發處','健科','食安中心','妝品','保營','校務研究中心','受試者保護辦公室'],
+      ['民生學院','妝品','保營','幼保','幼兒園'],
+      ['教務處','通識中心','進推','國際處','圖資處','教學發展與資源中心','雙語教學推動資源中心'],
+      ['學務處','體育室','總務處','環安室'],
+      ['秘書室','校長室','人事室','會計室','總務處']
+    ];
+    function staffTablePlan(units,slots,needed=1,reserveOpen=false,seed=''){
       const labels=new Set(units.map(staffTableLabel).filter(Boolean));
+      const affiliations=new Set([...units,...labels]);
       const general=Object.keys(TABLE_UNITS).map(Number).filter(t=>!isCommitteeTable(t)&&t!==VEGETARIAN_TABLE&&t!==RESERVE_TABLE&&t!==1&&t!==6);
       const matching=general.filter(t=>labels.has(TABLE_UNITS[t]));
-      const rank=ts=>ts.map(t=>({t,n:Array.from({length:SEATS_PER_TABLE},(_,i)=>!slots[`${t}-${i+1}`]).filter(Boolean).length})).filter(x=>x.n>0).sort((a,b)=>Number(b.n>=needed)-Number(a.n>=needed)||b.n-a.n||a.t-b.t);
-      const preferred=rank(matching);
-      const alternatives=rank(general.filter(t=>!matching.includes(t))).slice(0,3);
-      // If ordinary seats are exhausted, show the actual reserve table only when permitted.
-      if(!preferred.length&&!alternatives.length&&reserveOpen)alternatives.push(...rank([RESERVE_TABLE]));
+      const free=t=>Array.from({length:SEATS_PER_TABLE},(_,i)=>!slots[`${t}-${i+1}`]).filter(Boolean).length;
+      const stats=new Map();
+      for(const t of general){const u=TABLE_UNITS[t],v=stats.get(u)||{tables:0,free:0};v.tables++;v.free+=free(t);stats.set(u,v);}
+      const related=u=>STAFF_RECOMMEND_GROUPS.some(g=>g.includes(u)&&g.some(x=>affiliations.has(x)));
+      // Stable name-based tie break: equal candidates are not sorted by front table number.
+      const tie=t=>{let h=2166136261;for(const ch of `${seed||units.join('|')}|${t}`){h=Math.imul(h^ch.charCodeAt(0),16777619);}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return h>>>0;};
+      const rankOwn=ts=>ts.map(t=>({t,n:free(t)})).filter(x=>x.n>=needed).sort((a,b)=>b.n-a.n||tie(a.t)-tie(b.t));
+      const preferred=rankOwn(matching);
+      let alternatives=[];
+      if(!preferred.length){
+        const candidates=general.filter(t=>!labels.has(TABLE_UNITS[t])).map(t=>{
+          const u=TABLE_UNITS[t],v=stats.get(u),near=related(u);
+          return {t,n:free(t),u,near,tables:v.tables,surplus:v.free-needed-SEATS_PER_TABLE};
+        }).filter(x=>x.n>=needed&&x.tables>=2&&x.surplus>=0&&(x.near||x.tables>=3));
+        candidates.sort((a,b)=>Number(b.near)-Number(a.near)||b.tables-a.tables||b.surplus-a.surplus||b.n-a.n||tie(a.t)-tie(b.t));
+        // Offer the highest-ranked tables, not the first table numbers.
+        alternatives=candidates.slice(0,3);
+        if(!alternatives.length&&reserveOpen)alternatives=rankOwn([RESERVE_TABLE]);
+      }
       return {matching,preferred,alternatives};
     }
     function renderStaffTables(){
       const box=document.getElementById('staffTableSuggestions');if(!box)return;
       box.replaceChildren();
       if(!staffLastName||staffLookupStatus==='loading')return;
-      const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,getRequiredSeatCount(),isReserveTableUnlocked());
+      const needed=getRequiredSeatCount();
+      const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,needed,isReserveTableUnlocked(),staffLastName);
       const line=text=>{const p=document.createElement('p');p.textContent=text;p.className='mt-1';box.append(p);};
       const buttons=items=>{for(const {t,n} of items){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';b.textContent=`第${String(t).padStart(2,'0')}桌｜${TABLE_UNITS[t]}・剩${n}席`;b.onclick=()=>{currentTableFilter='all';window.selectTableToInspect(t);};box.append(b);}};
       if(preferred.length){line('建議優先選擇所屬單位桌次：');buttons(preferred);}
-      else if(matching.length)line('您所屬單位的桌次目前已滿，為您推薦以下備選桌次。');
-      else if(staffMatchedUnits.length)line('依您的服務單位及目前座位安排，為您推薦以下桌次。');
-      else line('依目前座位安排，為您推薦以下桌次。');
-      if(alternatives.length&&(!preferred.length||!preferred.some(x=>x.n>=getRequiredSeatCount()))){if(preferred.length)line('如需較多座位，可參考以下備選桌次：');buttons(alternatives);}
-      if(!preferred.length&&!alternatives.length)line('目前沒有可推薦的一般桌空位，請查看完整座位圖及候補資訊。');
-      if(preferred.length||alternatives.length)line(preferred.length?'請點選建議桌號前往選位。':'請點選建議桌號前往選位。');
+      else {
+        if(matching.length)line(`您所屬單位目前沒有可同桌容納 ${needed} 人的桌次。`);
+        else if(staffMatchedUnits.length)line('目前未找到所屬單位的專屬桌次。');
+        else line('未能比對服務單位，僅推薦符合容量保護的大單位桌次。');
+        if(alternatives.length){line(alternatives[0].t===RESERVE_TABLE?'預備桌已開放：':'依單位性質、桌次規模及剩餘容量推薦：');buttons(alternatives);}
+        else line('目前沒有符合容量保護的推薦桌次，請查看座位圖或洽活動承辦人。');
+      }
+      if(preferred.length||alternatives.length)line('請點選建議桌號前往選位；跨單位推薦會避開單桌單位，並保留多桌單位至少10席的剩餘容量。');
     }
     function updateStaffMatchHint(){
       const hint=document.getElementById('staffMatchHint');if(!hint)return;
