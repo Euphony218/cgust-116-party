@@ -6787,7 +6787,8 @@ function phaseOpen(config,key,now=Date.now()){
     addEventListener('message',e=>{if(!presidentFrame||e.source!==presidentFrame.contentWindow)return;if(e.data?.type==='cgust-president-close')closePresidentShow();});
     // 啟動初始化
     eventModeUI();
-    staffOptions();
+    updateStaffMatchHint();
+    renderStaffTables();
     updateWorkspaceAvailability();
     refreshAllUI();
     window.renderLotteryPage=renderLotteryPage;
