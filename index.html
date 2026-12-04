@@ -2880,6 +2880,11 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <input id="inputName" type="text" placeholder="請輸入真實姓名" oninput="handleMainInput()"
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base text-[#193D58] placeholder-[#ACA397] focus:outline-none focus:border-[#397DA8] focus:bg-[#FFFFFF] transition" />
               <p id="committeeHint" class="committee-hint" hidden>福委專屬桌：請優先選擇第 21、28、35 桌；若已滿或需與非委員同行，可選一般桌。</p><p id="vipNameHint" class="hidden text-xs text-[#9B7744] font-bold mt-1">👑 長官專席：本人請選長官大主桌，陪同者請選一般桌次</p>
+              <div id="staffAssist" class="mt-2 p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] space-y-2" aria-live="polite">
+                <p class="text-sm font-semibold text-[#35546D]">智慧桌次推薦</p>
+                <p id="staffMatchHint" class="text-xs text-[#506D82]">輸入姓名後，依公告單位與即時空位直接推薦桌次。</p>
+                <div id="staffTableSuggestions" class="text-xs text-[#506D82]"></div>
+              </div>
             </div>
           </div>
 
@@ -2890,11 +2895,6 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
                 class="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] text-base text-[#193D58] placeholder-[#ACA397] focus:outline-none focus:border-[#397DA8] focus:bg-[#FFFFFF] transition" />
               <p id="extHint" class="text-xs text-[#607C91] mt-1">請輸入 4 碼學校分機號碼（僅供活動聯繫）</p>
             </div>
-              <div id="staffAssist" class="mt-2 p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] space-y-2" aria-live="polite">
-                <p class="text-sm font-semibold text-[#35546D]">智慧桌次推薦</p>
-                <p id="staffMatchHint" class="text-xs text-[#506D82]">輸入姓名後，依公告單位與即時空位直接推薦桌次。</p>
-                <div id="staffTableSuggestions" class="text-xs text-[#506D82]"></div>
-              </div>
             <div>
               <label class="block text-sm font-semibold text-[#35546D] mb-1">學校 Email 帳號 <span class="text-[#C86D65]">*</span></label>
               <div class="flex items-stretch rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] focus-within:border-[#397DA8] focus-within:bg-[#FFFFFF] overflow-hidden transition">
