@@ -2891,9 +2891,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <p id="extHint" class="text-xs text-[#607C91] mt-1">請輸入 4 碼學校分機號碼（僅供活動聯繫）</p>
             </div>
               <div id="staffAssist" class="mt-2 p-3 rounded-xl bg-[#F3F9FE] border border-[#CADFEE] space-y-2" aria-live="polite">
-                <p id="staffMatchHint" class="text-xs text-[#506D82]">輸入姓名後，系統將參考校內公告推薦單位；新進或名單未更新的同仁可自行選擇。</p>
-                <label for="staffUnitChoice" class="block text-sm font-semibold text-[#35546D]">服務單位（選填・推薦桌次）</label>
-                <select id="staffUnitChoice" class="w-full p-2 rounded-lg border border-[#C4DCEB] bg-[#FFFFFF] text-sm" onchange="chooseStaffUnit()"></select>
+                <p class="text-sm font-semibold text-[#35546D]">智慧桌次推薦</p>
+                <p id="staffMatchHint" class="text-xs text-[#506D82]">輸入姓名後，依公告單位與即時空位直接推薦桌次。</p>
                 <div id="staffTableSuggestions" class="text-xs text-[#506D82]"></div>
               </div>
             <div>
@@ -4305,52 +4304,53 @@ function phaseOpen(config,key,now=Date.now()){
     const STAFF_UNIT_MAP = [
       [/環境安全|環安/,'環安室'],[/健康暨高齡照護|高齡暨健康照護/,'高照'],[/食品暨化妝品安全|食安/,'食安中心'],[/健康產業科技/,'健科'],[/保健營養/,'保營'],[/化妝品應用/,'妝品'],[/實驗幼兒園/,'幼兒園'],[/幼兒保育/,'幼保'],[/藥物研發/,'藥物研發'],[/通識教育/,'通識中心'],[/護理系|護理學院/,'護理'],[/圖資處/,'圖資處'],[/研究發展處/,'研發處'],[/國際事務處/,'國際處'],[/進修推廣處/,'進推'],[/學務處/,'學務處'],[/總務處/,'總務處'],[/教務處/,'教務處'],[/人事室/,'人事室'],[/會計室/,'會計室'],[/秘書室/,'秘書室'],[/民生學院/,'民生學院']];
     const STAFF_TABLE_LABELS=[...new Set(Object.values(TABLE_UNITS))].filter(x=>!['福委','素食','預備桌','學務主管','護理主管'].includes(x));
-    const STAFF_CHOICES=[...new Set([...Object.values(STAFF_DIRECTORY).flat(),...STAFF_TABLE_LABELS,'環安室','其他單位／未列於公告'])].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
     const staffTableLabel=u=>STAFF_TABLE_LABELS.includes(u)?u:(STAFF_UNIT_MAP.find(([p])=>p.test(u))?.[1]||'');
-    let staffLookupKey=null, staffLookupGeneration=0, staffChosen='', staffManual=false, staffLastName='', staffMatchedUnits=[];
+    let staffLookupKey=null, staffLookupGeneration=0, staffLastName='', staffMatchedUnits=[], staffLookupStatus='idle';
     const staffHash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text.normalize('NFKC')))),b=>b.toString(16).padStart(2,'0')).join('');
+    // Recommendation only: never assigns or reserves seats, never changes registration fields.
+    function staffTablePlan(units,slots,needed=1,reserveOpen=false){
+      const labels=new Set(units.map(staffTableLabel).filter(Boolean));
+      const general=Object.keys(TABLE_UNITS).map(Number).filter(t=>!isCommitteeTable(t)&&t!==VEGETARIAN_TABLE&&t!==RESERVE_TABLE&&t!==1&&t!==6);
+      const matching=general.filter(t=>labels.has(TABLE_UNITS[t]));
+      const rank=ts=>ts.map(t=>({t,n:Array.from({length:SEATS_PER_TABLE},(_,i)=>!slots[`${t}-${i+1}`]).filter(Boolean).length})).filter(x=>x.n>0).sort((a,b)=>Number(b.n>=needed)-Number(a.n>=needed)||b.n-a.n||a.t-b.t);
+      const preferred=rank(matching);
+      const alternatives=rank(general.filter(t=>!matching.includes(t))).slice(0,3);
+      // If ordinary seats are exhausted, show the actual reserve table only when permitted.
+      if(!preferred.length&&!alternatives.length&&reserveOpen)alternatives.push(...rank([RESERVE_TABLE]));
+      return {matching,preferred,alternatives};
+    }
     function renderStaffTables(){
       const box=document.getElementById('staffTableSuggestions');if(!box)return;
-      if(!staffChosen){box.textContent='請選擇服務單位，即可快速查看建議桌次；不選也可以報名。';return;}
-      const label=staffTableLabel(staffChosen);
-      const tables=Object.keys(TABLE_UNITS).map(Number).filter(t=>TABLE_UNITS[t]===label&&!isCommitteeTable(t)&&t!==RESERVE_TABLE&&t!==VEGETARIAN_TABLE);
-      const available=tables.map(t=>[t,Array.from({length:SEATS_PER_TABLE},(_,i)=>!publicSeatSlots[`${t}-${i+1}`]).filter(Boolean).length]).filter(x=>x[1]>0);
-      box.replaceChildren();const note=document.createElement('p');
-      note.textContent=available.length?'建議桌次（即時空位，點選即可前往選位）：':tables.length?'本單位建議桌次目前已滿，仍可自由選擇其他符合資格的桌次。':'此單位未有對應標示桌次，可自由選擇一般空位。';box.append(note);
-      for(const [t,n] of available){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';b.textContent=`第${t}桌・剩${n}席`;b.onclick=()=>{currentTableFilter='all';selectTableToInspect(t);};box.append(b);}
-      if(available.length){const p=document.createElement('p');p.className='mt-1';p.textContent='僅供參考，不限制選擇其他一般桌。';box.append(p);}
-    }
-    function staffOptions(recommended=[]){
-      const el=document.getElementById('staffUnitChoice');if(!el)return;
-      el.replaceChildren(new Option('請選擇單位（非必填）',''));
-      if(recommended.length){const g=document.createElement('optgroup');g.label='姓名對應的公告單位';for(const u of recommended)g.append(new Option(u,u));el.append(g);}
-      const g=document.createElement('optgroup');g.label='所有單位（含新進同仁自行選擇）';for(const u of STAFF_CHOICES.filter(u=>!recommended.includes(u)))g.append(new Option(u,u));el.append(g);el.value=staffChosen;
+      box.replaceChildren();
+      if(!staffLastName||staffLookupStatus==='loading')return;
+      const {matching,preferred,alternatives}=staffTablePlan(staffMatchedUnits,publicSeatSlots,getRequiredSeatCount(),isReserveTableUnlocked());
+      const line=text=>{const p=document.createElement('p');p.textContent=text;p.className='mt-1';box.append(p);};
+      const buttons=items=>{for(const {t,n} of items){const b=document.createElement('button');b.type='button';b.className='px-2 py-1 mt-1 mr-1 rounded-lg border border-[#AACDE4] bg-[#FFFFFF] text-[#285D85]';b.textContent=`第${String(t).padStart(2,'0')}桌｜${TABLE_UNITS[t]}・剩${n}席`;b.onclick=()=>{currentTableFilter='all';window.selectTableToInspect(t);};box.append(b);}};
+      if(preferred.length){line('建議優先選擇所屬單位桌次：');buttons(preferred);}
+      else if(matching.length)line('您所屬單位的桌次目前已滿，為您推薦以下備選桌次。');
+      else if(staffMatchedUnits.length)line('依您的服務單位及目前座位安排，為您推薦以下桌次。');
+      else line('依目前座位安排，為您推薦以下桌次。');
+      if(alternatives.length&&(!preferred.length||!preferred.some(x=>x.n>=getRequiredSeatCount()))){if(preferred.length)line('如需較多座位，可參考以下備選桌次：');buttons(alternatives);}
+      if(!preferred.length&&!alternatives.length)line('目前沒有可推薦的一般桌空位，請查看完整座位圖及候補資訊。');
+      if(preferred.length||alternatives.length)line(preferred.length?'請點選建議桌號前往選位。':'請點選建議桌號前往選位。');
     }
     function updateStaffMatchHint(){
       const hint=document.getElementById('staffMatchHint');if(!hint)return;
       hint.style.color='#506D82';
-      if(!staffLastName){hint.textContent='輸入姓名後，系統將參考校內公告推薦單位；新進同仁可自行選擇。';return;}
-      if(!staffMatchedUnits.length){hint.textContent='公告名單暫無相符姓名（可能為新進同仁或資料異動）。請自行選擇服務單位，不影響報名。';return;}
-      const prefix='公告所列單位：'+staffMatchedUnits.join('、')+'。';
-      const same=staffMatchedUnits.includes(staffChosen)||staffMatchedUnits.some(u=>staffTableLabel(u)&&staffTableLabel(u)===staffChosen);
-      if(same){hint.style.color='#4E6B54';hint.textContent=prefix+' ✓ 已選單位與公告資料相符。';}
-      else if(staffChosen){hint.style.color='#8A5A19';hint.textContent=prefix+'所選單位與公告不同，若為兼任、調任或新單位，可保留目前選擇。';}
-      else hint.textContent=prefix+'請選擇您的服務單位；仍可自由選位。';
+      if(!staffLastName){hint.textContent='輸入姓名後，依公告單位與即時空位直接推薦桌次。';return;}
+      if(staffLookupStatus==='loading'){hint.textContent='查詢公告單位中…';return;}
+      if(staffLookupStatus==='error'){hint.textContent='暫時無法比對公告單位，請參考下方桌次建議。';return;}
+      if(!staffMatchedUnits.length){hint.textContent='請參考下方建議桌次及座位安排。';return;}
+      hint.textContent='服務單位：'+staffMatchedUnits.join('、')+'。';
     }
-    window.chooseStaffUnit=function(){staffManual=true;staffChosen=document.getElementById('staffUnitChoice').value;updateStaffMatchHint();renderStaffTables();};
     async function updateStaffAssist(){
       const name=formState.name.trim().normalize('NFKC');
       if(name===staffLookupKey)return;staffLookupKey=name;const gen=++staffLookupGeneration;
-      if(name!==staffLastName){staffLastName=name;staffManual=false;staffChosen='';staffMatchedUnits=[];staffOptions();renderStaffTables();}
-      const hint=document.getElementById('staffMatchHint');if(!hint)return;
-      if(!name){updateStaffMatchHint();return;}
-      hint.textContent='查詢公告單位中…';
-      try{
-        const rec=STAFF_DIRECTORY[await staffHash(name)]||[];if(gen!==staffLookupGeneration)return;
-        staffMatchedUnits=rec;
-        if(!staffManual)staffChosen=rec.length===1?rec[0]:'';
-        staffOptions(rec);updateStaffMatchHint();renderStaffTables();
-      }catch(e){if(gen===staffLookupGeneration)hint.textContent='暫時無法比對公告單位，可自行選擇，不影響報名。';}
+      staffLastName=name;staffMatchedUnits=[];staffLookupStatus=name?'loading':'idle';updateStaffMatchHint();renderStaffTables();
+      if(!name)return;
+      try{const rec=STAFF_DIRECTORY[await staffHash(name)]||[];if(gen!==staffLookupGeneration)return;staffMatchedUnits=rec;staffLookupStatus='ready';}
+      catch(e){if(gen!==staffLookupGeneration)return;staffLookupStatus='error';}
+      updateStaffMatchHint();renderStaffTables();
     }
     let fAccountCheckTimer = null, fAccountLastRequested = "";
 
