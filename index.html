@@ -2740,7 +2740,16 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
 @media(max-width:650px){#featuredWinner.featured-winner{aspect-ratio:1608/287;background-size:100% 100%!important;border-radius:10px!important;}#featuredWinner.featured-winner.has-winner{aspect-ratio:auto;min-height:0!important;padding-top:0!important;background-size:100% auto!important;background-position:center top!important;padding-bottom:0!important;}#featuredWinner.featured-winner.has-winner::before{content:""!important;display:block!important;position:static!important;width:100%!important;height:auto!important;aspect-ratio:1608/150;background:none!important;mask-image:none!important;filter:none!important;}#featuredWinner .honor-plaque{position:relative!important;left:auto;top:auto;width:100%;height:auto;display:grid!important;grid-template-columns:1fr 1.15fr;gap:4px 9px!important;padding:8px 12px!important;background:linear-gradient(#fffdf5,#fff0c9)!important;border:1px solid #dbb35c!important;border-radius:10px!important;box-shadow:inset 0 0 0 2px #fff8e9!important;}#featuredWinner .honor-plaque .honor-prize{font-size:clamp(14px,4.2cqw,22px)!important;padding-right:7px!important;}#featuredWinner .honor-plaque .honor-name{font-size:clamp(19px,6cqw,32px)!important;}#featuredWinner .honor-plaque .honor-seat{grid-column:1/-1;font-size:clamp(12px,3.5cqw,18px)!important;}#page-lottery>section:has(#featuredWinner)>div:first-child h3::before,#page-lottery>section:has(#featuredWinner)>div:first-child h3::after{display:none;}}
 </style>
 <style id="entry-welcome-v1141">#entryRetry141{background:var(--blue-button,#397DA8);color:white;border:1px solid #a9def6;box-shadow:0 2px 6px #3479a31a}#entryRetry141[hidden]{display:none!important}</style>
-</head>
+<style>
+@media(max-width:1049px){#page-register{min-width:0!important;width:100%!important}#mainWorkspace{grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important;}#registrationFormSection,#seatSelectionSection,#consentLockOverlay{min-width:0!important;max-width:100%!important;width:100%!important;}#registrationFormSection>div:first-child{flex-wrap:wrap!important;}#registrationFormSection input:not([type=checkbox]),#registrationFormSection select{min-width:0!important;max-width:100%!important;}#banquetHallContainer{min-width:0!important;max-width:100%!important;overflow-x:auto!important;}#privacyConsentCard label{max-width:100%;white-space:normal;}}
+.school-email-row{display:flex!important;width:100%;min-width:0;max-width:100%;}
+.school-email-row input{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;padding-inline:8px!important;font-size:16px!important;}
+.school-email-row span{flex:0 0 auto!important;white-space:nowrap!important;padding-inline:7px!important;font-size:clamp(10px,3.2vw,13px)!important;}
+#adminMoveDialog142{position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#fff;border:1px solid #BCD4E7;border-radius:18px;padding:20px;color:#193D58;box-shadow:0 16px 60px #193d5850;}
+#adminMoveDialog142::backdrop{background:#193d5880;}
+#adminMoveDialog142 select{width:100%;min-width:0;appearance:auto;background:#F3F9FE;border:1px solid #C4DCEB;border-radius:8px;padding:8px;color:#193D58;}
+#adminMoveDialog142 button:disabled{opacity:.55;cursor:not-allowed;}
+</style></head>
 <body data-page="register" class="min-h-screen flex flex-col">
 
 
@@ -2829,17 +2838,25 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
   <div id="page-register" class="flex-1 flex flex-col">
     <!-- 隱私權與個資同意宣告條 -->
     <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-5">
-      <div id="privacyConsentCard" class="p-5 rounded-2xl bg-[#FFFFFF] border-2 border-[#D9B89C] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div id="privacyConsentCard" class="p-5 rounded-2xl bg-[#FFFFFF] border-2 border-[#D9B89C] shadow-sm flex flex-col gap-4">
         <div class="space-y-1">
           <div class="text-sm font-bold text-[#A85D55] tracking-wide">【個人資料蒐集與使用告知事項】</div>
           <p class="text-base text-[#193D58] font-medium leading-relaxed">
             本表單資料僅用於長庚科大旺年會聯繫及活動安排，不作其他用途，活動整體核銷結束後刪除。
           </p>
         </div>
-        <label class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#F9F1EE] border border-[#E5C6BE] cursor-pointer select-none shrink-0 hover:bg-[#F4E6E1] transition">
+        <label class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#F9F1EE] border border-[#E5C6BE] cursor-pointer select-none shrink-0 hover:bg-[#F4E6E1] transition" style="align-self:flex-start">
           <input id="privacyConsentCheckbox" type="checkbox" onchange="handlePrivacyConsentChange()"
             class="w-5 h-5 accent-[#397DA8] rounded cursor-pointer" />
           <span class="text-base font-bold text-[#8C534C]">我同意上述個資使用方式</span>
+        </label>
+        <div class="space-y-1" style="border-top:1px solid #D5E7F2;padding-top:14px">
+          <div class="text-sm font-bold text-[#A85D55] tracking-wide">【座位安排原則】</div>
+          <p class="text-base text-[#193D58] font-medium leading-relaxed">為妥善運用旺年會席次及維持各桌座位安排之完整性，報名截止後，福委會保有座位調整及併桌安排的權利。</p>
+        </div>
+        <label class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#F9F1EE] border border-[#E5C6BE] cursor-pointer select-none" style="align-self:flex-start">
+          <input id="seatArrangementConsentCheckbox" type="checkbox" onchange="handlePrivacyConsentChange()" class="w-5 h-5 accent-[#397DA8] shrink-0" />
+          <span class="text-base font-bold text-[#8C534C]">我已閱讀並同意上述座位安排原則</span>
         </label>
       </div>
     </div>
@@ -2850,7 +2867,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
       <!-- 未勾選個資同意或系統未就緒前之鎖定提示 -->
       <div id="consentLockOverlay" class="col-span-1 lg:col-span-12 rounded-2xl bg-[#FFFFFF]/85 backdrop-blur-sm border border-dashed border-[#D6C7B4] p-10 text-center space-y-2.5">
         <div id="lockOverlayTitle" role="status" aria-live="polite" class="serif-title text-xl font-bold text-[#214D70]">歡迎參加旺年會</div>
-        <p id="lockOverlayDesc" class="text-base text-[#506D82]">活動資料準備中，請先閱讀上方個資使用告知事項。</p>
+        <p id="lockOverlayDesc" class="text-base text-[#506D82]">活動資料準備中，請先閱讀上方個資使用告知事項及座位安排原則。</p>
         <button id="entryRetry141" type="button" hidden onclick="window.location.reload()" class="px-5 py-2 rounded-xl font-bold">重新整理頁面</button>
       </div>
 
@@ -2862,7 +2879,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             <p class="text-sm text-[#506D82] mt-0.5">每位同仁限報 1 次（不可重複佔位），最多 3 位陪同者</p>
           </div>
           <span class="px-3 py-1 rounded-lg bg-[#F6EFE6] text-[#A85D55] text-sm font-semibold border border-[#EADBC8] shrink-0">
-            同組限坐同桌
+            「陪同者」限坐同桌
           </span>
         </div>
 
@@ -2896,15 +2913,15 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
               <p id="extHint" class="text-xs text-[#607C91] mt-1">請輸入 4 碼學校分機號碼（僅供活動聯繫）</p>
             </div>
             <div>
-              <label class="block text-sm font-semibold text-[#35546D] mb-1">學校 Email 帳號 <span class="text-[#C86D65]">*</span></label>
-              <div class="flex items-stretch rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] focus-within:border-[#397DA8] focus-within:bg-[#FFFFFF] overflow-hidden transition">
+              <label for="inputEmail" class="block text-sm font-semibold text-[#35546D] mb-1">學校 Email 帳號 <span class="text-[#C86D65]">*</span> <span class="text-xs text-[#607C91]" style="font-weight:400;overflow-wrap:anywhere">只需填寫 @ 前面的帳號（系統自動帶入 @mail.cgust.edu.tw）</span></label>
+              <div class="school-email-row flex items-stretch rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] focus-within:border-[#397DA8] focus-within:bg-[#FFFFFF] overflow-hidden transition">
                 <input id="inputEmail" type="text" placeholder="例：wangxm" oninput="handleMainInput()"
                   class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-base text-[#193D58] placeholder-[#ACA397] focus:outline-none" />
                 <span class="px-3 py-2.5 bg-[#E1EDF5] text-[#35546D] text-sm font-semibold border-l border-[#C4DCEB] flex items-center select-none shrink-0">
                   @mail.cgust.edu.tw
                 </span>
               </div>
-              <p class="text-xs text-[#607C91] mt-1">只需填寫 @ 前面的帳號（系統自動帶入 @mail.cgust.edu.tw）</p>
+              
             </div>
           </div>
         </div>
@@ -3335,7 +3352,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
         <div class="w-11 h-11 rounded-full bg-[#E9F0EA] text-[#4E6B54] flex items-center justify-center font-bold text-xl">✓</div>
         <div>
           <h3 class="serif-title text-xl font-bold text-[#193D58]">報名成功！雲端座位已原子鎖定</h3>
-          <p class="text-sm text-[#506D82]">請複製或下載保存報名憑證及專屬取消碼。</p>
+          <p class="text-sm text-[#506D82]">報名確認後系統會自動下載憑證。若瀏覽器阻擋，請點「重新下載憑證檔」；請妥善保存專屬取消碼。</p>
         </div>
       </div>
 
@@ -3347,7 +3364,7 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
             複製憑證
           </button>
           <button onclick="downloadReceiptTxt()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#E6F1FA] text-[#35546D] hover:bg-[#D5E7F2] border border-[#BCD4E7] cursor-pointer">
-            下載憑證檔
+            重新下載憑證檔
           </button>
         </div>
         <div class="flex items-center gap-2">
@@ -3432,8 +3449,8 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-[#35546D] mb-1">學校 Email 帳號 *</label>
-          <div class="flex items-stretch rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] overflow-hidden">
+          <label for="wlEmail" class="block font-semibold text-[#35546D] mb-1">學校 Email 帳號 * <span class="text-xs text-[#607C91]" style="font-weight:400;overflow-wrap:anywhere">只需填寫 @ 前面的帳號（系統自動帶入 @mail.cgust.edu.tw）</span></label>
+          <div class="school-email-row flex items-stretch rounded-xl bg-[#F3F9FE] border border-[#C4DCEB] overflow-hidden">
             <input id="wlEmail" type="text" placeholder="例：wangxm" class="flex-1 min-w-0 px-3 py-2 bg-transparent text-base focus:outline-none" />
             <span class="px-2.5 py-2 bg-[#E1EDF5] text-[#35546D] text-xs font-semibold border-l border-[#C4DCEB] flex items-center select-none shrink-0">@mail.cgust.edu.tw</span>
           </div>
@@ -3538,6 +3555,14 @@ html{background:#d6effa!important}body{color:var(--ink)!important;background:tra
     </div>
   </div>
 
+  <dialog id="adminMoveDialog142" aria-labelledby="adminMoveTitle142">
+    <div class="flex items-center justify-between gap-2 mb-3"><h2 id="adminMoveTitle142" class="text-xl font-bold">調整個人座位／併桌</h2><button id="adminMoveClose142" type="button" onclick="closeAdminMove142()" class="px-3 py-2 rounded-xl border">關閉</button></div>
+    <p id="adminMoveInfo142" class="text-sm text-[#506D82] mb-3"></p>
+    <div id="adminMoveGroup142" class="p-3 rounded-xl bg-[#E6F1FA] space-y-2 mb-3" hidden><label for="adminMoveGroupTable142" class="text-sm font-bold">快速整組併桌（可再逐人調整席號）</label><select id="adminMoveGroupTable142"></select><button type="button" onclick="autoMoveGroup142()" class="px-3 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">套用目的桌</button></div>
+    <div id="adminMovePeople142" class="space-y-3"></div>
+    <p id="adminMoveMessage142" role="status" aria-live="polite" class="text-sm text-[#A85D55] mt-3"></p>
+    <div class="flex flex-wrap justify-end gap-2 mt-4"><button type="button" onclick="closeAdminMove142()" id="adminMoveCancel142" class="px-4 py-2 rounded-xl border">取消</button><button type="button" onclick="saveAdminMove142()" id="adminMoveSave142" class="px-4 py-2 rounded-xl bg-[#397DA8] text-[#FFFFFF] font-bold">確認調整座位</button></div>
+  </dialog>
   <!-- Toast 通知氣泡 -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3.5 rounded-xl bg-[#294A66] text-[#FFFFFF] text-base font-medium shadow-lg border border-[#45657D]"></div>
 
@@ -4086,7 +4111,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     // V11.4: one owner of the sign-in transition; never initialize twice for the same transition.
     let manualAdminLogin52=false, handledAuthUid52=null, authEpoch52=0;
-    function resetAuthViews52(){selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
+    function resetAuthViews52(){closeAdminMove142();selected129.clear();ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;publicRegistrationOpen=false;if(unsubConfig)unsubConfig();configReady=false;phaseConfig=null;refreshPhaseAccess(true);updateLotteryAccess();
     }
     function adminDiagnostic52(message){
@@ -4252,8 +4277,9 @@ function phaseOpen(config,key,now=Date.now()){
       updateWorkspaceAvailability();
     };
 
+    function registrationConsent142(){return Boolean(document.getElementById('privacyConsentCheckbox')?.checked&&document.getElementById('seatArrangementConsentCheckbox')?.checked);}
     function updateWorkspaceAvailability() {
-      const consented = document.getElementById("privacyConsentCheckbox")?.checked || false;
+      const consented = registrationConsent142();
       const overlay = document.getElementById("consentLockOverlay");
       const formSec = document.getElementById("registrationFormSection");
       const seatSec = document.getElementById("seatSelectionSection");
@@ -4268,7 +4294,7 @@ function phaseOpen(config,key,now=Date.now()){
         seatSec.classList.add("hidden");
         const delayed=entryHardError141||Date.now()-entryPendingSince141>=15000;
         document.getElementById("lockOverlayTitle").textContent = delayed ? "活動資料尚未準備完成" : "歡迎參加旺年會";
-        document.getElementById("lockOverlayDesc").textContent = delayed ? "請重新整理頁面後再繼續操作；若仍無法進入，請聯繫活動承辦人。" : "活動資料準備中，請先閱讀上方個資使用告知事項。";
+        document.getElementById("lockOverlayDesc").textContent = delayed ? "請重新整理頁面後再繼續操作；若仍無法進入，請聯繫活動承辦人。" : "活動資料準備中，請先閱讀上方個資使用告知事項及座位安排原則。";
         if(retry)retry.hidden=!delayed;
         return;
       }
@@ -4287,8 +4313,8 @@ function phaseOpen(config,key,now=Date.now()){
         overlay.classList.remove("hidden");
         formSec.classList.add("hidden");
         seatSec.classList.add("hidden");
-        document.getElementById("lockOverlayTitle").textContent = "請先勾選上方「我同意上述個資使用方式」";
-        document.getElementById("lockOverlayDesc").textContent = "勾選同意後，即可開始填寫報名資料與進入選位區選擇桌次。";
+        document.getElementById("lockOverlayTitle").textContent = "請先勾選上方兩項同意聲明";
+        document.getElementById("lockOverlayDesc").textContent = "同意個資使用及座位安排原則後，即可開始填寫報名資料及選位。";
         return;
       }
 
@@ -5157,6 +5183,7 @@ function phaseOpen(config,key,now=Date.now()){
 
     // ==================== 驗證與 Firestore Transaction 原子鎖定存檔 ====================
     window.openConfirmSubmitModal = async function() {
+      if(!registrationConsent142())return showToast('請先同意個資使用及座位安排原則。');
       if (!isCloudConnected || !isRegistrationOpen) {
         return showToast("系統目前未開放報名或雲端尚未連線。");
       }
@@ -5211,7 +5238,7 @@ function phaseOpen(config,key,now=Date.now()){
       } else {
         const targetTable = formState.mainSeat.table;
         if (draftSeats.some(s => s.table !== targetTable)) {
-          return showToast("所有同組佔位人員必須安排在同一桌，請重新確認座位。");
+          return showToast("本人與需佔位的陪同者必須安排在同一桌，請重新確認座位。");
         }
       }
 
@@ -5293,6 +5320,7 @@ function phaseOpen(config,key,now=Date.now()){
       return {...data,_docId:snap.id,_confirmedAt:Date.now(),_eventId:appId};
     }
     window.executeSaveRegistration = async function() {
+      if(!pendingRegistration128&&!registrationConsent142())return showToast('請先同意個資使用及座位安排原則。');
       if(!pendingRegistration128&&(!isCloudConnected || !isRegistrationOpen)) return showToast("目前無法報名。");
       const btn = document.getElementById("btnFinalSave");
       btn.disabled = true;
@@ -5351,6 +5379,8 @@ function phaseOpen(config,key,now=Date.now()){
         pendingRegistration128=null;
         closeModal("confirmSubmitModal");
         showReceiptModal(saved);
+        // Only trigger after the committed record has been independently confirmed by the server.
+        downloadReceiptTxt(true);
 
         checkedDuplicateFAccount = null; fAccountLastRequested="";
         formState = { fAccount: "", name: "", ext: "", email: "", mainSeat: null, guests: [] };
@@ -5420,6 +5450,7 @@ function phaseOpen(config,key,now=Date.now()){
         `報名文件 ID：${reg._docId}`,
         `報名時間：${registrationTime129(reg)}`,
         `雲端回讀確認時間（裝置時間）：${time127(reg._confirmedAt)}`,
+        '座位如經福委會調整，請以網站最新查詢結果為準。',
         `報名編號：${reg.regId}`,
         `專屬取消碼：${reg.cancelCode}（憑 F 帳號 + 取消碼可取消特定人或整筆重選）`,
         "請複製或下載保存報名憑證及專屬取消碼。",
@@ -5477,15 +5508,17 @@ function phaseOpen(config,key,now=Date.now()){
       }
     };
 
-    window.downloadReceiptTxt = function() {
+    window.downloadReceiptTxt = function(auto=false) {
+      if(!lastReceiptPlainText)return;
       const blob = new Blob(["\uFEFF" + lastReceiptPlainText], { type: "text/plain;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = `長庚科大116旺年會憑證_${lastReceiptRegId || "receipt"}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("已下載報名憑證文字檔至您的裝置！");
+      try {document.body.appendChild(a);a.click();
+        if(!auto)showToast('已發出下載請求，請確認裝置的下載資料夾。');
+      } catch(e){showToast('無法自動下載，請使用複製憑證功能。');}
+      finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
     };
 
     // ==================== 查詢與憑 F 帳號 + 取消碼取消特定人或整筆報名 ====================
@@ -5571,8 +5604,9 @@ function phaseOpen(config,key,now=Date.now()){
             ${guestsHtml}
           </div>
 
-          <div class="pt-2 border-t border-[#E5D9C8] flex items-center justify-between gap-2">
-            <span class="text-[#506D82]">取消整筆後可立即重新選桌與登記</span>
+          <div class="pt-2 border-t border-[#E5D9C8] flex flex-wrap items-center justify-between gap-2">
+            <button id="btnQueryReceipt142" type="button" class="px-3 py-2 rounded-xl bg-[#E6F1FA] text-[#35546D] border font-bold">下載最新報名憑證</button>
+            <span class="text-[#506D82]">報名開放期間，取消整筆後可重新選桌與登記</span>
             <button onclick="cancelEntireRegistration('${reg.fAccount}', '${reg.cancelCode}')"
               class="px-3.5 py-2 rounded-xl bg-[#C86D65] hover:bg-[#B2564E] text-[#FFFFFF] font-bold cursor-pointer">
               取消整筆報名並釋出所有座位
@@ -5580,6 +5614,11 @@ function phaseOpen(config,key,now=Date.now()){
           </div>
         </div>
       `;
+      document.getElementById('btnQueryReceipt142').onclick=()=>{
+        closeModal('cancelQueryModal');
+        showReceiptModal({...reg,_eventId:appId,_confirmedAt:Date.now()});
+        downloadReceiptTxt();
+      };
     }
 
     let cancelGuestBusy139=false;
@@ -6365,7 +6404,7 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     window.adminSignOut = async function() {
-      if(maintenance129)return showToast('批次取消進行中，請待作業完成');selected129.clear();
+      if(maintenance129||adminMoveBusy142)return showToast('管理作業進行中，請待作業完成');closeAdminMove142();selected129.clear();
       ciNotice1111('');checkinRecord118=null;document.getElementById("checkinCodeInput").value="";
       if(isLotterySpinning||prizeSaving) return showToast("請等待本輪操作完成。");
       stopAdminDataListeners();isAdminAuthenticated=false;isCloudConnected=false;checkedInStaff={};luckyDrawWinners=[];adminRegistrations=[];adminWaitlist=[];document.getElementById("adminTableBody").replaceChildren();document.getElementById("phaseEditor").replaceChildren();closeModal("phaseControlModal");closeModal("adminDashboardModal");if(unsubSeat)unsubSeat();if(unsubPrivate)unsubPrivate();privateReady=false;publicData=null;privateData=null;
@@ -6584,6 +6623,7 @@ function phaseOpen(config,key,now=Date.now()){
                 ? `<span class="block px-2 py-0.5 rounded bg-[#FFF7E6] text-[#B87D2E] text-xs font-bold border border-[#E6C794]">✨ 已報到</span>`
                 : `<button onclick="adminQuickCheckIn('${escapeHtml(r.fAccount)}')" class="block w-full px-2.5 py-1 rounded-lg bg-[#E9F0EA] text-[#4E6B54] hover:bg-[#DCE7DE] border border-[#C6D8C9] text-xs font-bold cursor-pointer">代辦報到</button>`
               }
+              <button type="button" data-move-id="${escapeHtml(r._docId)}" onclick="openAdminMove142(this.dataset.moveId)" ${anyChecked127?'disabled title="已報到，不可調整"':''} class="block w-full px-2.5 py-1 rounded-lg bg-[#E6F1FA] text-[#35546D] border text-xs font-bold cursor-pointer">調整座位</button>
               <button onclick="adminDelete127('${escapeHtml(r._docId)}')" class="block w-full px-2.5 py-1 rounded-lg bg-[#F9EFEA] text-[#B2564E] border text-xs font-bold">取消整組報名</button>
             </td>
           </tr>
@@ -6592,6 +6632,119 @@ function phaseOpen(config,key,now=Date.now()){
     };
 
     const selected129=new Set();
+    // V11.42: administrative seat relocation, one registration and the public map in one transaction.
+    let adminMoveDraft142=null,adminMoveBusy142=false;
+    const movePeople142=r=>[{name:r.name,guestIndex:-1,seat:r.mainSeat},...(r.guests||[]).map((g,i)=>({name:g.name,guestIndex:i,seat:g.seatInfo})).filter(g=>g.seat)];
+    const moveSeatLabel142=s=>`${formatTableName(s.table)} ${String(s.seat).padStart(2,'0')} 號席`;
+    const moveMeal142=(seat,p)=>p.slots[seatKey52(seat)]==='已預訂・素食'||seat.meal==='veg'||seat.table===VEGETARIAN_TABLE?'veg':'meat';
+    function moveCandidate142(r,person,seat,p){
+      const k=seatKey52(seat),old=seatKey52(person.seat),meal=moveMeal142(person.seat,p);
+      if(!Number.isInteger(seat.table)||seat.table<0||seat.table>54||!Number.isInteger(seat.seat)||seat.seat<1||seat.seat>(seat.table===0?VIP_SEATS_COUNT:SEATS_PER_TABLE))return false;
+      if(k===old)return true;
+      if(Object.hasOwn(p.slots,k)||Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k))return false;
+      if((seat.table===VIP_HEAD_TABLE)!==(person.guestIndex===-1&&isVipExecutiveName(r.name)))return false;
+      if(isCommitteeTable(seat.table)&&(!isCommittee(person.name)||!isCommittee(r.name)))return false;
+      if(seat.table===RESERVE_TABLE&&!isReserveTableUnlocked(p.slots))return false;
+      if(seat.table===VEGETARIAN_TABLE&&meal!=='veg')return false;
+      if(seat.table!==VEGETARIAN_TABLE&&meal==='veg'&&!vegFull(p.slots))return false;
+      return true;
+    }
+    function moveOptions142(r,person,p,table){
+      const out=[];
+      for(let n=1;n<=(table===0?VIP_SEATS_COUNT:SEATS_PER_TABLE);n++){
+        const seat={table,seat:n};if(moveCandidate142(r,person,seat,p))out.push(seat);
+      }
+      return out;
+    }
+    function buildMove142(r,p,e,expected,targets){
+      const people=movePeople142(r),oldKeys=regKeys52(r);
+      require52(JSON.stringify(people.map(x=>seatKey52(x.seat)))===JSON.stringify(expected),'原座位已變更，請重新開啟調整視窗');
+      require52(Array.isArray(r.seatKeys)&&JSON.stringify(r.seatKeys)===JSON.stringify(oldKeys)&&new Set(oldKeys).size===oldKeys.length,'原報名座位資料異常，請先核對');
+      require52(!Object.hasOwn(e.checkedInStaff||{},r.fAccount)&&!oldKeys.some(k=>Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k)),'已有報到紀錄，不可調整座位');
+      require52(oldKeys.every(k=>['已預訂','已預訂・素食'].includes(p.slots[k])),'原座位與報名資料不一致，請先核對');
+      require52(Array.isArray(targets)&&targets.length===people.length,'座位數量不符');
+      const keys=targets.map(seatKey52);require52(new Set(keys).size===keys.length,'新座位不可重複');
+      require52(keys.some((k,i)=>k!==oldKeys[i]),'尚未選擇不同座位');
+      for(let i=0;i<people.length;i++)require52(moveCandidate142(r,people[i],targets[i],p),'目的座位不可使用或已被占用：'+moveSeatLabel142(targets[i]));
+      const gs=targets.slice(1);require52(gs.every(s=>s.table===(isVipExecutiveName(r.name)?gs[0]?.table:targets[0].table)),'本人與陪同者須同桌；長官的陪同者須同桌');
+      const next={...r,guests:(r.guests||[]).map(g=>({...g})),seatKeys:keys};
+      const slots={...p.slots},aliases={...p.seatAliases};
+      for(let i=0;i<people.length;i++){
+        if(keys[i]===oldKeys[i])continue;
+        const person=people[i],st={...targets[i],meal:moveMeal142(person.seat,p)};
+        delete slots[oldKeys[i]];delete aliases[oldKeys[i]];slots[keys[i]]=st.meal==='veg'?'已預訂・素食':'已預訂';
+        if(person.guestIndex===-1)next.mainSeat=st;else next.guests[person.guestIndex].seatInfo=st;
+      }
+      Object.assign(aliases,registrationAliases1112(next));
+      return {next,slots,aliases};
+    }
+    window.closeAdminMove142=function(){if(adminMoveBusy142)return;const d=document.getElementById('adminMoveDialog142');if(d?.open)d.close();adminMoveDraft142=null;};
+    window.openAdminMove142=async function(id){
+      if(!ready129()||adminMoveBusy142)return showToast('請確認管理員登入及雲端名單已同步。');
+      if(!allClosed129(phaseConfig))return showToast('請先關閉報名、報到、抽獎三項功能，再進行併桌。');
+      const uid=auth.currentUser.uid;
+      try{
+        const [rs,ps,es,cs]=await Promise.all([getDocFromServer(regRef52(id)),getDocFromServer(pubRef52()),getDocFromServer(evtRef52()),getDocFromServer(cfgRef52())]);
+        require52(isAdminAuthenticated&&auth.currentUser?.uid===uid,'管理員登入已失效');
+        const r=readData(rs),p=readData(ps),e=readData(es);require52(r&&p&&e,'找不到報名或座位資料');require52(allClosed129(readData(cs)),'請先關閉報名、報到、抽獎三項功能');
+        const people=movePeople142(r),expected=people.map(x=>seatKey52(x.seat));
+        require52(!Object.hasOwn(e.checkedInStaff||{},r.fAccount)&&!expected.some(k=>Object.hasOwn(p.checkedInSlots||{},k)||Object.hasOwn(p.checkedInStaff||{},k)),'已有報到紀錄，不可調整座位');
+        require52(expected.every(k=>['已預訂','已預訂・素食'].includes(p.slots[k])),'原座位資料異常，請先核對');
+        adminMoveDraft142={id,r,p,people,expected};
+        document.getElementById('adminMoveInfo142').textContent=`${r.name}（${r.fAccount}）｜${people.length} 席。可逐人選新席，或快速整組併桌；僅可使用空位，保留餐別、原報名編號及取消碼。`;
+        document.getElementById('adminMovePeople142').innerHTML=people.map((person,i)=>{
+          const groups=Array.from({length:55},(_,table)=>{
+            const opts=moveOptions142(r,person,p,table).filter(st=>seatKey52(st)!==expected[i]);
+            return opts.length?`<optgroup label="${escapeHtml(formatTableName(table))}｜${opts.length} 空席">${opts.map(st=>`<option value="${seatKey52(st)}">${escapeHtml(moveSeatLabel142(st))}</option>`).join('')}</optgroup>`:'';
+          }).join('');
+          return `<div class="p-3 rounded-xl border border-[#CADFEE] space-y-1"><label for="adminMoveSeat142_${i}" class="block font-bold">${escapeHtml(person.name)}（${person.guestIndex===-1?'本人':'陪同者'}・${moveMeal142(person.seat,p)==='veg'?'素食':'一般餐'}）</label><div class="text-sm text-[#506D82]">原座位：${escapeHtml(moveSeatLabel142(person.seat))}</div><select id="adminMoveSeat142_${i}"><option value="${expected[i]}">保留原座位</option>${groups}</select></div>`;
+        }).join('');
+        const group=people.map((person,i)=>({person,i})).filter(x=>!isVipExecutiveName(r.name)||x.i!==0);
+        adminMoveDraft142.group=group;
+        const tableOptions=[];
+        for(let table=1;table<=54;table++){
+          if(!group.length)break;
+          const used=new Set(),chosen=[];
+          for(const {person,i} of group){const opts=moveOptions142(r,person,p,table);const st=opts.find(x=>seatKey52(x)===expected[i]&&!used.has(seatKey52(x)))||opts.find(x=>!used.has(seatKey52(x)));if(!st)break;used.add(seatKey52(st));chosen.push({i,key:seatKey52(st)});}
+          if(chosen.length===group.length)tableOptions.push({table,chosen});
+        }
+        adminMoveDraft142.tableOptions=tableOptions;
+        document.getElementById('adminMoveGroup142').hidden=group.length<2||!tableOptions.length;
+        document.getElementById('adminMoveGroupTable142').innerHTML='<option value="">選擇可容納整組的桌次</option>'+tableOptions.map(x=>`<option value="${x.table}">${escapeHtml(formatTableName(x.table))}</option>`).join('');
+        document.getElementById('adminMoveMessage142').textContent='';
+        const dialog=document.getElementById('adminMoveDialog142');if(!dialog.open)dialog.showModal();
+        dialog.oncancel=ev=>{if(adminMoveBusy142)ev.preventDefault();else adminMoveDraft142=null;};
+      }catch(e){showToast(e.message||'無法讀取座位資料',8000);}
+    };
+    window.autoMoveGroup142=function(){const d=adminMoveDraft142;if(!d||adminMoveBusy142)return;const table=document.getElementById('adminMoveGroupTable142').value;const opt=d.tableOptions.find(x=>String(x.table)===table);if(!opt)return;for(const x of opt.chosen)document.getElementById('adminMoveSeat142_'+x.i).value=x.key;};
+    window.saveAdminMove142=async function(){
+      const d=adminMoveDraft142;if(!d||adminMoveBusy142||!ready129())return;
+      const message=document.getElementById('adminMoveMessage142');const uid=auth.currentUser?.uid;
+      const targets=d.people.map((_,i)=>{const [table,seat]=document.getElementById('adminMoveSeat142_'+i).value.split('-').map(Number);return {table,seat};});
+      adminMoveBusy142=true;
+      for(const el of document.querySelectorAll('#adminMoveDialog142 button,#adminMoveDialog142 select'))el.disabled=true;
+      message.textContent='正在驗證管理員並提交原子換位交易…';
+      let committed=false;
+      try{
+        require52(await adminRole52(auth.currentUser)&&auth.currentUser?.uid===uid&&isAdminAuthenticated,'管理員授權已失效');
+        const ref=regRef52(d.id);
+        await runTransaction(db,async t=>{
+          const [rs,ps,es,cs]=await Promise.all([t.get(ref),t.get(pubRef52()),t.get(evtRef52()),t.get(cfgRef52())]);
+          const r=readData(rs),p=readData(ps),e=readData(es);require52(r&&p&&e,'報名已取消或座位圖不存在');
+          require52(allClosed129(readData(cs)),'請先關閉報名、報到及抽獎');
+          require52(auth.currentUser?.uid===uid&&isAdminAuthenticated,'管理員登入已失效');
+          const {next,slots,aliases}=buildMove142(r,p,e,d.expected,targets);
+          t.update(ref,{mainSeat:next.mainSeat,guests:next.guests,seatKeys:next.seatKeys});
+          t.update(pubRef52(),{slots,seatAliases:aliases,registrationMutation:{id:d.id,nonce:opaqueId52()}});
+        });
+        committed=true;
+        message.textContent='座位調整已儲存。';
+        await loadAdminData();
+        showToast('已完成換位，舊座位已釋出，新座位已鎖定。');
+      }catch(e){console.error('Seat move:',e);message.textContent=committed?'換位已提交，但名單重新整理失敗，請重新讀取名單確認。':e.code==='permission-denied'?'換位未提交：請確認已發布新版 Firestore Rules、三項功能均關閉且座位仍可使用。':String(e.message||'換位未完成');}
+      finally{adminMoveBusy142=false;for(const el of document.querySelectorAll('#adminMoveDialog142 button,#adminMoveDialog142 select'))el.disabled=false;if(committed)closeAdminMove142();}
+    };
+
     let maintenance129=false;
     function updateSelection129(){const el=document.getElementById('selectedCount129');if(el)el.textContent=`已選 ${selected129.size} 組`;}
     function ready129(){return isAdminAuthenticated&&adminSync127.regs.state==='ok'&&isCloudConnected&&!maintenance129&&!isLotterySpinning&&!prizeSaving;}
@@ -6825,7 +6978,7 @@ function phaseOpen(config,key,now=Date.now()){
 
   </script>
 <script>
-(function(){const modals=[...document.querySelectorAll('body > div[id$="Modal"]')];const publicNodes=[...document.body.children].filter(e=>!modals.includes(e)&&!['SCRIPT','STYLE','IFRAME'].includes(e.tagName)&&e.id!=='toastBox');function sync(){const open=modals.filter(e=>!e.classList.contains('hidden'));const top=open.at(-1);document.body.style.overflow=top?'hidden':'';for(const el of publicNodes)el.inert=!!top;for(const el of modals){el.inert=el!==top&&!!top;el.setAttribute('aria-hidden',String(el.classList.contains('hidden')));if(el===top){el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');}else el.removeAttribute('aria-modal');}}const obs=new MutationObserver(sync);modals.forEach(el=>obs.observe(el,{attributes:true,attributeFilter:['class']}));sync();})();
+(function(){const modals=[...document.querySelectorAll('body > div[id$="Modal"]')];const publicNodes=[...document.body.children].filter(e=>!modals.includes(e)&&!['SCRIPT','STYLE','IFRAME','DIALOG'].includes(e.tagName)&&e.id!=='toastBox');function sync(){const open=modals.filter(e=>!e.classList.contains('hidden'));const top=open.at(-1);document.body.style.overflow=top?'hidden':'';for(const el of publicNodes)el.inert=!!top;for(const el of modals){el.inert=el!==top&&!!top;el.setAttribute('aria-hidden',String(el.classList.contains('hidden')));if(el===top){el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');}else el.removeAttribute('aria-modal');}}const obs=new MutationObserver(sync);modals.forEach(el=>obs.observe(el,{attributes:true,attributeFilter:['class']}));sync();})();
 </script>
 </body>
 </html>
